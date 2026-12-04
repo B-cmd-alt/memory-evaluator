@@ -242,6 +242,8 @@ def lme_summary(lme: dict, system: str, reader: str) -> dict:
         by[v["stratum"]].append(v["score"])
     asked = sum(1 for q in lme[system]["questions"] if reader in q["by_reader"])
     return {"n": P.n, "failed": asked - P.n, "acc_macro": round(P.macro(0), 3), "acc_item": round(P.item_mean(0), 3),
+            # acc_macro is over the five ladder task classes run_lme.py maps to; this one is over LongMemEval's six question types
+            "acc_macro_six_question_types": round(float(np.mean([np.mean(v) for v in by.values()])), 3) if by else None,
             "by_question_type": {k: [round(float(np.mean(v)), 3), len(v)] for k, v in sorted(by.items())}}
 
 
@@ -309,7 +311,10 @@ def hypotheses(cells) -> dict:
                 "secondary_other_rungs": {f"{x}@{RUNG_NAME[r]}": contrast(cells, [("minmem", r, SONNET), (x, r, SONNET)], [1, -1], margin=0.05)
                                           for x in LLM_WRITE for r in (0, 200000, 800000) if (x, r) in cells}}
     ps = [p.get("p_one_sided") for p in parts.values() if p.get("n")]
-    P["H12"] = max(ps) if ps else None
+    # A conjunction with a part that did not run, or ran on fewer than three seeds, has no p-value: it keeps its Holm slot at 1.
+    complete = all(p.get("n") and len(p.get("by_seed", {})) == 3 for p in parts.values())
+    H["H12"]["complete"] = complete
+    P["H12"] = max(ps) if (ps and complete) else None
     # H13: vector_rag FAMA drops from 10K to 3.2M
     c = contrast(cells, [("vector_rag", 0, SONNET), ("vector_rag", 3200000, SONNET)], [1, -1], metric="fama")
     H["H13"] = {"claim": "FAMA(vector_rag) at 10K > at 3.2M, Sonnet", **c, "verdict": verdict(c),
@@ -334,6 +339,21 @@ def hypotheses(cells) -> dict:
                                     for rd in READERS for a in ("minmem", "hybrid_k20") for b in ("full_context", "full_context_hdr")
                                     if lme_items(lme, a, rd) and lme_items(lme, b, rd)}}
     P["H15"] = c.get("p_one_sided")
+    a15, b15 = lme_items(lme, "minmem", SONNET), lme_items(lme, "hybrid_k20", SONNET)
+    if a15 and b15:
+        # how much of the verdict is resampling noise, and the same test on the item mean (the registered metric is the macro)
+        ps15, lo15 = [], []
+        for sd in range(20):
+            Pb = Paired([a15, b15], seed=sd)
+            bt = Pb.macro(0, Pb.w) - Pb.macro(1, Pb.w)
+            bt = bt[~np.isnan(bt)]
+            ps15.append(float(np.mean(bt <= -0.03))); lo15.append(float(np.percentile(bt, 2.5)))
+        Pb = Paired([a15, b15])
+        d = Pb.score[0] - Pb.score[1]
+        bi = (Pb.w * d).sum(1) / np.maximum(Pb.w.sum(1), 1e-9)
+        H["H15"]["resampling_seeds_0_19"] = {"p_min": round(min(ps15), 4), "p_max": round(max(ps15), 4), "ci_low_min": round(min(lo15), 4), "ci_low_max": round(max(lo15), 4)}
+        H["H15"]["item_mean_test"] = {"estimate": round(float(d.mean()), 3), "ci95": [round(float(v), 3) for v in np.percentile(bi, [2.5, 97.5])],
+                                      "p_one_sided": round(float(np.mean(bi <= -0.03)), 4)}
     # Amendment 3: Holm still counts six primary tests. A test that was not run keeps its slot with p = 1.
     adj = holm({h: (1.0 if v is None else v) for h, v in P.items()})
     adj = {h: (adj[h] if P[h] is not None else None) for h in P}
