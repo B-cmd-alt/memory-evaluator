@@ -298,3 +298,13 @@ memory directory before anything else, and a `create` that returns an error when
 - Round 5 Part A is not re-run with the new arm. Its three edit records show no collapse before deletion, and its forget
   prompt already tells the model to view files before editing.
 
+## Amendment 7 (2026-12-04): the memory-tool cells are run again after a third shim fault
+
+The round-5 review found that the shim passed junk replies from the write model through as final answers
+(`docs/ERRATA.md`, item 12). On a ladder cell that ends an ingest batch with nothing filed, or returns junk as an answer.
+The nine finished memory-tool cells (registered arm: 10K for three seeds, 50K for seeds 42 and 7; guarded arm: 10K for
+three seeds, 50K for seed 42) move to `results/round4_cli_junkreply/` and are not used. Both arms are run again on the same
+cells with the fixed shim; nothing else changes. What I had seen in the discarded cells is on record in amendment 6 and
+erratum 11 (two seeds near 0.9 and one at 0.10 for the registered arm; 0.82, 0.96 and 0.99 for the guarded arm). A cell is
+reported as PARTIAL if more than 2% of its ingest batches or answers end on a reply the shim flags as unreadable.
+

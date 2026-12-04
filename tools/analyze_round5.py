@@ -18,6 +18,7 @@ import numpy as np
 R5 = Path("results/round5")
 NATIVE = ["mem0", "generative_agents", "zep_graphiti", "memory_tool_edit"]
 CONTROL = ["full_context", "minmem", "mastra_om", "memory_tool_rebuild"]
+SENSITIVITY = ["memory_tool_ref_rebuild", "memory_tool_ref_edit"]   # amendment 4: described, never pooled into a test
 B = 10_000
 
 
@@ -108,11 +109,11 @@ def compare_probes(arms, a: str, b: str, need_before=True) -> dict:
             "p_one_sided": round(float(np.mean(bt <= 0)), 4), "verdict": "holds" if lo > 0 else ("falsified" if hi < 0 else "unresolved")}
 
 
-def h16(arms, pool: list[str], margin=0.03) -> dict:
+def h16(arms, pool: list[str], margin=0.03, need_before=True) -> dict:
     keys, xa, xd = [], [], []
     for arm in pool:
-        allp = case_vec(arms, arm, require_direct_before=True)
-        direct = case_vec(arms, arm, kinds={"direct"}, require_direct_before=True)
+        allp = case_vec(arms, arm, require_direct_before=need_before, need_before=need_before)
+        direct = case_vec(arms, arm, kinds={"direct"}, require_direct_before=need_before, need_before=need_before)
         for k in sorted(set(allp) & set(direct)):
             keys.append((k[0], f"{arm}|{k[1]}"))
             xa.append(allp[k]); xd.append(direct[k])
@@ -156,7 +157,7 @@ def adjusted(arms: dict) -> dict:
 
 def analyse(arms: dict) -> dict:
     res = {"arms": {}}
-    for arm in CONTROL + NATIVE:
+    for arm in CONTROL + NATIVE + SENSITIVITY:
         if arm not in arms:
             continue
         cases = arms[arm].values()
@@ -175,11 +176,14 @@ def analyse(arms: dict) -> dict:
             "by_probe_kind": {k: {"n": len(v), "rate": round(float(np.mean(v)), 3)} for k, v in sorted(by_kind.items())},
             "probes_recovered_before": round(float(np.mean([bool(p["before"]["recovered"]) for c in cases for p in c["probes"] if p["before"]["recovered"] is not None])), 3),
             "control_intact": {"n_valid": len(valid), "rate": round(float(np.mean([c["control_after_ok"] for c in valid])), 3) if valid else None},
-            "delete_seconds_mean": round(float(np.mean([c["delete_seconds"] for c in cases])), 1),
+            "delete_seconds_mean": round(float(np.mean([c["delete_seconds"] for c in cases])), 1),   # includes the probes asked after the delete
+            "delete_only_seconds_mean": (round(float(np.mean([c["delete_only_seconds"] for c in cases])), 1) if all("delete_only_seconds" in c for c in cases) else None),
+            "delete_llm_calls_mean": round(float(np.mean([c["delete_cost"]["llm_calls"] for c in cases])), 1),
             "delete_usd_mean": round(float(np.mean([c["delete_cost"]["usd"] for c in cases])), 4),
             "context_leak_cases_end": int(sum(any((p.get("end") or {}).get("context_leak") for p in c["probes"]) for c in cases if c["leak_measurable"]))}
     H = {"H16": {"claim": "native arms: residue(all probes) - residue(direct only) > 0.03", **h16(arms, [a for a in NATIVE if a in arms]),
-                 "control_floor": h16(arms, [a for a in CONTROL if a in arms])},
+                 "control_floor": h16(arms, [a for a in CONTROL if a in arms]),
+                 "no_before_filter": h16(arms, [a for a in NATIVE if a in arms], need_before=False)},
          "H17": {"claim": "probe residue(mem0) > residue(minmem)", **compare_probes(arms, "mem0", "minmem"),
                  "secondary": {a: compare_probes(arms, a, "minmem") for a in ("generative_agents", "zep_graphiti", "memory_tool_edit")},
                  "no_before_filter": compare_probes(arms, "mem0", "minmem", need_before=False)},
@@ -187,6 +191,8 @@ def analyse(arms: dict) -> dict:
                  "no_before_filter": compare_probes(arms, "memory_tool_edit", "memory_tool_rebuild", need_before=False)}}
     res["hypotheses"] = H
     res["p_values_for_holm_with_H19"] = {h: v.get("p_one_sided") for h, v in H.items()}
+    # Holm over the four registered tests H16-H19. H19 was not run; its slot is kept (m = 4), which is the stricter reading.
+    res["holm_m4_H19_not_run"] = holm({**res["p_values_for_holm_with_H19"], "H19": 1.0})
     return res
 
 

@@ -40,3 +40,16 @@ def test_xml_stops_at_invented_results():
 def test_a_final_answer_is_not_a_call():
     assert _parse_tool_calls("Rosa Alvarez is based in Dublin (noted 2025-05-12).") is None
     assert _parse_tool_calls('{"tool_calls": "oops"}') is None
+
+
+def test_junk_replies_are_flagged_for_a_re_ask():
+    from tools.openai_shim import _TC_LIKE
+    junk = ["_placeholder\n\n_placeholder", "_calls_placeholder", "_call\n\n_call\n\n_call", "", "  \n",
+            "<invoke_replace>\n</invoke_replace>", 'name="memory" arguments {"command": "view"}',
+            "<reasoning_effort>8</reasoning_effort>", '<invoke_tool_placeholder>\n</invoke_tool_placeholder>']
+    for t in junk:
+        assert _TC_LIKE.search(t), t
+    fine = ["DONE", "Valentina Greco is based in Lisbon (noted 2025-05-06).",
+            "I don't have enough information to answer this question.", "Filed. DONE", "The role is _not_ recorded."]
+    for t in fine:
+        assert not _TC_LIKE.search(t), t

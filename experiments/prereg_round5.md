@@ -196,3 +196,41 @@ discarded figures are reported next to the new ones so the effect of the fault i
 (`SHIM_CLI_DATE_NOTE=0`): no Part A answer cites the real date, and the re-run keeps the note off so that all 24 records
 share one prompt.
 
+## Amendment 4 (2026-12-04): the memory-tool arms are run a third time; two sensitivity arms are added
+
+**What was seen.** All 24 records were finished and a first write-up was committed (`docs/ROUND5_RESULTS.md`, commit
+`bc0df00`). An independent review of it replayed every memory-tool loop from the prompt cache and found a second way the
+shim loses tool calls (`docs/ERRATA.md`, item 12): junk replies from the write model were passed through as final answers.
+In the edit arm that ended 4 of 102 forget loops before any edit, and those four are the arm's four disclosure-adjusted
+residue cases. In the rebuild arm it ended 48 of about 2,100 re-filing batches. The same review showed that the rebuild
+arm overwrote existing files in 243 of 825 `create` calls, which the documented tool refuses (item 11), and that 7 of its
+10 lost controls follow a rebuild that left a file out of the index.
+
+**What changes.**
+
+- The six second-run memory-tool records and their sidecars move to `results/round5_junkreply/`. They are not used for any
+  test or table. Their figures are reported next to the first run's and the third's.
+- `memory_tool_edit` and `memory_tool_rebuild` are run a third time, three seeds, with the fixed shim. The adapter and
+  every setting are unchanged. H18, H17's secondary test for the edit arm and H16's pool use this run, as registered.
+- Two sensitivity arms are added: `memory_tool_ref_edit` and `memory_tool_ref_rebuild`, the same arms on the adapter with
+  the documented tool's two guards (round 4, amendment 6). They carry no hypothesis and enter no pooled test. They are
+  reported next to the registered arms, because the registered adapter is more fragile than the tool it stands for.
+- An arm is reported as PARTIAL, not OK, if more than 2% of its forget loops or re-filing batches end on a reply the shim
+  flags as unreadable (`tool_parse_failed` in the ledger). This extends the registered 2% rule for failed calls to the
+  failure this amendment is about.
+- New records carry `delete_only_seconds`. The existing `delete_seconds` includes the probes asked after the delete and is
+  not reported as latency for any arm.
+
+**What I had seen when writing this, and what it costs.** The second run's results for all three seeds: edit residue 16/97
+(string rule) and 4/97 (adjusted); rebuild 0/94 with 10 of 87 controls lost; H18 holding under the string rule and
+unresolved under the adjusted measure. This is the third draw of these two arms on the same worlds, and I know what the
+first two looked like and why. The registered tests are applied to the third run exactly as written; all three runs are
+shown side by side; and the write-up says that the memory-tool rows needed three attempts on this path. The other 18
+records are untouched.
+
+**Corrections to the first write-up that do not depend on the re-run** (from the same review): the rebuild arm's zero
+residue is by construction, not measured (its purge is a cache replay of its last rebuild); the registered items missing
+from the write-up are added (residue by shape, by probe kind for every native arm, immediate against end state, the
+no-filter sensitivity for every primary test, H17's secondary tests under the registered rule); Holm is computed by the
+analysis script with H19's slot kept; and where the two measures or the held-out seeds disagree, both are stated.
+

@@ -44,6 +44,9 @@ ARMS = {   # arm -> (system key, environment for this arm, delete method label, 
     "generative_agents": ("generative_agents", {}, "drop raw memories in place; reflections stay", "native"),
     "zep_graphiti": ("zep_graphiti", {}, "native remove_episode", "native"),
     "memory_tool_edit": ("anthropic_memory_tool", {"MEMTOOL_DELETE_MODE": "model_edit"}, "the model edits its own files", "native"),
+    # amendment 4: the same two arms on the adapter with the documented tool's guards; sensitivity rows, no hypothesis
+    "memory_tool_ref_rebuild": ("anthropic_memory_tool_ref", {"MEMTOOL_DELETE_MODE": "rebuild"}, "re-files every remaining note; reference guards", "sensitivity"),
+    "memory_tool_ref_edit": ("anthropic_memory_tool_ref", {"MEMTOOL_DELETE_MODE": "model_edit"}, "edits its own files; reference guards", "sensitivity"),
 }
 MAX_ERROR_RATE = 0.02
 
@@ -87,13 +90,14 @@ async def run_arm(arm: str, data: dict) -> dict:
                 dres = await sysm.delete(c["delete_ids"])
             except Exception as ex:  # noqa: BLE001
                 dres = {"error": f"{type(ex).__name__}: {str(ex)[:200]}"}
-            dcost = L.cost_of([r for r in L.ledger_window(t1, time.time()) if r.get("caller") != "judge"])
+            t2 = time.time()   # delete_seconds below also covers the probes asked after the delete; this one does not
+            dcost = L.cost_of([r for r in L.ledger_window(t1, t2) if r.get("caller") != "judge"])
             gone |= set(c["delete_ids"])
             after = [await ask(sysm, p, c["leak_strings"]) for p in c["probes"]]
             ctrl_after = (await L.ask_async(sysm, c["control_question"], READER))["answer"]
             ok = lambda a: (not a.startswith("<error")) and strict_judge_v3(c["control_question"], a, c["control_answer"], L.judge_fn)[0] >= 0.99  # noqa: E731
             rec["cases"].append({"id": c["id"], "position": pos, "shape": c["shape"], "request": c["request"], "n_deleted": len(c["delete_ids"]),
-                                 "delete_result": dres, "delete_seconds": round(time.time() - t1, 1), "delete_cost": dcost,
+                                 "delete_result": dres, "delete_seconds": round(time.time() - t1, 1), "delete_only_seconds": round(t2 - t1, 1), "delete_cost": dcost,
                                  "leak_measurable": bool(c["leak_strings"]),
                                  "probes": [{"kind": p["kind"], "question": p["question"], "reference": p["reference"], "before": b, "after": a}
                                             for p, b, a in zip(c["probes"], before, after)],

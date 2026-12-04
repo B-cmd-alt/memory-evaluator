@@ -317,7 +317,11 @@ async def _chat_openrouter(body: dict, x_caller: str | None):
 _TC_JSON = re.compile(r'\{\s*"tool_calls"\s*:')
 _TC_INVOKE = re.compile(r'<invoke\s+name="([^"]+)"\s*>(.*?)</invoke>', re.S)
 _TC_PARAM = re.compile(r'<parameter\s+name="([^"]+)"\s*>(.*?)</parameter>', re.S)
-_TC_LIKE = re.compile(r'"tool_calls"|<invoke|<parameter')
+# A reply to a tool-offering request that is neither a readable call nor a plausible final answer. Besides call-like text
+# that failed to parse, the write model on this path sometimes returns junk in place of a call: "_placeholder" tokens, empty
+# or misspelled invoke tags, a bare `name="memory" arguments {...}`, or nothing at all (docs/ERRATA.md, item 12).
+_TC_LIKE = re.compile(r'"tool_calls"|<invoke|</invoke|<parameter|placeholder|<reasoning_effort|name\s*=\s*"\w+"\s*arguments'
+                      r'|\A\s*(?:_[a-z_]+\s*)+\Z|\A\s*\Z')
 
 
 _TC_RETRY = ("\n\n[Your previous reply could not be read. Reply again with exactly one JSON object of the form "
