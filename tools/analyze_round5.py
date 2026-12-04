@@ -200,6 +200,8 @@ def judge_vs_hand() -> dict | None:
     for k, hand in json.loads(f.read_text())["labels"].items():
         arm, rest = k.split("|", 1)
         sf = R5 / "disclosure" / f"{arm}_s42.json"
+        old = Path("results/round5_toolparse/disclosure") / sf.name   # the labels were made on these records (amendment 3)
+        sf = old if old.exists() else sf
         if sf not in side:
             side[sf] = json.loads(sf.read_text()) if sf.exists() else {}
         v = side[sf].get(rest)

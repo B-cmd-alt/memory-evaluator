@@ -167,3 +167,32 @@ prompts are identical, so the cached answer is identical and their floor is zero
 The registered verdict stays the registered verdict. The adjusted measure is declared here as the one the write-up's
 descriptive rates rely on, and its results are also given for seeds 7 and 2026 alone, which were not seen when this rule was
 written. Where the two measures give different verdicts, both are stated.
+
+## Amendment 3 (2026-12-04): the memory-tool arms are re-run after a harness fault
+
+**What was seen.** With 23 of 24 records finished, the round-4 path check showed the memory tool scoring far lower on this
+path than on the OpenRouter path. The cause is in the shim (`docs/ERRATA.md`, item 10): it dropped 9.4% of the tool calls
+Haiku made, each time ending the memory tool's loop early. In this round that means notes that were never filed (the tool
+recovered only about 60% of probes before any delete), forget-edits that were never applied, and re-filing passes that
+stopped half way.
+
+**What changes.**
+
+- The five finished memory-tool records (`memory_tool_edit` for three seeds, `memory_tool_rebuild` for two) and their
+  disclosure sidecars move to `results/round5_toolparse/`. They are not used for H16, H17's secondary test, H18 or any
+  table. The sixth (`memory_tool_rebuild`, seed 7) was stopped before it wrote a record.
+- Both arms are run again for all three seeds with the fixed shim. Nothing else about them changes.
+- No other arm uses tool calls, so the other 18 records stand as they are.
+
+**What I had seen when writing this, and what it costs.** The discarded records' results for all three seeds: residue for
+`memory_tool_edit` of 18/75 cases under the string rule and 12/75 disclosure-adjusted; no residue for
+`memory_tool_rebuild`; H18 holding under the string rule and unresolved under the adjusted measure; and the rebuild arm
+losing 29% of valid controls. So for these two arms the "seeds 7 and 2026 were unseen" property of amendment 2 no longer
+holds in the strict sense: the rule was fixed before I saw them, but I have now seen one faulty draw of every seed. The
+re-run is a new draw of the write model's behaviour on the same worlds; H18 is tested on it exactly as registered, and the
+discarded figures are reported next to the new ones so the effect of the fault is visible.
+
+**Also recorded here.** Part A's records do not carry the date note that round 4's amendment 4 added to the shim
+(`SHIM_CLI_DATE_NOTE=0`): no Part A answer cites the real date, and the re-run keeps the note off so that all 24 records
+share one prompt.
+

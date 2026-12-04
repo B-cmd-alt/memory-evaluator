@@ -269,3 +269,14 @@ in response to those numbers; H14's test is at 3.2M, which had not run.
 **A second interruption.** The machine was restarted twice (2026-11-18 and afterwards), which killed every running job.
 Jobs are restarted from the shared prompt cache, so calls already made are replayed, not re-sampled.
 
+## Amendment 5 (2026-12-04): the memory-tool cell is re-run after a second harness fault
+
+The path check on the re-run 10K cells agreed at 96–99% for every retrieval arm and both readers, and at 98% for Mastra OM,
+but the memory tool agreed on only 67–68% of items (accuracy 0.67 here, 0.95 on the OpenRouter path). The shim was dropping
+tool calls that Haiku wrapped in the wrong syntax (`docs/ERRATA.md`, item 10), which ended 10 of that cell's 26 ingest
+batches with nothing filed. The one finished memory-tool cell moves to `results/round4_cli_toolparse/`; the parser is fixed
+and the memory-tool cells are run again. With the fix the check cell made 110 ingest calls (109 on the other path) with no
+lost call and scored 0.86 (Sonnet) and 0.90 (Haiku); the remaining difference from the other path is reported with the path
+check over three seeds, and if it stays outside the range the other arms show, the memory tool's row on this path is
+labelled as path-dependent. No other system uses tool calls.
+
