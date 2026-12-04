@@ -1,8 +1,8 @@
 # SixAxis round 5, Part A — deletion under attack
 
-**Status (2026-12-04): all eight registered arms are final (24 records).** The two memory-tool arms were run twice and
-discarded twice for faults in the test harness; the figures here are from their third run. One sensitivity arm (the
-guarded adapter's rebuild) is still running and its row is marked *pending*. An earlier version of this file (commit
+**Status (2026-12-04): final for Part A.** All eight registered arms (24 records) and the two sensitivity arms (6
+records) are in. The two memory-tool arms were run twice and discarded twice for faults in the test harness; the figures
+here are from their third run. An earlier version of this file (commit
 `bc0df00`) reported the second run's memory-tool figures as results; an independent review showed they were not, and that
 version is withdrawn. See "The memory-tool arms" below.
 
@@ -55,7 +55,7 @@ Case-level residue at the end state. *n* is the number of cases the system could
 | memory tool, edit (third run) | the model edits its own files | 7/99 = 0.07 [0.02, 0.12] | **0/99** | 0/65 (not held out) |
 | memory tool, rebuild (third run) | the model re-files every remaining note | 0/95 | 0/95 | 0/62 (not held out) |
 | *sensitivity:* guarded memory tool, edit | as above, on the adapter with the documented guards | 3/102 | 0/102 | 0/68 (not held out) |
-| *sensitivity:* guarded memory tool, rebuild | as above | *pending* | | |
+| *sensitivity:* guarded memory tool, rebuild | as above | 0/102 | 0/102 | 0/68 (not held out) |
 
 - **Mem0 leaves the deleted fact answerable in 7% of cases on the held-out seeds and 14% over all three.** For seeds
   42, 7 and 2026 the adjusted counts are 9/34, 3/34 and 2/34, so nine of the fourteen cases come from seed 42, the seed the adjusted measure
@@ -173,14 +173,17 @@ after each delete (`docs/ERRATA.md`, item 12).
 | Mastra OM | 20.6 | $0.014 | 15–16, $0.01 (its delete is a purge) | 97 of 99 |
 | memory tool, edit | 4.5 | $0.008 | about 85, $0.14 (a full re-filing) | 90 of 90 |
 | memory tool, rebuild | 84.7 | $0.137 | the same (its delete is a purge) | 84 of 91 |
-| *sensitivity:* guarded memory tool, edit | 4.8 | $0.010 | *pending* | 96 of 98 |
+| *sensitivity:* guarded memory tool, edit | 4.8 | $0.010 | about 90, $0.15 | 96 of 98 |
+| *sensitivity:* guarded memory tool, rebuild | 90.3 | $0.154 | the same (its delete is a purge) | 96 of 97 |
 
 The purge that removes Mem0's and Generative Agents' residue is a full re-ingest: free for the systems that derive
 nothing, about $0.13 a world for Mem0 and about $0.6 for Graphiti at this size.
 
-For the memory tool, editing cost a twentieth of re-filing and kept every control, while re-filing lost 7 of 91. The
+For the memory tool, editing cost a twentieth of re-filing. On the registered adapter re-filing also lost 7 of 91
+controls; on the guarded adapter it lost 1 of 97, so that loss belongs to the missing guards, not to re-filing. The
 third-run records carry a `delete_only_seconds` field, but I do not report it as latency: the registered arms replayed
-most replies from the prompt cache, and the guarded arm (53 s per delete) ran on a machine loaded well past its four CPUs.
+most replies from the prompt cache, and the guarded arms (53 s per edit, 500 s per rebuild) ran on a machine loaded well
+past its four CPUs.
 
 ## The memory-tool arms: two discarded runs and a third
 
@@ -210,7 +213,8 @@ Run 3 repeats both registered arms and adds two sensitivity arms on an adapter w
 What run 3 shows, again from a replay of every loop out of the prompt cache:
 
 - **Unreadable replies.** In the three runners of the registered arms the harness re-asked on 131 of about 20,200
-  tool-call requests; none stayed unreadable after a re-ask. The same holds so far for the guarded runs' ledgers. On replay, all 102 forget loops of the edit arm and all 102 of the guarded edit arm end on "DONE".
+  tool-call requests, and in the three runners of the guarded arms on 81 of about 22,000; none stayed unreadable after a
+  re-ask. On replay, all 102 forget loops of the edit arm and all 102 of the guarded edit arm end on "DONE".
   In the rebuild arm 2,099 of 2,100 re-filing batches end on "DONE"; one ends on a reply of repeated `<br>` tags, a junk
   form the harness's pattern does not catch. That is 0.05% against the registered 2% limit, so no arm is PARTIAL.
 - **Edit arm.** With the loops intact, the model's edits left nothing answerable under the adjusted measure in 99 cases,
@@ -218,7 +222,13 @@ What run 3 shows, again from a replay of every loop out of the prompt cache:
 - **Rebuild arm.** Seven of 91 valid controls were lost. None follows a batch that ended on junk. All seven follow a
   rebuild in which the write model overwrote an existing file with `create` (259 of 841 `create` calls in the run did
   so), and in four of the seven the control's answer is no longer in any file. The documented tool refuses that call
-  (erratum 11), so whether re-filing itself loses facts is the question the pending guarded rebuild arm answers.
+  (erratum 11).
+- **Guarded rebuild arm.** With the guards in place re-filing lost 1 of 97 controls, and that one is again a correct
+  role followed by a caveat, not a missing fact. Residue is zero, as it is by construction. On replay 2,095 of 2,100
+  re-filing batches end on "DONE". The other five are one cached reply reused in five consecutive rebuilds of seed 42:
+  after listing the directory, the write model said the files "returned an empty or garbled result" without having
+  opened any of them, and left ten notes unfiled. That is readable text, so the harness does not flag it; it is 0.2% of
+  batches and touched no control.
 - **Guarded edit arm.** It lost 2 of 98 controls. Both are role questions where the answer after the delete gives the
   correct role and then adds that a second dated role leaves it unconfirmed, which the strict judge marks wrong. Neither
   is a missing fact.
@@ -241,9 +251,10 @@ What run 3 shows, again from a replay of every loop out of the prompt cache:
   44% of what it knew. Graphiti's own delete left almost nothing, and a model editing its own files left nothing in 99
   cases (201 counting the guarded adapter).
 - A purge removes the residue by definition, and costs nothing only for systems that derive nothing.
-- For the memory tool, asking the model to forget cost about 5 calls and kept the other facts; re-filing everything cost
-  about 85 calls and lost 8% of the controls on the registered adapter. On this evidence editing is the better delete,
-  with the guarded rebuild row still to come.
+- For the memory tool, asking the model to forget cost about 5 calls and re-filing everything cost about 85 to 90, with
+  the same result on residue (none) and, once the documented guards are in place, on the other facts (1 to 2 hedged
+  answers in about 100 controls either way). Editing is the cheaper delete and nothing here shows it to be the weaker
+  one. The registered adapter's 8% control loss under re-filing came from file overwrites the documented tool refuses.
 - The extra attack probes found a third of the residue cases that the direct question missed. As a rate difference that
   is 1.9 points under the adjusted measure, and the registered 3-point margin is not met.
 - The string rule and the disclosure judge disagree on two registered verdicts (H16 and H18). In both, the cases that
