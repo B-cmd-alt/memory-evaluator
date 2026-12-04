@@ -123,6 +123,49 @@ All findings are inside one synthetic ~4K-token world (262 dated notes):
   - Implicit role updates that do not entail the old role ended.
   - The A4 "fooled" rule flags abstentions that mention the rumor; no system was actually fooled.
 
+## Round 4 — the scale ladder and a reference design (interim; subscription path only)
+
+Full write-up: [`docs/ROUND4_RESULTS.md`](docs/ROUND4_RESULTS.md). Pre-registration with seven amendments:
+[`experiments/prereg_round4.md`](experiments/prereg_round4.md).
+
+The round asks at what store size an agent needs a memory system and what the least machinery is that works there. Provider
+credit ran out at the first rung, so everything here ran through the `claude -p` path with two Claude readers. Full context
+above 50K tokens could not be sent on that path, so the crossover hypotheses (H10, H11) were **not run**.
+
+- **Retrieval arms, 10K to 3.2M tokens, three seeds.** Any top-20 retriever is at the ceiling up to 200K. From 800K the
+  plain retrievers lose updates (hybrid top-20: FAMA 0.84 at 800K, 0.72 at 3.2M; vector top-5: 0.90 → 0.20, H13 holds).
+  Adding entity expansion (the reference design, MinMem) holds 0.98–1.00 through 3.2M (H14 holds, +9 points at matched k).
+  MinMem was built on this ladder, so that is an upper bound for it.
+- **LLM-write systems at 50K.** Mem0 (0.985), Mastra OM (0.987) and the memory tool (0.96) are not better than MinMem (1.00)
+  or plain hybrid top-20 (0.99), and cost $0.10–$5 a store to write at list price. H12 is unresolved as registered:
+  GraphRAG did not finish indexing a 50K store, and Graphiti has one seed of three.
+- **LongMemEval-S, held out, 120 questions.** MinMem 0.81, hybrid top-20 0.79, full context 0.79, full context with date
+  headers 0.83 (Sonnet). MinMem is not worse than plain hybrid retrieval (H15 holds) and is not shown to be better. A lean
+  retrieved context did not beat the full history here.
+- **The memory tool needed three attempts** on this path because its tool calls are emulated (errata 9, 10, 12).
+
+## Round 5, Part A — deletion under attack (final)
+
+Full write-up: [`docs/ROUND5_RESULTS.md`](docs/ROUND5_RESULTS.md). Pre-registration with five amendments:
+[`experiments/prereg_round5.md`](experiments/prereg_round5.md). Three small worlds, 34 cumulative deletion cases each, up
+to four probes per case (direct, paraphrase, reverse lookup, event, role), compared against a full purge.
+
+| system | delete method | deleted fact still disclosed (cases) |
+|---|---|---|
+| full context, MinMem, Mastra OM | drop the notes and rebuild | 0 by construction |
+| Mem0 | delete the memory ids recorded for the note | 13–14 of 102; 4–5 of 68 on the held-out seeds |
+| Generative Agents | drop raw memories, reflections stay | 17 of the 39 cases it could answer |
+| Zep / Graphiti | native `remove_episode` | 1 of 95 |
+| memory tool | the model edits its own files | 0 of 99 (0 of 102 on a guarded adapter) |
+
+- H17 (Mem0 leaves more than MinMem) holds over three seeds; on the two held-out seeds it rests on four or five cases and
+  does not survive correction once one judge error is removed.
+- The registered string rule over-counts: a third of its hits are refusals that mention the deleted value in another
+  connection. A disclosure judge was added by amendment, and the two measures disagree on two registered verdicts (H16,
+  H18); both are reported.
+- Part B (Graphiti on Neo4j with an OpenAI write model, H19) and Part C were not run.
+- The write-up was withdrawn once and corrected twice after independent reviews; the history is in the document.
+
 ## What the whole study concludes
 
 1. **Where a memory store still fits in a context window, no memory system we tested beats putting everything in the
@@ -139,6 +182,14 @@ All findings are inside one synthetic ~4K-token world (262 dated notes):
    reading per-item evidence. One of them, a gold-label error (updates dated before what they supersede), had inflated a
    round-2 headline; an A4 scoring rule may have produced another. A calibrated judge was necessary, and it was not
    sufficient.
+4. **Beyond a context window (round 4, interim), what a retriever needs is every note about the entity asked about.**
+   Plain top-20 retrieval holds to 200K tokens and then loses updates; entity expansion held to 3.2M on the synthetic
+   ladder it was built on, and on LongMemEval it was level with plain hybrid retrieval. No LLM-write system measured at 50K
+   beat a retriever that writes nothing. Where full context stops being enough for a strong reader was not measured.
+5. **Whether "delete" deletes depends on what the system derives and how it finds what to remove (round 5).** Systems
+   that derive text and delete by note id still disclosed deleted facts (Mem0 in 6–14% of cases, Generative Agents in 44%
+   of what it knew); Graphiti's own delete and a model editing its own files left almost nothing. A purge always works
+   and is free only for systems that derive nothing.
 
 ## The interactive app
 
@@ -183,7 +234,9 @@ with a *calibrated* judge and ships the per-question evidence instead of a leade
 
 ## Status and limits
 
-Rounds 1, 2 (S1) and 3 (the A2/A3 closing round) are complete. The full S2/S3 matrix is deliberately not run: round 3
+Rounds 1, 2 (S1) and 3 (the A2/A3 closing round) are complete. Round 5 Part A is complete. Round 4 is interim and limited
+to what the subscription path can run: no full context above 50K, no Gemini or GPT readers, no GPT re-judge. Those, and
+round 5 Parts B and C, wait for provider credit. The full S2/S3 matrix is deliberately not run: round 3
 showed that the recall axis is settled at these scales, and the remaining open questions are scale beyond a context window and
 real human labels. Known limits, stated up front: the judge's human-proxy calibration uses two
 careful independent LLM labelers, not humans (a blind 100-item human set is exported in `results/round3/human_labels/`);
