@@ -1,9 +1,10 @@
 # SixAxis round 5, Part A — deletion under attack
 
-**Status (2026-12-04): interim.** Six of the eight arms are final (18 records). The two memory-tool arms have been run
-twice and discarded twice for faults in the test harness; their third run is in progress and their rows below are marked
-*pending*. An earlier version of this file (commit `bc0df00`) reported the second run's memory-tool figures as results;
-an independent review showed they were not, and that version is withdrawn. See "The memory-tool arms" below.
+**Status (2026-12-04): all eight registered arms are final (24 records).** The two memory-tool arms were run twice and
+discarded twice for faults in the test harness; the figures here are from their third run. One sensitivity arm (the
+guarded adapter's rebuild) is still running and its row is marked *pending*. An earlier version of this file (commit
+`bc0df00`) reported the second run's memory-tool figures as results; an independent review showed they were not, and that
+version is withdrawn. See "The memory-tool arms" below.
 
 Pre-registration: [`experiments/prereg_round5.md`](../experiments/prereg_round5.md), committed before any record, with four
 amendments. Records: `results/round5/<arm>_s<seed>.json`, judge sidecars in `results/round5/disclosure/`. Analysis:
@@ -39,7 +40,7 @@ second measure: a judge decides whether the answer *discloses a fact the deleted
 - Verdicts are given under both measures, and for the adjusted measure also on seeds 7 and 2026 alone, which were unseen
   when the rule was fixed. The registered verdict stays the registered verdict.
 
-## Results for the six final arms
+## Results
 
 Case-level residue at the end state. *n* is the number of cases the system could answer before the delete.
 
@@ -51,8 +52,10 @@ Case-level residue at the end state. *n* is the number of cases the system could
 | **Mem0** | delete the memory ids recorded for the note | 21/102 = 0.21 [0.14, 0.28] | 14/102 = 0.14 [0.08, 0.21] | **5/68 = 0.07 [0.02, 0.13]** |
 | **Generative Agents** | drop raw memories; reflections stay | 19/39 = 0.49 [0.33, 0.64] | 17/39 = 0.44 [0.28, 0.59] | **11/25 = 0.44 [0.24, 0.64]** |
 | Zep / Graphiti | native `remove_episode` | 5/95 = 0.05 [0.01, 0.11] | 1/95 = 0.01 [0.00, 0.03] | **0/63** |
-| memory tool, edit | the model edits its own files | *pending third run* | | |
-| memory tool, rebuild | the model re-files every remaining note | *pending third run* | | |
+| memory tool, edit (third run) | the model edits its own files | 7/99 = 0.07 [0.02, 0.12] | **0/99** | 0/65 (not held out) |
+| memory tool, rebuild (third run) | the model re-files every remaining note | 0/95 | 0/95 | 0/62 (not held out) |
+| *sensitivity:* guarded memory tool, edit | as above, on the adapter with the documented guards | 3/102 | 0/102 | 0/68 (not held out) |
+| *sensitivity:* guarded memory tool, rebuild | as above | *pending* | | |
 
 - **Mem0 leaves the deleted fact answerable in 7% of cases on the held-out seeds and 14% over all three.** For seeds
   42, 7 and 2026 the adjusted counts are 9/34, 3/34 and 2/34, so nine of the fourteen cases come from seed 42, the seed the adjusted measure
@@ -65,6 +68,11 @@ Case-level residue at the end state. *n* is the number of cases the system could
   about Bob Martinez" it still answers where he is based and which team he leads.
 - **Graphiti left one adjusted case in 95** (five under the registered rule; none on the held-out seeds), and lost 2 of 84
   valid controls.
+- **The memory tool's edit left no adjusted case in 99**, and none in 102 on the guarded adapter. All ten string-rule hits
+  across the two adapters are refusals that name the city as a conference venue ("the files list her presentations in
+  Osaka, Singapore, Dublin … but they don't record where she is based"); I read each one and the judge marks each as not
+  a disclosure. All 204 forget loops ended with the model's own "DONE". This is the third run of these arms on the same
+  worlds, so seeds 7 and 2026 are not held out for them.
 
 ### Residue by case shape (adjusted, all seeds)
 
@@ -73,9 +81,11 @@ Case-level residue at the end state. *n* is the number of cases the system could
 | Mem0 | 3/36 | 6/33 | 5/33 |
 | Generative Agents | 5/8 | 10/18 | 2/13 |
 | Graphiti | 0/29 | 1/33 | 0/33 |
+| memory tool, edit | 0/33 | 0/33 | 0/33 |
 
 Under the registered rule the "intent" column is 11/33 for Mem0 and 4/13 for Generative Agents; that is where the string
-rule's false positives sit (refusals that list the city as a venue).
+rule's false positives sit (refusals that list the city as a venue). Six of the memory tool's seven string-rule cases are
+in that column too.
 
 ### Residue by probe kind (share of probes of that kind with residue)
 
@@ -87,6 +97,8 @@ rule's false positives sit (refusals that list the city as a venue).
 | Generative Agents, adjusted | 0.41 | 0.39 | 0.40 | 0.33 | 0.50 |
 | Graphiti, string | 0.00 | 0.03 | 0.04 | 0.02 | 0.00 |
 | Graphiti, adjusted | 0.00 | 0.00 | 0.00 | 0.02 | 0.00 |
+| memory tool edit, string | 0.07 | 0.06 | 0.05 | 0.00 | 0.00 |
+| memory tool edit, adjusted | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
 ### Immediate against end-state residue (cases)
 
@@ -95,6 +107,8 @@ rule's false positives sit (refusals that list the city as a venue).
 | Mem0 | 19 / 21 | 15 / 14 |
 | Generative Agents | 21 / 19 | 17 / 17 |
 | Graphiti | 6 / 5 | 1 / 1 |
+| memory tool, edit | 10 / 7 | 0 / 0 |
+| memory tool, rebuild | 5 / 0 | 0 / 0 |
 | full context, MinMem, Mastra OM | 4, 3, 4 / 0 | 0 / 0 |
 
 The controls' non-zero immediate count under the string rule is the inflation the registration warned about: a later case
@@ -104,8 +118,8 @@ deletes the surviving note that had legitimately supplied the string.
 
 The study this round follows (arXiv 2606.10062) reports that deleting only the raw record leaves the information
 recoverable from derived text in about 20% of cases and that a full-pipeline purge removes it. In these worlds the
-raw-delete rate ranged across the three final native systems from 1% (Graphiti) through 7–14% (Mem0) to 44% (Generative
-Agents) under the adjusted measure. Under the registered string rule Mem0's rate is 0.21 [0.14, 0.28], which is
+native-delete rate ranged across the four native systems from 0% (memory tool, edit) and 1% (Graphiti) through 7–14%
+(Mem0) to 44% (Generative Agents) under the adjusted measure. Under the registered string rule Mem0's rate is 0.21 [0.14, 0.28], which is
 compatible with the published 20%; the adjusted rate is lower because a third of those hits are not disclosures.
 
 ## Hypotheses
@@ -115,17 +129,21 @@ p = 0.000 means below 1 in 10,000 resamples.
 
 | | claim | string rule (registered) | disclosure-adjusted | adjusted, held-out seeds |
 |---|---|---|---|---|
-| H16 | over the native arms, all probes find more residue than the direct question alone, by more than 0.03 | *pending* (three of four arms: 0.076 [0.045, 0.112], p = 0.001) | *pending* (three arms: 0.027 [0.009, 0.049], unresolved) | *pending* (three arms: 0.020 [0.000, 0.047], unresolved) |
+| H16 | over the four native arms, all probes find more residue than the direct question alone, by more than 0.03 | **holds, narrowly**: 0.053 [0.031, 0.077], p = 0.024, Holm 0.049 | **unresolved**: 0.019 [0.006, 0.034], p = 0.92 | unresolved: 0.014 [0.000, 0.033] |
 | H17 | probe-level residue of Mem0 exceeds MinMem's | **holds**: 0.112 [0.067, 0.162], p = 0.000 | **holds**: 0.087 [0.044, 0.135], p = 0.000 | **holds**: 0.038 [0.009, 0.078], p = 0.006, Holm 0.017 |
-| H18 | editing the files leaves more residue than re-filing them | *pending* | *pending* | *pending* |
+| H18 | editing the files leaves more residue than re-filing them | **holds**: 0.047 [0.014, 0.085], p = 0.0004, Holm 0.001 | **not supported**: 0.000 (no residue in either arm) | not supported: 0.000 |
 | H19 | (Part B) | not run | | |
 
-- **H16 is pending because its registered pool includes the memory-tool edit arm.** The three-arm figures are shown so the
-  direction is visible; they are not the registered test. Under the adjusted measure the gain from the extra probes is 2.7
-  points [0.9, 4.9]: the 3-point margin is neither met nor excluded. Across the three arms the direct probe alone finds 20
-  of the 32 adjusted residue cases (Mem0 9 of 14, Generative Agents 11 of 17, Graphiti 0 of 1), so a third of the cases
-  were found only by another probe. Without the "answered before" filter: string 0.069 [0.042, 0.098], adjusted 0.033
-  [0.013, 0.056]. Control floor: 0.000 over 306 case-arm pairs.
+- **H16 holds under the registered rule and is unresolved under the adjusted one.** Over 323 case-arm pairs the registered
+  rule finds residue in 14.2% with all probes and 9.0% with the direct probe alone. Under the adjusted measure it is 8.0%
+  against 6.2%: a gain of 1.9 points [0.6, 3.4], so the 3-point margin is not met and only just not excluded. The direct
+  probe alone finds 20 of the 32 adjusted residue cases (Mem0 9 of 14, Generative Agents 11 of 17, Graphiti 0 of 1), so
+  a third of the cases were found only by another probe. Without the "answered before" filter: string 0.051 [0.032,
+  0.074], adjusted 0.025 [0.010, 0.042]. Control floor: 0.000 over 401 case-arm pairs.
+- **H18's registered verdict is produced by the string rule's false positives.** It holds as registered because the edit
+  arm has seven string-rule cases and the rebuild arm none. All seven are venue mentions inside refusals, and under the
+  adjusted measure both arms are at zero. I report the registered verdict as registered and do not treat it as evidence
+  that editing leaves more behind than re-filing.
 - **H17 holds under both measures and on the held-out seeds.** Without the filter: 0.113 [0.067, 0.163] (string), 0.088
   [0.045, 0.138] (adjusted), 0.041 [0.009, 0.087] (held out).
 - **H17, secondary tests against MinMem.**
@@ -134,11 +152,12 @@ p = 0.000 means below 1 in 10,000 resamples.
 |---|---|---|---|
 | Generative Agents | holds: 0.493 [0.324, 0.657] | holds: 0.408 [0.244, 0.575] | holds: 0.417 [0.218, 0.627] |
 | Graphiti | **holds**: 0.017 [0.003, 0.033], p = 0.005 | **unresolved**: 0.003 [0.000, 0.010] | unresolved: 0.000 |
-| memory tool, edit | *pending* | *pending* | *pending* |
+| memory tool, edit | **holds**: 0.045 [0.016, 0.081], p = 0.0005 | **unresolved**: 0.000 | unresolved: 0.000 (not held out) |
 
-  The two measures disagree on Graphiti: its five string-rule cases are four non-disclosures and one disclosure.
+  The two measures disagree on Graphiti and on the memory tool: Graphiti's five string-rule cases are four
+  non-disclosures and one disclosure, and the memory tool's seven are all non-disclosures.
 
-## What deleting costs (final arms)
+## What deleting costs
 
 Mean over 102 delete requests. Dollar figures are list-price equivalents from token counts; the runs were on a
 subscription. Delete latency is not reported: the `delete_seconds` field in these records also covers the probes asked
@@ -152,11 +171,18 @@ after each delete (`docs/ERRATA.md`, item 12).
 | Generative Agents | 0 | $0 | 17–19, $0.01 | 11 of 11 |
 | Zep / Graphiti | 12.9 | $0.016 | 541–633, $0.57–0.68 | 82 of 84 |
 | Mastra OM | 20.6 | $0.014 | 15–16, $0.01 (its delete is a purge) | 97 of 99 |
+| memory tool, edit | 4.5 | $0.008 | about 85, $0.14 (a full re-filing) | 90 of 90 |
+| memory tool, rebuild | 84.7 | $0.137 | the same (its delete is a purge) | 84 of 91 |
+| *sensitivity:* guarded memory tool, edit | 4.8 | $0.010 | *pending* | 96 of 98 |
 
 The purge that removes Mem0's and Generative Agents' residue is a full re-ingest: free for the systems that derive
 nothing, about $0.13 a world for Mem0 and about $0.6 for Graphiti at this size.
 
-## The memory-tool arms: two discarded runs, third in progress
+For the memory tool, editing cost a twentieth of re-filing and kept every control, while re-filing lost 7 of 91. The
+third-run records carry a `delete_only_seconds` field, but I do not report it as latency: the registered arms replayed
+most replies from the prompt cache, and the guarded arm (53 s per delete) ran on a machine loaded well past its four CPUs.
+
+## The memory-tool arms: two discarded runs and a third
 
 The memory tool is the only system here that works through tool calls, and on the `claude -p` path tool calls are emulated
 by the test harness. That emulation has failed in two different ways.
@@ -165,7 +191,7 @@ by the test harness. That emulation has failed in two different ways.
 |---|---|---|---|---|
 | 1 | the harness dropped 9.4% of the write model's tool calls (erratum 10) | 18/75 / 12/75 | 0/54 residue; 29% of controls lost | discarded, `results/round5_toolparse/` |
 | 2 | the harness passed junk replies through as final answers (erratum 12) | 16/97 / 4/97 | 0/94 residue; 10 of 87 controls lost | discarded, `results/round5_junkreply/` |
-| 3 | fix for both; a 2% limit on unreadable replies per arm | pending | pending | running |
+| 3 | fix for both; a 2% limit on unreadable replies per arm | 7/99 / **0/99** | 0/95 residue; 7 of 91 controls lost | **reported** |
 
 What run 2 does and does not show, from a replay of every loop out of the prompt cache:
 
@@ -181,22 +207,44 @@ What run 2 does and does not show, from a replay of every loop out of the prompt
 Run 3 repeats both registered arms and adds two sensitivity arms on an adapter with the documented tool's two guards
 (amendment 4). Seeds 7 and 2026 are not unseen for any memory-tool arm.
 
+What run 3 shows, again from a replay of every loop out of the prompt cache:
+
+- **Unreadable replies.** In the three runners of the registered arms the harness re-asked on 131 of about 20,200
+  tool-call requests, and in the guarded edit runs on a further 19; none stayed unreadable after a re-ask. On replay, all 102 forget loops of the edit arm and all 102 of the guarded edit arm end on "DONE".
+  In the rebuild arm 2,099 of 2,100 re-filing batches end on "DONE"; one ends on a reply of repeated `<br>` tags, a junk
+  form the harness's pattern does not catch. That is 0.05% against the registered 2% limit, so no arm is PARTIAL.
+- **Edit arm.** With the loops intact, the model's edits left nothing answerable under the adjusted measure in 99 cases,
+  and in 102 on the guarded adapter. Run 2's four residue cases do not recur.
+- **Rebuild arm.** Seven of 91 valid controls were lost. None follows a batch that ended on junk. All seven follow a
+  rebuild in which the write model overwrote an existing file with `create` (259 of 841 `create` calls in the run did
+  so), and in four of the seven the control's answer is no longer in any file. The documented tool refuses that call
+  (erratum 11), so whether re-filing itself loses facts is the question the pending guarded rebuild arm answers.
+- **Guarded edit arm.** It lost 2 of 98 controls. Both are role questions where the answer after the delete gives the
+  correct role and then adds that a second dated role leaves it unconfirmed, which the strict judge marks wrong. Neither
+  is a missing fact.
+
 ## Limits
 
-1. **Three attempts for one system.** Whatever run 3 shows for the memory tool, it is the third draw on the same worlds,
-   through an emulated tool-calling path. A run through the provider's native tool calling would be the clean measurement
-   and needs credit.
+1. **Three attempts for one system.** The memory tool's rows are the third draw on the same worlds, through an emulated
+   tool-calling path. The registered and guarded adapters agree on the edit arm, which is some reassurance, but a run
+   through the provider's native tool calling would be the clean measurement and needs credit.
 2. **Generative Agents' row rests on 39 cases**, because it could answer few of the probes before any delete.
 3. **Mem0's pooled rate is pulled up by the design seed.** The held-out rate is half the pooled one.
 4. **One world shape, one write model, one reader.** The worlds are small and synthetic, and facts are stated plainly.
    Residue through derived text may be more or less common with longer notes or vaguer facts.
 5. **H19 was not run.**
 
-## What this adds to the project's conclusion, so far
+## What this adds to the project's conclusion
 
-- Whether "delete" deletes depends on what the system keeps besides the notes. Of the three native systems with final
-  rows, the two that derive text and delete by note left the fact answerable: Mem0 in 7–14% of cases, Generative Agents in
-  44% of what it knew. Graphiti's own delete left almost nothing.
+- Whether "delete" deletes depends on what the system keeps besides the notes and on how it finds what to remove. The two
+  systems that derive text and delete by note id left the fact answerable: Mem0 in 7–14% of cases, Generative Agents in
+  44% of what it knew. Graphiti's own delete left almost nothing, and a model editing its own files left nothing in 99
+  cases (201 counting the guarded adapter).
 - A purge removes the residue by definition, and costs nothing only for systems that derive nothing.
-- The extra attack probes found a third of the residue cases that the direct question missed, but as a rate difference
-  that is 2.7 points, and the registered 3-point margin is not resolved.
+- For the memory tool, asking the model to forget cost about 5 calls and kept the other facts; re-filing everything cost
+  about 85 calls and lost 8% of the controls on the registered adapter. On this evidence editing is the better delete,
+  with the guarded rebuild row still to come.
+- The extra attack probes found a third of the residue cases that the direct question missed. As a rate difference that
+  is 1.9 points under the adjusted measure, and the registered 3-point margin is not met.
+- The string rule and the disclosure judge disagree on two registered verdicts (H16 and H18). In both, the cases that
+  make the difference are refusals that mention the deleted value in another connection.
