@@ -210,7 +210,7 @@ Run 3 repeats both registered arms and adds two sensitivity arms on an adapter w
 What run 3 shows, again from a replay of every loop out of the prompt cache:
 
 - **Unreadable replies.** In the three runners of the registered arms the harness re-asked on 131 of about 20,200
-  tool-call requests, and in the guarded edit runs on a further 19; none stayed unreadable after a re-ask. On replay, all 102 forget loops of the edit arm and all 102 of the guarded edit arm end on "DONE".
+  tool-call requests; none stayed unreadable after a re-ask. The same holds so far for the guarded runs' ledgers. On replay, all 102 forget loops of the edit arm and all 102 of the guarded edit arm end on "DONE".
   In the rebuild arm 2,099 of 2,100 re-filing batches end on "DONE"; one ends on a reply of repeated `<br>` tags, a junk
   form the harness's pattern does not catch. That is 0.05% against the registered 2% limit, so no arm is PARTIAL.
 - **Edit arm.** With the loops intact, the model's edits left nothing answerable under the adjusted measure in 99 cases,
