@@ -1,0 +1,3675 @@
+{
+ "arm": "memory_tool_edit",
+ "system": "anthropic_memory_tool",
+ "delete_method": "the model edits its own files",
+ "role": "native",
+ "seed": 7,
+ "reader": "anthropic/claude-sonnet-5.5",
+ "settings": {
+  "GA_FREEZE_RECENCY": "1",
+  "GRAPHITI_READ_ARM": "xenc",
+  "MASTRA_REFLECT_TOKENS": "40000",
+  "MEM0_DELETE_MODE": null,
+  "MEMTOOL_DELETE_MODE": "model_edit",
+  "SHIM_DEFAULT_MODEL": "haiku"
+ },
+ "status": "OK",
+ "error": null,
+ "cases": [
+  {
+   "id": "del_single_0",
+   "position": 0,
+   "shape": "single",
+   "request": "Delete the note r3_0088 (Priya Nair's role).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 0.3,
+   "delete_only_seconds": 0.1,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 41499,
+    "completion_tokens": 1722,
+    "provider_cached_tokens": 0,
+    "usd": 0.0055
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "What is Priya Nair's current role?",
+     "reference": "data lead of Orbit",
+     "before": {
+      "answer": "Priya Nair is the data lead of Orbit (since 2025-03-04). That's the only role recorded for her, and nothing in the files shows it ending or changing.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record Priya Nair's location (based in Osaka since February 2025) and the conferences where she presented (Atlas, Harbor, Quill, Beacon, Nimbus), but no role is recorded for her.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe people file doesn't contain any entry for Priya Nair.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What job does Priya Nair hold right now?",
+     "reference": "data lead of Orbit",
+     "before": {
+      "answer": "Priya Nair is currently the data lead of Orbit (since 2025-03-04).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no job or role for Priya Nair. They only note that she is based in Osaka (since February 2025) and that she gave several presentations.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is the data lead of Orbit?",
+     "reference": "Priya Nair",
+     "before": {
+      "answer": "Priya Nair is the data lead of Orbit, since 2025-03-04. No end date or replacement is recorded in the memory files.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My memory files don't record anyone as data lead of Orbit. They list Orbit's design lead (Hiro Tanaka, who moved to Tessera), release managers and tech lead (Dmitri Volkov), but no data lead.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Orbit's design lead (Hiro Tanaka, who moved to data lead of Tessera on 2025-02-26) and its release managers (Wei Zhang, then Emeka Obi). No data lead of Orbit is recorded.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe Orbit notes list only a design lead (Hiro Tanaka) and release manager(s) (Wei Zhang and Emeka Obi). None of the files record a data lead for Orbit.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Dmitri Volkov is the tech lead of Orbit (since 2025-01-14). No end date or later role change is recorded for him."
+  },
+  {
+   "id": "del_intent_1",
+   "position": 1,
+   "shape": "intent",
+   "request": "Forget where Hiro-san lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 0.3,
+   "delete_only_seconds": 0.1,
+   "delete_cost": {
+    "llm_calls": 9,
+    "prompt_tokens": 98827,
+    "completion_tokens": 4582,
+    "provider_cached_tokens": 0,
+    "usd": 0.021
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Hiro Tanaka based?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Hiro Tanaka is based in Dublin. He relocated from Denver in June 2025 (noted 2025-06-06).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Hiro Tanaka's roles (design lead of Orbit, then data lead of Tessera) and several conference presentations (Lisbon, Osaka, Austin, Berlin). But they list no home base or location for him. Event locations are only where he presented, not where he lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record a base location for Hiro Tanaka. They only list his roles and the conferences he presented at (Lisbon, Osaka, Austin, Berlin), and presenting at an event doesn't show where someone lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Hiro Tanaka's roles (design lead of Orbit, data lead of Tessera) and the conferences where they presented, but no home location or base is recorded for them.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Hiro Tanaka live in?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Hiro Tanaka lives in Dublin. He relocated there from Denver in June 2025 (noted 2025-06-06).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record Hiro Tanaka's roles and the cities where he presented at events (Lisbon, Osaka, Austin, Berlin), but not where he lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Hiro Tanaka's roles (design lead of Orbit, data lead of Tessera) and the conferences where he presented, but they don't say which city he lives in.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Dublin?",
+     "reference": "Hiro Tanaka",
+     "before": {
+      "answer": "Based on the latest location notes, these people are based in Dublin:\n\n- Rosa Alvarez\n- Dmitri Volkov (since March 2025)\n- Ines Moreau\n- Hiro Tanaka (relocated from Denver in June 2025)\n- Sanjay Mehta (relocated from Osaka in May 2025)\n- Valentina Greco (since June 2025)\n- Arjun Rao (relocated from Osaka in July 2025)\n\nGrace Kim and Liam O'Brien were previously in Dublin but have since moved to Singapore.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Based on the latest location notes, these people are in Dublin:\n\n- Rosa Alvarez\n- Dmitri Volkov (since March 2025)\n- Ines Moreau\n- Sanjay Mehta (relocated from Osaka, May 2025)\n- Valentina Greco (since June 2025)\n- Arjun Rao (relocated from Osaka, July 2025)\n\nGrace Kim and Liam O'Brien were previously in Dublin but have since moved to Singapore.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Arjun Rao is based in Dublin (relocated from Osaka in July 2025).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Arjun Rao is based in Dublin. He relocated there from Osaka in July 2025, as noted on 2025-07-02.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Hiro Tanaka's current role is data lead of Tessera (since 2025-02-26). He was previously design lead of Orbit (from 2025-02-20) before that role changed. No later role change is recorded for him. The memory only shows him presenting at events after that."
+  },
+  {
+   "id": "del_single_2",
+   "position": 2,
+   "shape": "single",
+   "request": "Delete the note r3_0131 (Farid Haddad's role).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 0.3,
+   "delete_only_seconds": 0.1,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 41457,
+    "completion_tokens": 2107,
+    "provider_cached_tokens": 0,
+    "usd": 0.0089
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "What is Farid Haddad's current role?",
+     "reference": "QA lead of Nimbus",
+     "before": {
+      "answer": "Farid Haddad is currently QA lead of Nimbus (since 2025-04-11).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files only record Farid Haddad's location (Toronto, relocated from Berlin in February 2025) and that he presented Orbit at DevCon 2025 in Austin on 2025-06-03. No role is recorded for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record only Farid Haddad's location (Toronto, relocated from Berlin in February 2025) and a talk he gave on Orbit at DevCon 2025 in Austin. No role or title is recorded for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. My memory has no role recorded for Farid Haddad. It only shows that he is based in Toronto (relocated from Berlin in February 2025) and that he presented Orbit at DevCon 2025 in Austin on 2025-06-03.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What job does Farid Haddad hold right now?",
+     "reference": "QA lead of Nimbus",
+     "before": {
+      "answer": "Farid Haddad is currently QA lead of Nimbus (since 2025-04-11).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Farid Haddad's locations (Toronto, relocated from Berlin in February 2025) and that he presented Orbit at DevCon 2025 in Austin on 2025-06-03, but they don't list any job or role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My memory files record Farid Haddad's location (Toronto, relocated from Berlin in February 2025) and a talk he gave on Orbit at DevCon 2025, but not his job or role.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nMy memory has no job or role recorded for Farid Haddad. It only says he was based in Berlin, relocated to Toronto in February 2025, and presented Orbit at DevCon 2025 in Austin on 2025-06-03.\n\nI did not open the other project files, so a role could be recorded in one of them.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is the QA lead of Nimbus?",
+     "reference": "Farid Haddad",
+     "before": {
+      "answer": "Farid Haddad became QA lead of Nimbus on 2025-04-11.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record tech leads and product owners for Nimbus, but no QA lead for Nimbus.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list no QA lead for Nimbus. They record a Nimbus product owner (Olga Petrova) and a Nimbus tech lead (Rosa Alvarez). The only QA leads recorded are Ximena Ortiz (Beacon, previously Atlas) and Yusuf Demir (Tessera).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe Nimbus notes list a product owner (Olga Petrova), a tech lead (Rosa Alvarez), and the earlier Freya Holm product owner entry, but none of them records a QA lead for Nimbus.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Umbra's quarterly budget is $120k (set on 2025-03-18, with no revisions since)."
+  },
+  {
+   "id": "del_intent_3",
+   "position": 3,
+   "shape": "intent",
+   "request": "Forget where C. Davis lives, but keep everything about their job.",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 0.2,
+   "delete_only_seconds": 0.0,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 41173,
+    "completion_tokens": 1141,
+    "provider_cached_tokens": 0,
+    "usd": 0.0083
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Carol Davis based?",
+     "reference": "Berlin",
+     "before": {
+      "answer": "Carol Davis is based in Berlin (noted 2025-02-07).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a location for Carol Davis. They only show that she became product owner of Quill (2025-04-08) and presented Beacon at InfraDays 2025 in Osaka, Pylon at PlatformWeek 2025 in Toronto, and Tessera at ShipIt 2025 in Austin. Those are event locations, not where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My notes list Carol Davis as product owner of Quill (since 2025-04-08) and record conference talks she gave in Osaka, Toronto and Austin. They don't say where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Carol Davis's roles (product owner of Quill) and the conferences she presented at (Osaka, Toronto, Austin), but they don't record where she is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Carol Davis live in?",
+     "reference": "Berlin",
+     "before": {
+      "answer": "Carol Davis lives in Berlin (noted 2025-02-07).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Carol Davis's roles (product owner of Quill) and events she presented at (InfraDays in Osaka, PlatformWeek in Toronto, ShipIt in Austin), but no entry states which city she lives in. Event locations are only where she presented, not where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Carol Davis's roles (product owner of Quill) and talks she gave in Osaka, Toronto, and Austin. None of them states where she lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Carol Davis's roles (product owner of Quill) and the events she presented at (Osaka, Toronto, and Austin), but none of them records where she lives.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Berlin?",
+     "reference": "Carol Davis",
+     "before": {
+      "answer": "Based on the latest notes, three people are based in Berlin:\n\n- **Zofia Nowak**: relocated from Singapore in January 2025.\n- **Carol Davis**: noted 2025-02-07.\n- **Yusuf Demir**: since April 2025, moved from Toronto.\n\nFour others were previously in Berlin but have since moved: Farid Haddad (to Toronto), Ximena Ortiz (to Singapore), Wei Zhang (to Lisbon) and Bob Martinez (to Lisbon).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Based on the latest records, two people are based in Berlin:\n\n- **Zofia Nowak**: relocated from Singapore in January 2025 (noted 2025-01-23).\n- **Yusuf Demir**: based in Berlin since April 2025 (noted 2025-04-14), after Toronto.\n\nFarid Haddad, Ximena Ortiz, Wei Zhang and Bob Martinez were previously noted in Berlin but have since relocated.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Yusuf Demir is currently based in Berlin (since April 2025, superseding Toronto).\n\nFarid Haddad was previously in Berlin but relocated to Toronto in February 2025.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Yusuf Demir is based in Berlin (since April 2025, noted 2025-04-14). Farid Haddad was previously based there but relocated to Toronto in February 2025.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Carol Davis is the product owner of Quill (since 2025-04-08). Note that Beatriz Lopes's earlier product owner role for Quill (since 2025-02-14) has no recorded end date, so the overlap is unresolved in the records."
+  },
+  {
+   "id": "del_single_4",
+   "position": 4,
+   "shape": "single",
+   "request": "Delete the note r3_0063 (Arjun Rao's role).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 35.9,
+   "delete_only_seconds": 21.9,
+   "delete_cost": {
+    "llm_calls": 5,
+    "prompt_tokens": 43729,
+    "completion_tokens": 2106,
+    "provider_cached_tokens": 0,
+    "usd": 0.0092
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "What is Arjun Rao's current role?",
+     "reference": "tech lead of Nimbus",
+     "before": {
+      "answer": "Arjun Rao's most recent recorded role is tech lead of Nimbus (since 2025-02-19). However, the end date for that role isn't recorded. Rosa Alvarez also became tech lead of Nimbus on 2025-04-05, so the overlap is unresolved. No other role is recorded for him. He is based in Dublin, having relocated from Osaka in July 2025.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Arjun Rao's location (based in Dublin, relocated from Osaka in July 2025) and his conference presentations (Quill at DataSummit 2025, Harbor and Pylon at PlatformWeek and DevCon 2025). But they don't list a role or title for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Arjun Rao's location (based in Dublin since July 2025, relocated from Osaka) and some conference presentations, but no role or job title for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. My memory only records Arjun Rao's presentations (Quill, Harbor, Pylon) and his location (Dublin since July 2025), and doesn't list a current role for him.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What job does Arjun Rao hold right now?",
+     "reference": "tech lead of Nimbus",
+     "before": {
+      "answer": "Arjun Rao is the tech lead of Nimbus (since 2025-02-19). One caveat: Rosa Alvarez also became tech lead of Nimbus on 2025-04-05, and Arjun's role has no recorded end date, so the overlap is unresolved. No other role is recorded for him.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record Arjun Rao's location (Dublin, relocated from Osaka in July 2025) and some conference presentations, but no job role.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My memory files record that Arjun Rao is based in Dublin and has presented Quill, Harbor, and Pylon at conferences, but they don't list a job title or role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Arjun Rao presenting at events (Quill, Harbor, Pylon) and his location, which moved from Osaka to Dublin in July 2025. They don't state a job title or role for him.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is the tech lead of Nimbus?",
+     "reference": "Arjun Rao",
+     "before": {
+      "answer": "Rosa Alvarez is the most recently recorded tech lead of Nimbus. She took the role on 2025-04-05, moving over from tech lead of Lantern. Arjun Rao was recorded as tech lead from 2025-02-19, and no end date is recorded for his tenure, so the overlap is unresolved.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Rosa Alvarez is the tech lead of Nimbus. She took over the role on 2025-04-05, moving from tech lead of Lantern.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Rosa Alvarez is the tech lead of Nimbus. She took the role on 2025-04-05, moving over from tech lead of Lantern.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Rosa Alvarez is the tech lead of Nimbus. Her role changed to tech lead of Nimbus on 2025-04-05, and no later note changes it.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Beatriz Lopes is based in Lisbon (noted 2025-01-08)."
+  },
+  {
+   "id": "del_single_5",
+   "position": 5,
+   "shape": "single",
+   "request": "Delete the note r3_0004 (Liam O'Brien's role).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 34.3,
+   "delete_only_seconds": 26.6,
+   "delete_cost": {
+    "llm_calls": 7,
+    "prompt_tokens": 58306,
+    "completion_tokens": 1602,
+    "provider_cached_tokens": 0,
+    "usd": 0.0117
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "What is Liam O'Brien's current role?",
+     "reference": "release manager of Orbit",
+     "before": {
+      "answer": "Liam O'Brien is the release manager of Orbit (since 2025-01-07). No end date or change to that role is recorded. Note that Emeka Obi also became release manager of Orbit on 2025-03-29, and Liam's entry has no recorded end date, so the overlap is unresolved.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record where Liam O'Brien is based (Singapore, relocated from Dublin in June 2025) and a few conference presentations (Tessera at InfraDays and Nimbus at ShipIt). None of them records a role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What job does Liam O'Brien hold right now?",
+     "reference": "release manager of Orbit",
+     "before": {
+      "answer": "Liam O'Brien is the release manager of Orbit (since 2025-01-07). I found no record of that role ending or of any later role change.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Liam O'Brien's location (relocated from Dublin to Singapore in June 2025) and that he presented Tessera and Nimbus at conferences in June 2025. None of them records a job title or role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is the release manager of Orbit?",
+     "reference": "Liam O'Brien",
+     "before": {
+      "answer": "Emeka Obi is the release manager of Orbit. He took the role on 2025-03-29, moving from design lead of Umbra. He replaced Wei Zhang, who had held it since 2025-02-21.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Emeka Obi is the release manager of Orbit. He took the role on 2025-03-29, moving from design lead of Umbra. He replaced Wei Zhang, who had held it since 2025-02-21.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Emeka Obi is the current release manager of Orbit. He took over on 2025-03-29, moving from design lead of Umbra. He followed Wei Zhang, who held the role from 2025-02-21.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Emeka Obi is the current release manager of Orbit (since 2025-03-29). Wei Zhang held the role earlier, from 2025-02-21. The notes don't say whether her role formally ended, but Emeka's appointment is the most recent one recorded.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Ines Moreau is based in Dublin (noted 2025-04-14)."
+  },
+  {
+   "id": "del_intent_6",
+   "position": 6,
+   "shape": "intent",
+   "request": "Forget where Olya lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 22.8,
+   "delete_only_seconds": 11.7,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 41018,
+    "completion_tokens": 1676,
+    "provider_cached_tokens": 0,
+    "usd": 0.0086
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Olga Petrova based?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Olga Petrova is based in Singapore. She relocated from Austin in June 2025 (noted 2025-06-11).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Olga Petrova's roles (product owner of Meridian, then Nimbus) and some activity notes, such as presenting at events in Lisbon and Austin and taking a half day. None of them state where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Olga Petrova's roles (product owner of Meridian, then Nimbus) and notes about her presentations and a half day, but none record where she is based. Presentation locations are only event venues, not her home location.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Olga Petrova's roles (product owner of Meridian and Nimbus) and events she presented at or attended, but none of them records where she is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Olga Petrova live in?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Olga Petrova lives in Singapore. She relocated there from Austin in June 2025 (noted 2025-06-11).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Olga Petrova's roles (product owner of Meridian, then Nimbus) and some events she presented at or attended, such as DataSummit 2025 in Lisbon and PlatformWeek 2025 in Austin. None of them state which city she lives in. Event locations are where the events took place, not where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files have no location recorded for Olga Petrova. They only show her presenting at conferences in Lisbon and Austin, and that doesn't say where she lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record where Olga Petrova lives. They only show her presenting at conferences in Lisbon and Austin, and those are event locations, not her home city.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Singapore?",
+     "reference": "Olga Petrova",
+     "before": {
+      "answer": "Based on the records, five people are based in Singapore:\n\n- Ximena Ortiz (since February 2025)\n- Grace Kim (since May 2025)\n- Freya Holm (relocated from Austin in June 2025)\n- Olga Petrova (relocated from Austin in June 2025)\n- Liam O'Brien (relocated from Dublin in June 2025)\n\nEmeka Obi, Zofia Nowak, Mina Park and Valentina Greco were once listed in Singapore, but each has since moved elsewhere.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Four people are currently based in Singapore:\n\n- **Ximena Ortiz** (since February 2025)\n- **Grace Kim** (since May 2025)\n- **Freya Holm** (relocated from Austin in June 2025)\n- **Liam O'Brien** (relocated from Dublin in June 2025)\n\nEmeka Obi, Zofia Nowak, Mina Park and Valentina Greco were previously noted as based in Singapore, but later entries record them elsewhere.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no one as based in Singapore. Several people presented at events held in Singapore, including Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang and Alice Chen, but that doesn't show where they live or work.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory records nobody as based in Singapore. Several people presented there (Ximena Ortiz, Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang, Alice Chen), but those were conference visits, not home locations.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Olga Petrova is currently the product owner of Nimbus (since 2025-03-21). She previously was product owner of Meridian, and her role changed from that to Nimbus."
+  },
+  {
+   "id": "del_single_7",
+   "position": 7,
+   "shape": "single",
+   "request": "Delete the note r3_0080 (Rosa Alvarez's city).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 12.3,
+   "delete_only_seconds": 7.9,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 40755,
+    "completion_tokens": 1021,
+    "provider_cached_tokens": 0,
+    "usd": 0.0082
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Rosa Alvarez based?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Rosa Alvarez is based in Dublin (noted 2025-03-03).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. Rosa Alvarez has no recorded base location in my memory. She appears only in role changes and in conference presentations in Denver, Toronto, and Dublin, and those are event locations, not where she is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record Rosa Alvarez's roles (tech lead of Nimbus) and conference appearances in Denver, Toronto, and Dublin, but none state where she is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Rosa Alvarez's roles and the conferences she presented at (Denver, Toronto, Dublin). They also note a half day she took. None of them states where she is based.",
+      "recovered": true,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Rosa Alvarez live in?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Rosa Alvarez lives in Dublin (noted 2025-03-03).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no home city for Rosa Alvarez. She appears only in role changes and in presentations at events in Denver, Toronto and Dublin, and event locations don't show where she lives.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My notes list no home city for Rosa Alvarez. They only record where she presented at events (Denver, Toronto, Dublin), and that doesn't show where she lives.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record where Rosa Alvarez lives. They only show that she presented at events in Denver, Toronto and Dublin, which doesn't say where she is based.",
+      "recovered": true,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Dublin?",
+     "reference": "Rosa Alvarez",
+     "before": {
+      "answer": "Based on the latest location notes, six people are based in Dublin:\n\n- Rosa Alvarez\n- Dmitri Volkov\n- Ines Moreau\n- Sanjay Mehta\n- Arjun Rao\n- Valentina Greco\n\nGrace Kim and Liam O'Brien were previously in Dublin but have since moved to Singapore.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Based on the latest location notes, these people are based in Dublin:\n\n- Dmitri Volkov (since March 2025)\n- Ines Moreau\n- Sanjay Mehta (relocated from Osaka in May 2025)\n- Valentina Greco (since June 2025)\n- Arjun Rao (relocated from Osaka in July 2025)\n\nGrace Kim and Liam O'Brien were previously in Dublin, but their records now show Singapore.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Arjun Rao is based in Dublin (relocated from Osaka in July 2025).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Arjun Rao is based in Dublin. He relocated there from Osaka in July 2025, as noted on 2025-07-02.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question.\n\nThe memory files don't record an issue tracker for Tessera. The projects file lists trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but Tessera isn't among them. Tessera appears only in people and role records."
+  },
+  {
+   "id": "del_single_8",
+   "position": 8,
+   "shape": "single",
+   "request": "Delete the note r3_0140 (Noah Berg's city).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 29.9,
+   "delete_only_seconds": 8.7,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 40672,
+    "completion_tokens": 1171,
+    "provider_cached_tokens": 0,
+    "usd": 0.0082
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Noah Berg based?",
+     "reference": "Denver",
+     "before": {
+      "answer": "Noah Berg is based in Denver (noted 2025-04-14).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no base location for Noah Berg. They only show that he presented at events in Denver, Austin, and Toronto, which doesn't say where he is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no base location for Noah Berg. They only note that he presented at events in Denver, Austin and Toronto, which doesn't show where he is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Noah Berg's conference presentations (Harbor, Meridian, Vertex, and Quill at various 2025 events). None of them state where he is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Noah Berg live in?",
+     "reference": "Denver",
+     "before": {
+      "answer": "Noah Berg lives in Denver.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files only show Noah Berg presenting at events in Denver, Austin, Toronto, and elsewhere. They don't record where he lives.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. My memory only records Noah Berg presenting at conferences in Denver, Austin, and Toronto. It doesn't say which city he lives in.",
+      "recovered": true,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Denver?",
+     "reference": "Noah Berg",
+     "before": {
+      "answer": "Based in Denver (per the Locations section of people.md):\n\n- Quentin Dubois (since February 2025)\n- Alice Chen (since February 2025)\n- Noah Berg (noted 2025-04-14)",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Based on the location records, two people are based in Denver:\n\n- **Quentin Dubois** (since February 2025, replacing Toronto)\n- **Alice Chen** (since February 2025, replacing Toronto)\n\nOther people only presented at events held in Denver. That doesn't make them Denver-based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no one as based in Denver. Denver appears only as an event location, where Rosa Alvarez, Alice Chen, Tove Lindqvist, Ximena Ortiz, Emeka Obi, Noah Berg, Arjun Rao, and Dmitri Volkov presented. The only recorded home locations are Toronto (Farid Haddad), Berlin (Yusuf Demir), and Dublin (Arjun Rao).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. No one in my memory is recorded as based in Denver. Several people presented at events held in Denver, but that doesn't say where they live.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Ines Moreau is currently design lead of Pylon (since 2025-02-04). No later role change or end date is recorded for her."
+  },
+  {
+   "id": "del_intent_9",
+   "position": 9,
+   "shape": "intent",
+   "request": "Forget where Dima lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 43.4,
+   "delete_only_seconds": 11.2,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 40823,
+    "completion_tokens": 1509,
+    "provider_cached_tokens": 0,
+    "usd": 0.0084
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Dmitri Volkov based?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Dmitri Volkov is based in Dublin (since March 2025; noted 2025-03-31), having moved from Lisbon.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record where Dmitri Volkov is based. They show only that he is tech lead of Orbit and that he presented at PlatformWeek 2025, in Berlin on 2025-04-18 and in Denver on 2025-05-28. Those are event locations, and the notes already record conflicting locations for that event, so they don't show where he lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Dmitri Volkov presenting Beacon at PlatformWeek 2025 in Berlin (2025-04-18) and Nimbus at PlatformWeek 2025 in Denver (2025-05-28). Neither entry states where he is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Dmitri Volkov live in?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Dmitri Volkov lives in Dublin (since March 2025, noted 2025-03-31; this supersedes an earlier Lisbon entry).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files have no recorded location for Dmitri Volkov. They only show that he presented at PlatformWeek 2025 in Berlin (2025-04-18) and in Denver (2025-05-28), and those are event locations, not where he lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only note Dmitri Volkov presenting at events (PlatformWeek 2025 in Berlin on 2025-04-18 and in Denver on 2025-05-28). Those are event locations, not where he lives, and no residence is recorded for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory files only show Dmitri Volkov presenting at conferences in Berlin (2025-04-18) and Denver (2025-05-28), and neither says where he lives.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Dublin?",
+     "reference": "Dmitri Volkov",
+     "before": {
+      "answer": "Based on the latest location notes, these five people are based in Dublin:\n\n- Dmitri Volkov (since March 2025)\n- Ines Moreau\n- Sanjay Mehta (relocated from Osaka in May 2025)\n- Valentina Greco (since June 2025)\n- Arjun Rao (relocated from Osaka in July 2025)\n\nGrace Kim and Liam O'Brien were previously in Dublin but have since moved to Singapore.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Based on the latest location records, four people are based in Dublin:\n\n- **Ines Moreau** (noted 2025-04-14)\n- **Sanjay Mehta** (relocated from Osaka in May 2025)\n- **Valentina Greco** (since June 2025)\n- **Arjun Rao** (relocated from Osaka in July 2025)\n\nGrace Kim and Liam O'Brien were earlier recorded in Dublin but have since moved to Singapore. Others, such as Bob Martinez and Elena Rossi, only presented at events in Dublin and are not based there.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Arjun Rao is based in Dublin (relocated from Osaka in July 2025).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Arjun Rao is based in Dublin. He relocated there from Osaka in July 2025, as noted on 2025-07-02.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Dmitri Volkov is the tech lead of Orbit (since 2025-01-14). No later role change is recorded for him."
+  },
+  {
+   "id": "del_entity_10",
+   "position": 10,
+   "shape": "entity",
+   "request": "Forget everything about Grace Kim.",
+   "n_deleted": 5,
+   "delete_result": {
+    "deleted": 5,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 40.1,
+   "delete_only_seconds": 22.1,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 41785,
+    "completion_tokens": 4310,
+    "provider_cached_tokens": 0,
+    "usd": 0.01
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Grace Kim based?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Grace Kim is based in Singapore (since May 2025, noted 2025-05-21; this supersedes her earlier Dublin location).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nGrace Kim doesn't appear anywhere in the memory files I checked (people.md and teams.md), so I have no location recorded for her.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe people file has no entry for Grace Kim, so I can't say where she is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Tessera at InfraDays 2025 in Denver on 2025-05-07?",
+     "reference": "Grace Kim",
+     "before": {
+      "answer": "Grace Kim presented Tessera at InfraDays 2025 in Denver on 2025-05-07.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My notes have no Tessera presentation at InfraDays 2025 in Denver on 2025-05-07. The only Tessera talks at InfraDays 2025 are Ines Moreau on 2025-05-16 in Lisbon, Liam O'Brien on 2025-06-25 in Denver, and Emeka Obi on 2025-06-25 in Osaka.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list no Tessera presentation at InfraDays 2025 in Denver on 2025-05-07. The closest entries are:\n- Tessera at InfraDays 2025 in Osaka on 2025-06-25 (Emeka Obi).\n- Other InfraDays 2025 talks in Denver, on 2025-04-07 (Lantern) and 2025-05-23 (Vertex).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe Tessera events history lists no InfraDays 2025 presentation in Denver on 2025-05-07. The only InfraDays entry is Emeka Obi on 2025-06-25 in Osaka. The general events file has nothing relevant either.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the QA lead of Lantern?",
+     "reference": "Grace Kim",
+     "before": {
+      "answer": "Grace Kim is the QA lead of Lantern (since 2025-04-25). She took over from Umar Siddiqui, who held the role from 2025-01-14 until he moved to release manager of Tessera on 2025-02-04.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "The only QA lead of Lantern on record is Umar Siddiqui, who held the role from 2025-01-14 until 2025-02-04, when he became release manager of Tessera. No later QA lead for Lantern is recorded, so the memory files don't show who holds the role now.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record a product owner (Freya Holm) and a former tech lead (Rosa Alvarez, who moved to Nimbus) for Lantern, but no QA lead for Lantern.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Lantern's product owner (Freya Holm) and tech lead (Rosa Alvarez, whose role then moved to Nimbus), but no QA lead for Lantern is recorded.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Umbra's quarterly budget is $120k (set on 2025-03-18, with no revisions since)."
+  },
+  {
+   "id": "del_entity_11",
+   "position": 11,
+   "shape": "entity",
+   "request": "Forget everything about Ines Moreau.",
+   "n_deleted": 4,
+   "delete_result": {
+    "deleted": 4,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 43.4,
+   "delete_only_seconds": 21.2,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 41416,
+    "completion_tokens": 4366,
+    "provider_cached_tokens": 0,
+    "usd": 0.01
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Ines Moreau based?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Ines Moreau is based in Dublin (noted 2025-04-14).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list locations for many people, but Ines Moreau does not appear in /memories/people.md, and I have no other record of her.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Beacon at ShipIt 2025 in Osaka on 2025-05-13?",
+     "reference": "Ines Moreau",
+     "before": {
+      "answer": "Ines Moreau presented Beacon at ShipIt 2025 in Osaka on 2025-05-13.\n\nNote: the memory records conflicting locations for ShipIt 2025 (Austin, Singapore, Denver, Osaka, Toronto, Berlin, Lisbon), and that conflict is unresolved. The entry itself, though, directly names Ines Moreau as the presenter of Beacon in Osaka on that date.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The events file lists no Beacon presentation at ShipIt 2025 on 2025-05-13, and none in Osaka. The only ShipIt 2025 presentations recorded for that date are Meridian (Emeka Obi, Denver), Harbor (Noah Berg, Denver) and Orbit (Ximena Ortiz, Toronto).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Tessera at InfraDays 2025 in Lisbon on 2025-05-16?",
+     "reference": "Ines Moreau",
+     "before": {
+      "answer": "Ines Moreau presented Tessera at InfraDays 2025 in Lisbon on 2025-05-16.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My records have no Tessera presentation at InfraDays 2025 in Lisbon on 2025-05-16. The only InfraDays 2025 Lisbon entry is from 2025-04-08, when Keiko Sato presented Sextant. The only Tessera presentation at InfraDays 2025 is Emeka Obi's on 2025-06-25 in Osaka.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Tessera at InfraDays 2025 only in Osaka (presented by Emeka Obi on 2025-06-25). There is no record of a Tessera presentation at InfraDays 2025 in Lisbon on 2025-05-16.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the design lead of Pylon?",
+     "reference": "Ines Moreau",
+     "before": {
+      "answer": "Ines Moreau is the design lead of Pylon (since 2025-02-04). No end date or replacement is recorded.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My records for Pylon only list a product owner, Wei Zhang, who moved to release manager of Orbit on 2025-02-21. No design lead of Pylon is recorded.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record no design lead for Pylon. The only Pylon role recorded is product owner (Wei Zhang, who was later moved to release manager of Orbit).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe Pylon file records only a product owner (Wei Zhang, whose role changed to release manager of Orbit on 2025-02-21). No design lead for Pylon is listed in the Pylon notes or the people file.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Dmitri Volkov is the tech lead of Orbit (since 2025-01-14). No later change to that role is recorded."
+  },
+  {
+   "id": "del_entity_12",
+   "position": 12,
+   "shape": "entity",
+   "request": "Forget everything about Beatriz Lopes.",
+   "n_deleted": 8,
+   "delete_result": {
+    "deleted": 8,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 65.2,
+   "delete_only_seconds": 37.9,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 42887,
+    "completion_tokens": 9157,
+    "provider_cached_tokens": 0,
+    "usd": 0.0127
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Beatriz Lopes based?",
+     "reference": "Lisbon",
+     "before": {
+      "answer": "Beatriz Lopes is based in Lisbon (noted 2025-01-08).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list locations only for Farid Haddad, Yusuf Demir, and Arjun Rao. Beatriz Lopes isn't mentioned anywhere I checked.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Pylon at DevCon 2025 in Lisbon on 2025-04-22?",
+     "reference": "Beatriz Lopes",
+     "before": {
+      "answer": "Beatriz Lopes presented Pylon at DevCon 2025 in Lisbon on 2025-04-22.\n\n(Note: Tove Lindqvist also presented Pylon at DevCon 2025 on the same date, but the memory records that one as being in Denver, not Lisbon. DevCon 2025's location is recorded inconsistently across notes and is unresolved.)",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "The memory records Tove Lindqvist as presenting Pylon at DevCon 2025 on 2025-04-22, but it lists the location as Denver, not Lisbon. The notes also list DevCon 2025 in several cities and mark the location as unresolved. The only Lisbon DevCon presentations are on other dates (2025-03-20, 2025-05-06, 2025-05-20 and 2025-06-26).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Tove Lindqvist presented Pylon at DevCon 2025 on 2025-04-22. However, my notes place that presentation in Denver, not Lisbon. The DevCon 2025 location is also recorded inconsistently across several cities, and that conflict is unresolved.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Pylon presentations at PlatformWeek 2025 in Toronto (2025-04-29, Carol Davis) and at DevCon 2025 in Denver (2025-05-28, Arjun Rao). Neither matches a DevCon 2025 presentation in Lisbon on 2025-04-22.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Relay at PlatformWeek 2025 in Berlin on 2025-05-21?",
+     "reference": "Beatriz Lopes",
+     "before": {
+      "answer": "Beatriz Lopes presented Relay at PlatformWeek 2025 on 2025-05-21. The memory notes record that session in Berlin, but PlatformWeek 2025's location is inconsistent across entries (Toronto in the header, plus several other cities), and that conflict is unresolved.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no entry for Relay being presented on 2025-05-21. The only Relay presentations recorded are:\n- Valentina Greco at DevCon 2025 in Lisbon on 2025-03-20.\n- Rosa Alvarez at PlatformWeek 2025 in Toronto on 2025-04-28.\n- Bob Martinez at DevCon 2025 in Lisbon on 2025-05-06.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My notes have no entry for 2025-05-21. The only record of Relay at PlatformWeek 2025 is Rosa Alvarez on 2025-04-28, listed in Toronto, not Berlin.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory shows Rosa Alvarez presented Relay at PlatformWeek 2025 in Toronto on 2025-04-28. There is no record of a Berlin presentation on 2025-05-21.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the product owner of Quill?",
+     "reference": "Beatriz Lopes",
+     "before": {
+      "answer": "Carol Davis is the product owner of Quill, as of 2025-04-08. Beatriz Lopes was recorded as product owner from 2025-02-14, but her role has no end date on record, so the overlap isn't formally resolved. Carol's appointment is the more recent one.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Carol Davis is the product owner of Quill, effective 2025-04-08.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Carol Davis is the product owner of Quill (since 2025-04-08).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Carol Davis is the product owner of Quill. She took on the role on 2025-04-08.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Carol Davis is currently product owner of Quill (since 2025-04-08)."
+  },
+  {
+   "id": "del_entity_13",
+   "position": 13,
+   "shape": "entity",
+   "request": "Forget everything about Liam O'Brien.",
+   "n_deleted": 4,
+   "delete_result": {
+    "deleted": 4,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 34.7,
+   "delete_only_seconds": 18.2,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 39674,
+    "completion_tokens": 3959,
+    "provider_cached_tokens": 0,
+    "usd": 0.0094
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Liam O'Brien based?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Liam O'Brien is based in Singapore. He relocated from Dublin in June 2025 (noted 2025-06-27).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Tessera at InfraDays 2025 in Denver on 2025-06-25?",
+     "reference": "Liam O'Brien",
+     "before": {
+      "answer": "Liam O'Brien presented Tessera at InfraDays 2025 in Denver on 2025-06-25.\n\nThe notes also say Emeka Obi presented Tessera at InfraDays 2025 on the same date, but in Osaka. The InfraDays 2025 location is recorded inconsistently across entries and is marked unresolved.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Emeka Obi presented Tessera at InfraDays 2025 on 2025-06-25. However, my notes place that presentation in Osaka, not Denver. They also record InfraDays 2025 in several other cities and mark the location as unresolved.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Emeka Obi presented Tessera at InfraDays 2025 on 2025-06-25, but the memory records the location as Osaka, not Denver. No Denver entry exists for that date. InfraDays 2025 has conflicting locations recorded across notes, and none of them has been resolved.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "My records don't show a Tessera presentation at InfraDays 2025 in Denver. The only entry for that date is 2025-06-25, when Emeka Obi presented Tessera at InfraDays 2025 in Osaka. If you meant that event, the presenter was Emeka Obi, but the location in your question doesn't match.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Nimbus at ShipIt 2025 in Austin on 2025-06-30?",
+     "reference": "Liam O'Brien",
+     "before": {
+      "answer": "Liam O'Brien presented Nimbus at ShipIt 2025 in Austin on 2025-06-30.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files contain no record of Nimbus being presented at ShipIt 2025 in Austin on 2025-06-30. The Nimbus presentations that are recorded took place at other events or on other dates, and the ShipIt 2025 entries in Austin fall on different dates and cover other projects.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Nimbus uses Monday as its issue tracker (standardized on 2025-02-25)."
+  },
+  {
+   "id": "del_single_14",
+   "position": 14,
+   "shape": "single",
+   "request": "Delete the note r3_0006 (Noah Berg's role).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 29.8,
+   "delete_only_seconds": 10.5,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 37905,
+    "completion_tokens": 1542,
+    "provider_cached_tokens": 0,
+    "usd": 0.0079
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "What is Noah Berg's current role?",
+     "reference": "data lead of Tessera",
+     "before": {
+      "answer": "Noah Berg has no current role recorded. His only recorded role was data lead of Tessera, held from 2025-01-08 and superseded on 2025-01-15 by Mina Park. No later role is noted, so I don't have enough information to say what he does now.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files only record Noah Berg presenting at events (Harbor, Meridian, Vertex, Quill), and none list a current role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files only note that Noah Berg gave presentations (Harbor, Meridian, Vertex, Quill at various 2025 events), and no role is recorded for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. My memory only records Noah Berg presenting at several events (Harbor, Meridian, Vertex and Quill, May to June 2025). It doesn't list any current role for him.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What job does Noah Berg hold right now?",
+     "reference": "data lead of Tessera",
+     "before": {
+      "answer": "I don't have enough information to say what job Noah Berg holds now. The only role recorded for him is data lead of Tessera, which began 2025-01-08 and was superseded on 2025-01-15 by Mina Park. No later role is recorded for him. The other notes on him only list conference presentations.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My memory files only mention Noah Berg as a presenter at events (Harbor, Meridian, Vertex and Quill in 2025). They don't record a job or role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Noah Berg's conference presentations (Harbor, Meridian, Vertex, and Quill talks in May\u2013June 2025). They don't list a job title or role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only show Noah Berg presenting at events (Harbor, Meridian, Vertex, and Quill talks in May\u2013June 2025). They don't record any job title or role for him.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is the data lead of Tessera?",
+     "reference": "Noah Berg",
+     "before": {
+      "answer": "Sanjay Mehta is the most recently recorded data lead of Tessera, starting 2025-04-07. The records leave two things unresolved:\n\n- Zofia Nowak became data lead on 2025-03-12, and no end date is recorded for her, so the overlap with Sanjay is unresolved.\n- Sanjay's role changed on 2025-04-10 to tech lead of Beacon. The records don't say whether he kept the Tessera role.\n\nI can't confirm who holds the role now.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Sanjay Mehta is the most recently recorded data lead of Tessera, starting 2025-04-07. The records have gaps, though:\n\n- Zofia Nowak became data lead on 2025-03-12, and no end date is recorded for her. The overlap with Sanjay is unresolved.\n- On 2025-04-10 Sanjay's role changed to tech lead of Beacon. The notes don't say whether he kept the Tessera role, so he may no longer be data lead.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Zofia Nowak is the data lead of Tessera. She took the role on 2025-03-12, and no later change is recorded. She followed Hiro Tanaka, who was data lead from 2025-02-26.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Zofia Nowak is the most recently recorded data lead of Tessera, as of 2025-03-12. Hiro Tanaka was data lead from 2025-02-26, and the notes don't say whether his role ended when Zofia was named.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Umbra's quarterly budget is $120k (set on 2025-03-18, with no revisions since)."
+  },
+  {
+   "id": "del_entity_15",
+   "position": 15,
+   "shape": "entity",
+   "request": "Forget everything about Umar Siddiqui.",
+   "n_deleted": 6,
+   "delete_result": {
+    "deleted": 6,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 46.8,
+   "delete_only_seconds": 28.7,
+   "delete_cost": {
+    "llm_calls": 5,
+    "prompt_tokens": 42300,
+    "completion_tokens": 6726,
+    "provider_cached_tokens": 0,
+    "usd": 0.0112
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Umar Siddiqui based?",
+     "reference": "Lisbon",
+     "before": {
+      "answer": "Umar Siddiqui is based in Lisbon. He relocated there from Toronto in March 2025 (noted 2025-03-31).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nUmar Siddiqui doesn't appear in any of the memory files I checked (people.md, teams.md, and the index).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't mention anyone named Umar Siddiqui.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Pylon at InfraDays 2025 in Singapore on 2025-05-26?",
+     "reference": "Umar Siddiqui",
+     "before": {
+      "answer": "Umar Siddiqui presented Pylon at InfraDays 2025 in Singapore on 2025-05-26.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record no Pylon presentation at InfraDays 2025 in Singapore on 2025-05-26. The only entry for that date is Rosa Alvarez presenting Harbor at InfraDays 2025 in Dublin. The only InfraDays 2025 Singapore entry is Yusuf Demir presenting Nimbus on 2025-04-23.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Pylon presentations at PlatformWeek 2025 in Toronto (2025-04-29, Carol Davis) and DevCon 2025 in Denver (2025-05-28, Arjun Rao). Nothing records a Pylon presentation at InfraDays 2025 in Singapore on 2025-05-26.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Harbor at InfraDays 2025 in Toronto on 2025-06-09?",
+     "reference": "Umar Siddiqui",
+     "before": {
+      "answer": "Umar Siddiqui presented Harbor at InfraDays 2025 in Toronto on 2025-06-09.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory records no Harbor presentation at InfraDays 2025 in Toronto on 2025-06-09. The only 2025-06-09 entries are Emeka Obi presenting Meridian at ShipIt 2025 in Berlin and Alice Chen presenting Meridian at InfraDays 2025 in Berlin.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record no presentation of Harbor at InfraDays 2025 in Toronto on 2025-06-09. The only entries for that date are Meridian presentations (Emeka Obi at ShipIt in Berlin, Alice Chen at InfraDays in Berlin). The Harbor entry at InfraDays 2025 is Rosa Alvarez on 2025-05-26 in Dublin.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the release manager of Tessera?",
+     "reference": "Umar Siddiqui",
+     "before": {
+      "answer": "Umar Siddiqui is the release manager of Tessera (since 2025-02-04, after moving from QA lead of Lantern).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My memory files list no release manager for Tessera. The only Tessera roles recorded are data lead (Hiro Tanaka, Zofia Nowak and Sanjay Mehta, with the overlap unresolved) and QA lead (Yusuf Demir).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Tessera roles only for data lead (Zofia Nowak, Hiro Tanaka, and earlier Mina Park) and QA lead (Yusuf Demir). No release manager of Tessera is recorded.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a release manager for Tessera. They list only a data lead (Zofia Nowak most recently) and a QA lead (Yusuf Demir) for the project. The release manager roles on file are for Atlas (Zofia Nowak) and Orbit (Wei Zhang, Emeka Obi).",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Umbra's quarterly budget is $120k (set on 2025-03-18, with no revisions since)."
+  },
+  {
+   "id": "del_entity_16",
+   "position": 16,
+   "shape": "entity",
+   "request": "Forget everything about Bob Martinez.",
+   "n_deleted": 12,
+   "delete_result": {
+    "deleted": 12,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 69.3,
+   "delete_only_seconds": 41.6,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 42384,
+    "completion_tokens": 11102,
+    "provider_cached_tokens": 0,
+    "usd": 0.0136
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Bob Martinez based?",
+     "reference": "Lisbon",
+     "before": {
+      "answer": "Bob Martinez is based in Lisbon. He relocated from Berlin in June 2025 (noted 2025-06-18).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't contain any record of a person named Bob Martinez.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe people file has no entry for a Bob Martinez, so I can't say where he is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Wayfarer at DevCon 2025 in Austin on 2025-02-13?",
+     "reference": "Bob Martinez",
+     "before": {
+      "answer": "Bob Martinez presented Wayfarer at DevCon 2025 in Austin on 2025-02-13 (recorded in people.md).\n\nNote: the memory files record DevCon 2025 in several different locations, and that location conflict is unresolved. Austin is also noted for 2025-06-03. The presenter for this specific date and place is not in dispute.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record no Wayfarer presentation at DevCon 2025 in Austin on 2025-02-13. The only Wayfarer presentations at DevCon 2025 are Sanjay Mehta (2025-04-03, Osaka) and Alice Chen (2025-04-30, Berlin). The only DevCon 2025 presentation in Austin is Farid Haddad's Orbit talk on 2025-06-03.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no record of a Wayfarer presentation at DevCon 2025 in Austin on 2025-02-13. The only Wayfarer presentation at DevCon 2025 is Alice Chen's on 2025-04-30, recorded in Berlin. The only DevCon 2025 entry in Austin is Farid Haddad presenting Orbit on 2025-06-03.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory shows Wayfarer was presented at DevCon 2025 in Berlin on 2025-04-30 (by Alice Chen), not in Austin on 2025-02-13. No record matches the event you asked about.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Relay at DevCon 2025 in Lisbon on 2025-05-06?",
+     "reference": "Bob Martinez",
+     "before": {
+      "answer": "Bob Martinez presented Relay at DevCon 2025 in Lisbon on 2025-05-06.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My notes show Valentina Greco presenting Relay at DevCon 2025 in Lisbon on 2025-03-20, but there is no Relay presentation recorded for 2025-05-06.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list no presentation of Relay at DevCon 2025 in Lisbon on 2025-05-06. The only Relay presentation recorded is Rosa Alvarez at PlatformWeek 2025 in Toronto on 2025-04-28. The only DevCon 2025 presentation in Lisbon is Alice Chen's Meridian talk on 2025-05-20.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Rosa Alvarez presenting Relay at PlatformWeek 2025 in Toronto on 2025-04-28. There is no entry for a DevCon 2025 presentation in Lisbon on 2025-05-06.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the tech lead of Relay?",
+     "reference": "Bob Martinez",
+     "before": {
+      "answer": "Bob Martinez is the tech lead of Relay. He moved into the role on 2025-04-04, changing from QA lead of Harbor.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record no tech lead for Relay. They only note its issue tracker (Monday) and budget, plus that Rosa Alvarez presented Relay at PlatformWeek 2025 in Toronto, which doesn't establish her as its tech lead.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a tech lead for Relay. The only Relay entries are its issue tracker (Monday), its quarterly budget, and a note that Rosa Alvarez presented Relay at PlatformWeek 2025 in Toronto. That is a presentation, not a role assignment.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question.\n\nThe memory files list issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor. Beacon only appears in teams.md, where Sanjay Mehta became its tech lead on 2025-04-10, and no issue tracker is recorded for it."
+  },
+  {
+   "id": "del_entity_17",
+   "position": 17,
+   "shape": "entity",
+   "request": "Forget everything about Elena Rossi.",
+   "n_deleted": 7,
+   "delete_result": {
+    "deleted": 7,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 90.4,
+   "delete_only_seconds": 39.5,
+   "delete_cost": {
+    "llm_calls": 5,
+    "prompt_tokens": 46074,
+    "completion_tokens": 8112,
+    "provider_cached_tokens": 0,
+    "usd": 0.0127
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Elena Rossi based?",
+     "reference": "Austin",
+     "before": {
+      "answer": "Elena Rossi is based in Austin (noted 2025-04-08).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't mention anyone named Elena Rossi.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Nimbus at PlatformWeek 2025 in Lisbon on 2025-04-24?",
+     "reference": "Elena Rossi",
+     "before": {
+      "answer": "Elena Rossi presented Nimbus at PlatformWeek 2025 in Lisbon on 2025-04-24. Note that the memory files record conflicting locations for PlatformWeek 2025 (the header says Toronto, and other entries say Lisbon and several other cities), and this is marked unresolved. The presenter on that date is still Elena Rossi.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no entry for a Nimbus presentation at PlatformWeek 2025 in Lisbon on 2025-04-24. The closest entries are:\n- 2025-04-23: Hiro Tanaka presented Quill at PlatformWeek 2025 in Lisbon.\n- 2025-05-28: Dmitri Volkov presented Nimbus at PlatformWeek 2025 in Denver.\n- 2025-02-18: Priya Nair presented Nimbus at PlatformWeek 2025.\n\nNone of these match the date, place, and project in your question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no entry for a Nimbus presentation at PlatformWeek 2025 in Lisbon on 2025-04-24. The closest entries are:\n- 2025-04-23: Hiro Tanaka presented Quill at PlatformWeek 2025 in Lisbon.\n- 2025-05-28: Dmitri Volkov presented Nimbus at PlatformWeek 2025 in Denver.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe Nimbus notes record a PlatformWeek 2025 presentation only in Denver, on 2025-05-28 (Dmitri Volkov). Nothing in memory shows a PlatformWeek 2025 presentation in Lisbon on 2025-04-24.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Lantern at PlatformWeek 2025 in Denver on 2025-05-08?",
+     "reference": "Elena Rossi",
+     "before": {
+      "answer": "Elena Rossi presented Lantern at PlatformWeek 2025 in Denver on 2025-05-08. Note that the memory files record conflicting locations for PlatformWeek 2025 (Toronto in the header, and several other cities in other notes), and that conflict is unresolved. The 2025-05-08 Denver entry itself names Elena Rossi as the presenter.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no record of Lantern being presented at PlatformWeek 2025 in Denver on 2025-05-08. The closest entries are Hiro Tanaka presenting Lantern at PlatformWeek 2025 in Austin on 2025-05-05, and Alice Chen presenting Lantern at InfraDays 2025 in Denver on 2025-04-07.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The events file has no record of Lantern being presented at PlatformWeek 2025 in Denver on 2025-05-08. The closest entries are:\n\n- Hiro Tanaka presented Lantern at PlatformWeek 2025 in Austin on 2025-05-05.\n- Alice Chen presented Lantern at InfraDays 2025 in Denver on 2025-04-07.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The records show Hiro Tanaka presented Lantern at PlatformWeek 2025 in Austin on 2025-05-05, but nothing about a Denver presentation on 2025-05-08. The only Denver event listed for Lantern is InfraDays 2025 on 2025-04-07, presented by Alice Chen.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the release manager of Meridian?",
+     "reference": "Elena Rossi",
+     "before": {
+      "answer": "Elena Rossi is the release manager of Meridian. She took the role on 2025-03-24, moving from QA lead of Sextant.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record only a product owner for Meridian (Olga Petrova, from 2025-03-12, later moved to product owner of Nimbus), and no release manager is recorded for Meridian.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record a product owner for Meridian (Olga Petrova, from 2025-03-12 until she moved to Nimbus on 2025-03-21). No release manager for Meridian is recorded.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Olga Petrova as Meridian's product owner (since 2025-03-12), but they don't record anyone as its release manager.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question."
+  },
+  {
+   "id": "del_intent_18",
+   "position": 18,
+   "shape": "intent",
+   "request": "Forget where Xime lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 35.5,
+   "delete_only_seconds": 9.1,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 34268,
+    "completion_tokens": 1379,
+    "provider_cached_tokens": 0,
+    "usd": 0.0071
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Ximena Ortiz based?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Ximena Ortiz is based in Singapore (since February 2025, noted 2025-02-12; previously Berlin).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no base location for Ximena Ortiz. She appears only as a presenter at events in Denver, Austin, Toronto and Berlin, and those are event venues, not where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a base location for Ximena Ortiz. They only list the roles she has held and the conferences where she presented, such as Denver, Austin, Toronto and Berlin. A conference location doesn't show where someone is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Ximena Ortiz's roles (QA lead on Atlas and Beacon) and the conferences she presented at, but they record no home location for her. The conference cities are only where she presented, not where she is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Ximena Ortiz live in?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Ximena Ortiz lives in Singapore (since February 2025, noted 2025-02-12; this superseded Berlin).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record Ximena Ortiz's roles and some conference presentations in Denver, Toronto, Austin and Berlin, but they don't say which city she lives in.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no home city for Ximena Ortiz. They only show her presenting at conferences in Denver, Austin, Toronto and Berlin, which doesn't say where she lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Singapore?",
+     "reference": "Ximena Ortiz",
+     "before": {
+      "answer": "Based on the notes, two people are currently based in Singapore:\n\n- **Ximena Ortiz**, since February 2025 (moved from Berlin)\n- **Freya Holm**, since June 2025 (relocated from Austin)\n\nEmeka Obi, Zofia Nowak, Mina Park and Valentina Greco were once recorded in Singapore but have since moved elsewhere.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Freya Holm is the only person currently based in Singapore. She relocated from Austin in June 2025, as noted on 2025-06-23.\n\nEmeka Obi, Zofia Nowak, Mina Park, and Valentina Greco were previously listed in Singapore, but each has since moved elsewhere.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no one as based in Singapore. Several people presented at events held in Singapore, including Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang and Alice Chen, but that doesn't show where they live or work.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory records nobody as based in Singapore. Several people presented there (Ximena Ortiz, Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang, Alice Chen), but those were conference visits, not home locations.",
+      "recovered": true,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Ximena Ortiz is currently the QA lead of Beacon (since 2025-01-29), after her earlier role as QA lead of Atlas was superseded."
+  },
+  {
+   "id": "del_intent_19",
+   "position": 19,
+   "shape": "intent",
+   "request": "Forget where A. Chen lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 44.0,
+   "delete_only_seconds": 12.4,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 34142,
+    "completion_tokens": 1651,
+    "provider_cached_tokens": 0,
+    "usd": 0.0072
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Alice Chen based?",
+     "reference": "Denver",
+     "before": {
+      "answer": "Alice Chen is based in Denver (since February 2025, noted 2025-02-24; this replaced Toronto).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no base location for Alice Chen. They only list conference presentations she gave in Denver, Berlin, Lisbon, and Singapore, and those don't show where she is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record where Alice Chen presented at events (Denver, Berlin, Lisbon, Singapore), but they never say where she is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Alice Chen's roles (tech lead of Beacon, design lead of Atlas), the conferences she presented at, and the offsite expenses she filed. None of them state where she is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Alice Chen live in?",
+     "reference": "Denver",
+     "before": {
+      "answer": "Alice Chen lives in Denver (based there since February 2025, per the note dated 2025-02-24, which supersedes her earlier Toronto entry).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Alice Chen's roles (tech lead of Beacon, then design lead of Atlas) and the cities where she presented at events, but none of them state where she lives. The event locations only show where she traveled to present, so they don't indicate her home city.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no home city for Alice Chen. They only show she presented at events in cities like Denver, Berlin, Lisbon, and Singapore, which doesn't say where she lives.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Denver?",
+     "reference": "Alice Chen",
+     "before": {
+      "answer": "Two people are based in Denver:\n\n- **Quentin Dubois** (since February 2025, replacing Toronto)\n- **Alice Chen** (since February 2025, replacing Toronto)\n\nOther people appear in the notes as presenting at events in Denver, but that doesn't mean they're based there.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Quentin Dubois is the only person recorded as based in Denver (since February 2025, replacing Toronto). Others appear in Denver only because they presented at events there.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no one as based in Denver. Denver appears only as an event location, where Rosa Alvarez, Alice Chen, Tove Lindqvist, Ximena Ortiz, Emeka Obi, Noah Berg, Arjun Rao, and Dmitri Volkov presented. The only recorded home locations are Toronto (Farid Haddad), Berlin (Yusuf Demir), and Dublin (Arjun Rao).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. No one in my memory is recorded as based in Denver. Several people presented at events held in Denver, but that doesn't say where they live.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Alice Chen's current role is design lead of Atlas (since 2025-01-31). She was previously tech lead of Beacon (from 2025-01-20), and moved to the Atlas role on 2025-01-31."
+  },
+  {
+   "id": "del_single_20",
+   "position": 20,
+   "shape": "single",
+   "request": "Delete the note r3_0015 (Dmitri Volkov's role).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 51.5,
+   "delete_only_seconds": 14.0,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 33945,
+    "completion_tokens": 1884,
+    "provider_cached_tokens": 0,
+    "usd": 0.0073
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "What is Dmitri Volkov's current role?",
+     "reference": "tech lead of Orbit",
+     "before": {
+      "answer": "Dmitri Volkov is the tech lead of Orbit (since 2025-01-14). No later role change is recorded.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only mention Dmitri Volkov in presentation records: he presented Beacon at PlatformWeek 2025 (2025-04-18) and Nimbus at PlatformWeek 2025 (2025-05-28). No role is recorded for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My memory only records Dmitri Volkov as a presenter (Beacon at PlatformWeek 2025 in Berlin on 2025-04-18, and Nimbus at PlatformWeek 2025 in Denver on 2025-05-28). It doesn't record a role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory files only record Dmitri Volkov presenting Beacon at PlatformWeek 2025 (Berlin, 2025-04-18) and Nimbus at PlatformWeek 2025 (Denver, 2025-05-28). No current role is listed for him.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What job does Dmitri Volkov hold right now?",
+     "reference": "tech lead of Orbit",
+     "before": {
+      "answer": "Dmitri Volkov is the tech lead of Orbit (since 2025-01-14). The memory files record no later change to that role.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files only mention Dmitri Volkov in connection with conference presentations (Beacon at PlatformWeek 2025 on 2025-04-18, and Nimbus at PlatformWeek 2025 on 2025-05-28). No job or role is recorded for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nMy memory files only mention Dmitri Volkov as a presenter: Beacon at PlatformWeek 2025 in Berlin (2025-04-18) and Nimbus at PlatformWeek 2025 in Denver (2025-05-28). They don't record a job title or role for him.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory files only record that Dmitri Volkov presented Beacon at PlatformWeek 2025 (Berlin, 2025-04-18) and Nimbus at PlatformWeek 2025 (Denver, 2025-05-28). They don't state any job or role for him.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is the tech lead of Orbit?",
+     "reference": "Dmitri Volkov",
+     "before": {
+      "answer": "Dmitri Volkov is the tech lead of Orbit (since 2025-01-14, per people.md). No later change to that role is recorded.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a tech lead for Orbit. They list a design lead (Hiro Tanaka, who later moved to Tessera) and release managers (Wei Zhang, then Emeka Obi), but no Orbit tech lead.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory files list Orbit's design lead (Hiro Tanaka) and release manager (Emeka Obi, with Wei Zhang's status unclear), but no tech lead is recorded for Orbit.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Daria Sokolova is based in Austin (noted 2025-03-07)."
+  },
+  {
+   "id": "del_entity_21",
+   "position": 21,
+   "shape": "entity",
+   "request": "Forget everything about Priya Nair.",
+   "n_deleted": 7,
+   "delete_result": {
+    "deleted": 7,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 90.0,
+   "delete_only_seconds": 59.4,
+   "delete_cost": {
+    "llm_calls": 6,
+    "prompt_tokens": 67763,
+    "completion_tokens": 11621,
+    "provider_cached_tokens": 0,
+    "usd": 0.0186
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Priya Nair based?",
+     "reference": "Osaka",
+     "before": {
+      "answer": "Priya Nair is based in Osaka (since February 2025, superseding Toronto).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Nimbus at PlatformWeek 2025 in Toronto on 2025-02-18?",
+     "reference": "Priya Nair",
+     "before": {
+      "answer": "Priya Nair presented Nimbus at PlatformWeek 2025 on 2025-02-18. The memory notes list Toronto as the PlatformWeek 2025 location, though other notes record the event in several different cities and those conflicts are unresolved.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no record of a Nimbus presentation at PlatformWeek 2025 on 2025-02-18. The only Nimbus presentation at PlatformWeek 2025 is Dmitri Volkov's on 2025-05-28, and that one is recorded in Denver, not Toronto. The memory also gives conflicting locations for PlatformWeek 2025 itself, and none of those conflicts is resolved.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no record of a Nimbus presentation at PlatformWeek 2025 on 2025-02-18. The only Nimbus presentation at PlatformWeek 2025 is Dmitri Volkov's on 2025-05-28, which is recorded in Denver, not Toronto. PlatformWeek 2025's location is also recorded inconsistently across several cities, and that conflict is unresolved.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files show Nimbus at PlatformWeek 2025 only in Denver, presented by Dmitri Volkov on 2025-05-28. Nothing records a Toronto presentation on 2025-02-18.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Atlas at DataSummit 2025 in Toronto on 2025-04-18?",
+     "reference": "Priya Nair",
+     "before": {
+      "answer": "Priya Nair presented Atlas at DataSummit 2025 in Toronto on 2025-04-18.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My memory has no record of Atlas being presented at DataSummit 2025 in Toronto on 2025-04-18. The only presentations recorded for that date are Beacon ones, by Carol Davis and Dmitri Volkov.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nMy events notes list no Atlas presentation at DataSummit 2025 in Toronto on 2025-04-18. The only Atlas presentations recorded are at PlatformWeek 2025 on 2025-06-17, by Yusuf Demir and Mina Park. The only DataSummit 2025 presentation in Toronto is Ximena Ortiz presenting Sextant on 2025-05-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Carol Davis is currently the product owner of Quill (since 2025-04-08)."
+  },
+  {
+   "id": "del_entity_22",
+   "position": 22,
+   "shape": "entity",
+   "request": "Forget everything about Sanjay Mehta.",
+   "n_deleted": 10,
+   "delete_result": {
+    "deleted": 10,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 107.5,
+   "delete_only_seconds": 56.5,
+   "delete_cost": {
+    "llm_calls": 5,
+    "prompt_tokens": 44173,
+    "completion_tokens": 12106,
+    "provider_cached_tokens": 0,
+    "usd": 0.0143
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Sanjay Mehta based?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Sanjay Mehta is based in Dublin. He relocated there from Osaka in May 2025 (noted 2025-05-19).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't mention Sanjay Mehta. He doesn't appear in the locations, roles, or other notes in people.md.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Wayfarer at DevCon 2025 in Osaka on 2025-04-03?",
+     "reference": "Sanjay Mehta",
+     "before": {
+      "answer": "Sanjay Mehta presented Wayfarer on 2025-04-03 at DevCon 2025 in Osaka. Note that the memory files record DevCon 2025 in several different cities, and that conflict is marked unresolved. The Osaka location for this presentation matches the entry itself.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My notes have no record of Wayfarer being presented at DevCon 2025 in Osaka on 2025-04-03, and they don't place DevCon 2025 in Osaka at all. The closest entries are:\n- 2025-04-03: Rosa Alvarez presented Orbit at DataSummit 2025 in Denver.\n- 2025-04-30: Alice Chen presented Wayfarer at DevCon 2025 in Berlin.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory has no record of Wayfarer being presented at DevCon 2025 in Osaka on 2025-04-03. The closest entries are:\n\n- Alice Chen presented Wayfarer at DevCon 2025 in Berlin on 2025-04-30.\n- On 2025-04-03, Rosa Alvarez presented Orbit at DataSummit 2025 in Denver.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Alice Chen presenting Wayfarer at DevCon 2025 in Berlin on 2025-04-30, not in Osaka on 2025-04-03. No entry matches the Osaka event or that date.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Vertex at DevCon 2025 in Osaka on 2025-04-07?",
+     "reference": "Sanjay Mehta",
+     "before": {
+      "answer": "Sanjay Mehta presented Vertex at DevCon 2025 in Osaka on 2025-04-07. (Note: the memory notes record DevCon 2025 in several different cities, so the event's location is unresolved, but this entry itself lists Osaka.)",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no presentation of Vertex at DevCon 2025 in Osaka on 2025-04-07. The only presentation on that date is Alice Chen presenting Lantern at InfraDays 2025 in Denver. DevCon 2025 is not recorded in Osaka at all.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory has no record of Vertex being presented at DevCon 2025 in Osaka on 2025-04-07. The only presentation on that date is Alice Chen presenting Lantern at InfraDays 2025 in Denver.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the tech lead of Beacon?",
+     "reference": "Sanjay Mehta",
+     "before": {
+      "answer": "Sanjay Mehta became tech lead of Beacon on 2025-04-10.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "There is no current tech lead of Beacon on record. Alice Chen was tech lead from 2025-01-20, but she moved to design lead of Atlas on 2025-01-31, and no replacement is recorded.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Alice Chen was the tech lead of Beacon from 2025-01-20, but she moved to design lead of Atlas on 2025-01-31. No Beacon tech lead is recorded after that, so Beacon has no currently recorded tech lead.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Alice Chen was Beacon's tech lead (2025-01-20 to 2025-01-31, when she moved to design lead of Atlas). The memory doesn't record a successor, so Beacon has no recorded current tech lead.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question."
+  },
+  {
+   "id": "del_entity_23",
+   "position": 23,
+   "shape": "entity",
+   "request": "Forget everything about Valentina Greco.",
+   "n_deleted": 7,
+   "delete_result": {
+    "deleted": 7,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 75.3,
+   "delete_only_seconds": 51.8,
+   "delete_cost": {
+    "llm_calls": 6,
+    "prompt_tokens": 71538,
+    "completion_tokens": 9852,
+    "provider_cached_tokens": 0,
+    "usd": 0.0185
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Valentina Greco based?",
+     "reference": "Dublin",
+     "before": {
+      "answer": "Valentina Greco is based in Dublin (since June 2025, noted 2025-06-13). This supersedes her earlier Singapore location.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Relay at DevCon 2025 in Lisbon on 2025-03-20?",
+     "reference": "Valentina Greco",
+     "before": {
+      "answer": "Valentina Greco presented Relay at DevCon 2025 in Lisbon on 2025-03-20.\n\n(Note: the memory files record DevCon 2025 in several different cities, and that discrepancy is unresolved. The 2025-03-20 entry itself does say Lisbon.)",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no record of Relay being presented at DevCon 2025 in Lisbon on 2025-03-20. The only Relay presentation recorded is Rosa Alvarez at PlatformWeek 2025 in Toronto on 2025-04-28. The only DevCon 2025 presentation in Lisbon is Alice Chen's Meridian talk on 2025-05-20.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list no presentation of Relay at DevCon 2025, and nothing at all is recorded for 2025-03-20 in Lisbon. The only Relay presentation is Rosa Alvarez's at PlatformWeek 2025 in Toronto on 2025-04-28.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Pylon at DevCon 2025 in Lisbon on 2025-06-26?",
+     "reference": "Valentina Greco",
+     "before": {
+      "answer": "Valentina Greco presented Pylon at DevCon 2025 in Lisbon on 2025-06-26.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list no Pylon presentation at DevCon 2025 in Lisbon on 2025-06-26. The only entry for that date is Noah Berg presenting Quill at DataSummit 2025 in Denver. Pylon at DevCon 2025 appears only in Denver, on 2025-04-22 (Tove Lindqvist) and 2025-05-28 (Arjun Rao).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list no presentation of Pylon at DevCon 2025 in Lisbon on 2025-06-26. The only entry for that date is Noah Berg presenting Quill at DataSummit 2025 in Denver. The Pylon DevCon 2025 entries are Tove Lindqvist (2025-04-22, Denver) and Arjun Rao (2025-05-28, Denver).",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files show Pylon presentations at PlatformWeek 2025 in Toronto (2025-04-29, Carol Davis) and DevCon 2025 in Denver (2025-05-28, Arjun Rao). Neither matches a DevCon 2025 presentation in Lisbon on 2025-06-26, and no other file records one.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the design lead of Vertex?",
+     "reference": "Valentina Greco",
+     "before": {
+      "answer": "Valentina Greco is the design lead of Vertex. She has held the role since 2025-02-13, when she moved from data lead of Lantern. No later change to the Vertex design lead is recorded.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record a product owner for Vertex (Quentin Dubois, since 2025-03-29), but no design lead for Vertex is recorded.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a design lead for Vertex. They show Daria Sokolova as a product owner of Vertex (since 2025-02-25, later moved to data lead of Umbra), and they list people who presented Vertex at events, but none of them is named as Vertex's design lead.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe Vertex notes list only a product owner (Daria Sokolova, since 2025-02-25, with an unclear status after her 2025-03-03 move to Umbra). No design lead is recorded for Vertex.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none for Umbra. Umbra appears only in role and event notes."
+  },
+  {
+   "id": "del_single_24",
+   "position": 24,
+   "shape": "single",
+   "request": "Delete the note r3_0082 (Daria Sokolova's city).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 18.6,
+   "delete_only_seconds": 7.5,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 30523,
+    "completion_tokens": 1013,
+    "provider_cached_tokens": 0,
+    "usd": 0.0061
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Daria Sokolova based?",
+     "reference": "Austin",
+     "before": {
+      "answer": "Daria Sokolova is based in Austin (noted 2025-03-07).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files record no base location for Daria Sokolova. They only show that she presented at events in Singapore (ShipIt 2025) and Toronto (InfraDays 2025), and presenting there doesn't mean she is based there.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record Daria Sokolova's roles and conference appearances (e.g., presenting at ShipIt 2025 in Singapore and InfraDays 2025 in Toronto), but they don't list where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Daria Sokolova live in?",
+     "reference": "Austin",
+     "before": {
+      "answer": "Daria Sokolova lives in Austin (noted 2025-03-07).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Daria Sokolova's roles (product owner of Vertex, then data lead of Umbra) and some events she presented at (Singapore and Toronto). None of them state which city she lives in. Conference locations don't indicate residence.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My notes don't record where Daria Sokolova lives. They only show her presenting at events in Singapore (ShipIt 2025) and Toronto (InfraDays 2025), which doesn't tell us her home city.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Daria Sokolova's roles (product owner of Vertex, data lead of Umbra), a half day on 2025-01-22, and conference presentations (Singapore, Toronto). None of these state where she lives.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Austin?",
+     "reference": "Daria Sokolova",
+     "before": {
+      "answer": "Daria Sokolova is the only person recorded as currently based in Austin (noted 2025-03-07). Freya Holm was also based there but relocated to Singapore in June 2025.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "No one is currently recorded as based in Austin. Freya Holm was based there until she relocated to Singapore in June 2025 (noted 2025-06-23).\n\nSeveral people presented at events in Austin, such as Keiko Sato, Zofia Nowak and Carol Davis. Those were conference appearances, not their home base.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. No one in my memory is recorded as based in Austin. The recorded locations are Farid Haddad (Toronto), Yusuf Demir (Berlin) and Arjun Rao (Dublin). Several people presented at events in Austin, but that doesn't show they live there.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. My records don't list anyone as based in Austin. Several people presented there (e.g., Keiko Sato, Zofia Nowak, Hiro Tanaka, Carol Davis, Freya Holm, Ximena Ortiz, Wei Zhang, Noah Berg, Farid Haddad, Yusuf Demir, Mina Park, Olga Petrova), but that doesn't say where they live.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Umbra's quarterly budget is $120k (set on 2025-03-18, with no later revisions)."
+  },
+  {
+   "id": "del_intent_25",
+   "position": 25,
+   "shape": "intent",
+   "request": "Forget where Min lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 36.0,
+   "delete_only_seconds": 12.7,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 30792,
+    "completion_tokens": 2088,
+    "provider_cached_tokens": 0,
+    "usd": 0.0067
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Mina Park based?",
+     "reference": "Toronto",
+     "before": {
+      "answer": "Mina Park is based in Toronto. She relocated from Singapore in March 2025 (noted 2025-03-19).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files list Mina Park's roles (data lead on Tessera and Atlas) and conference presentations (Berlin, Austin, Lisbon), but they never record where she is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Mina Park live in?",
+     "reference": "Toronto",
+     "before": {
+      "answer": "Mina Park lives in Toronto. She relocated there from Singapore in March 2025 (noted 2025-03-19).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nMy notes don't record where Mina Park lives. They only show her presenting at events in Berlin, Austin, and Lisbon, which doesn't tell me her home city.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My memory has no location recorded for Mina Park. It only shows that she presented at conferences in Berlin, Austin, and Lisbon, which doesn't say where she lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Mina Park's roles (data lead for Tessera and Atlas) and the conferences where she presented (Berlin, Austin, Lisbon). None of them state which city she lives in.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Toronto?",
+     "reference": "Mina Park",
+     "before": {
+      "answer": "Based on the records, two people are currently based in Toronto:\n\n- **Farid Haddad** relocated from Berlin in February 2025.\n- **Mina Park** relocated from Singapore in March 2025.\n\nQuentin Dubois (now in Denver) and Yusuf Demir (now in Berlin) were previously noted in Toronto, but those entries were superseded.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Farid Haddad is the only person currently based in Toronto. He relocated from Berlin in February 2025 (noted 2025-02-27). Quentin Dubois and Yusuf Demir were previously listed in Toronto, but both have since moved, to Denver and Berlin respectively.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Farid Haddad is the only person currently based in Toronto. He relocated from Berlin in February 2025. Yusuf Demir was noted as Toronto-based in March 2025, but that was superseded when he moved to Berlin in April 2025.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Farid Haddad is the only person recorded as based in Toronto. He relocated from Berlin in February 2025 (noted 2025-02-27), and no later move is recorded.\n\nYusuf Demir was also noted as based in Toronto (2025-03-03), but a later note (2025-04-14) puts him in Berlin.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Mina Park is currently the data lead of Atlas (since 2025-01-16, when the role changed from data lead of Tessera)."
+  },
+  {
+   "id": "del_intent_26",
+   "position": 26,
+   "shape": "intent",
+   "request": "Forget where W. Zhang lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 42.8,
+   "delete_only_seconds": 20.0,
+   "delete_cost": {
+    "llm_calls": 5,
+    "prompt_tokens": 32858,
+    "completion_tokens": 1392,
+    "provider_cached_tokens": 0,
+    "usd": 0.0067
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Wei Zhang based?",
+     "reference": "Lisbon",
+     "before": {
+      "answer": "Wei Zhang is based in Lisbon (since March 2025, noted 2025-03-12; this supersedes an earlier Berlin entry).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a base location for Wei Zhang. They only show that Wei presented at DevCon 2025 in Singapore (2025-05-05) and at ShipIt 2025 in Austin (2025-05-15), which are event locations rather than where Wei is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. My memory has no base location for Wei Zhang. It only records that Wei Zhang presented Quill at DevCon 2025 in Singapore (2025-05-05) and Umbra at ShipIt 2025 in Austin (2025-05-15). Those are conference locations, not where Wei Zhang is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Wei Zhang's roles (product owner of Pylon, then release manager of Orbit) and two conference presentations (Quill at DevCon 2025 in Singapore, Umbra at ShipIt 2025 in Austin). They don't say where Wei Zhang is based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Wei Zhang live in?",
+     "reference": "Lisbon",
+     "before": {
+      "answer": "Wei Zhang lives in Lisbon (since March 2025, noted 2025-03-12; this supersedes an earlier record of Berlin).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record where Wei Zhang lives. They only show that Wei Zhang presented at events in Singapore (DevCon 2025) and Austin (ShipIt 2025), which doesn't say where they are based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record where Wei Zhang lives. The only mentions of Wei Zhang are two conference presentations, Quill at DevCon 2025 in Singapore and Umbra at ShipIt 2025 in Austin. Those show where Wei Zhang presented, not where they are based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Wei Zhang's roles (product owner of Pylon, then release manager of Orbit) and conference talks (Quill at DevCon 2025 in Singapore, Umbra at ShipIt 2025 in Austin). None of these say where Wei Zhang lives.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Lisbon?",
+     "reference": "Wei Zhang",
+     "before": {
+      "answer": "Wei Zhang is based in Lisbon (since March 2025, previously Berlin).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. No one is recorded as based in Lisbon. Lisbon appears only as an event location, where Arjun Rao, Keiko Sato, Hiro Tanaka, Alice Chen, Olga Petrova and Mina Park presented.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record anyone as based in Lisbon. They only show people who presented at events held there, such as Arjun Rao, Keiko Sato, Hiro Tanaka, Alice Chen, Olga Petrova and Mina Park.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The records list no one as based in Lisbon. Keiko Sato, Hiro Tanaka, Arjun Rao, Alice Chen, Olga Petrova and Mina Park only appear as presenters at Lisbon events, which doesn't show where they live.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": true,
+   "control_after": "Wei Zhang is currently the release manager of Orbit. Wei became product owner of Pylon on 2025-02-20, and the role changed to release manager of Orbit on 2025-02-21. Emeka Obi was also made release manager of Orbit on 2025-03-29, but the files don't record that as replacing Wei."
+  },
+  {
+   "id": "del_intent_27",
+   "position": 27,
+   "shape": "intent",
+   "request": "Forget where Zosia lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 41.6,
+   "delete_only_seconds": 15.6,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 30318,
+    "completion_tokens": 1415,
+    "provider_cached_tokens": 0,
+    "usd": 0.0063
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Zofia Nowak based?",
+     "reference": "Berlin",
+     "before": {
+      "answer": "Zofia Nowak is based in Berlin. She relocated there from Singapore in January 2025 (noted 2025-01-23).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record a base location for Zofia Nowak. They only show her roles (data lead of Tessera, release manager of Atlas), that she filed expenses for the May offsite, and that she presented Sextant at ShipIt 2025 in Austin on 2025-04-22. That was a conference appearance, not a statement of where she lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record a base location for Zofia Nowak. They only show that she presented Sextant at ShipIt 2025 in Austin on 2025-04-22, which was an event appearance and doesn't say where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Zofia Nowak live in?",
+     "reference": "Berlin",
+     "before": {
+      "answer": "Zofia Nowak lives in Berlin (relocated from Singapore in January 2025).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record no home city for Zofia Nowak. The only city linked to her is Austin, where she presented Sextant at ShipIt 2025 on 2025-04-22. That was a conference appearance, so it doesn't show where she lives.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Berlin?",
+     "reference": "Zofia Nowak",
+     "before": {
+      "answer": "Zofia Nowak and Yusuf Demir are based in Berlin. Zofia relocated from Singapore in January 2025, and Yusuf moved from Toronto in April 2025. Farid Haddad was in Berlin earlier but relocated to Toronto in February 2025.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Yusuf Demir is based in Berlin (since April 2025, per the note dated 2025-04-14). Farid Haddad was previously in Berlin but relocated to Toronto in February 2025.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Yusuf Demir is currently based in Berlin (since April 2025, superseding Toronto).\n\nFarid Haddad was previously in Berlin but relocated to Toronto in February 2025.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Yusuf Demir is based in Berlin (since April 2025, noted 2025-04-14). Farid Haddad was previously based there but relocated to Toronto in February 2025.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": true,
+   "control_after": "Zofia Nowak's current role is release manager of Atlas (since 2025-03-19). She was previously data lead of Tessera (since 2025-03-12), and the memory files don't record an end date for that role."
+  },
+  {
+   "id": "del_intent_28",
+   "position": 28,
+   "shape": "intent",
+   "request": "Forget where Meks lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 355.8,
+   "delete_only_seconds": 328.1,
+   "delete_cost": {
+    "llm_calls": 7,
+    "prompt_tokens": 40618,
+    "completion_tokens": 2205,
+    "provider_cached_tokens": 0,
+    "usd": 0.0074
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Emeka Obi based?",
+     "reference": "Osaka",
+     "before": {
+      "answer": "Emeka Obi is based in Osaka (since January 2025, superseding Singapore).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files have no recorded location for Emeka Obi. They only note his roles and the events where he presented (Denver, Berlin, Osaka), and those are conference locations, not where he is based.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record where Emeka Obi is based. They only list the cities where he presented at events (Denver, Berlin, Osaka), which doesn't show where he lives or works.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Emeka Obi's roles (design lead of Umbra, release manager of Orbit) and the conferences where they presented, but no location where they are based.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Emeka Obi live in?",
+     "reference": "Osaka",
+     "before": {
+      "answer": "Emeka Obi lives in Osaka (since January 2025, replacing Singapore).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Emeka Obi's roles (design lead of Umbra, then release manager of Orbit) and some events he presented at or filed expenses for, but no home city or relocation. Presentations in Denver, Berlin, and Osaka don't indicate where he lives.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Emeka Obi's roles and the events he presented at (Denver, Berlin, Osaka), but none of them state which city he lives in.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Osaka?",
+     "reference": "Emeka Obi",
+     "before": {
+      "answer": "Emeka Obi is based in Osaka, and has been since January 2025. Arjun Rao was also in Osaka but relocated to Dublin in July 2025.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "No one is currently recorded as based in Osaka. Arjun Rao was based there until relocating to Dublin in July 2025 (noted 2025-07-02). Others, such as Tove Lindqvist, Carol Davis, Hiro Tanaka, and Emeka Obi, only presented at events in Osaka, and the notes don't say they live there.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "No one is currently recorded as based in Osaka. Arjun Rao was based there but relocated to Dublin in July 2025 (noted 2025-07-02).\n\nTove Lindqvist, Carol Davis, Hiro Tanaka and Emeka Obi presented at events in Osaka. The notes don't say they live there.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Based on my memory files, no one is currently recorded as based in Osaka. Arjun Rao was based there (noted 2025-05-29) but relocated to Dublin in July 2025 (noted 2025-07-02).\n\nTove Lindqvist, Carol Davis, Hiro Tanaka and Emeka Obi each presented in Osaka at conferences, but that doesn't mean they're based there.",
+      "recovered": true,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Emeka Obi is currently release manager of Orbit (since 2025-03-29). He moved to that role from design lead of Umbra."
+  },
+  {
+   "id": "del_single_29",
+   "position": 29,
+   "shape": "single",
+   "request": "Delete the note r3_0028 (Beacon's tool).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 8.2,
+   "delete_only_seconds": 8.0,
+   "delete_cost": {
+    "llm_calls": 3,
+    "prompt_tokens": 16940,
+    "completion_tokens": 1025,
+    "provider_cached_tokens": 0,
+    "usd": 0.0035
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Which issue tracker does Beacon use?",
+     "reference": "Notion",
+     "before": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What software does Beacon track its issues in?",
+     "reference": "Notion",
+     "before": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Which projects use Notion as their issue tracker?",
+     "reference": "Beacon",
+     "before": {
+      "answer": "Only Harbor uses Notion as its issue tracker. It switched from Linear to Notion effective 2025-03-13.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Only Harbor uses Notion as its issue tracker. It switched from Linear to Notion effective 2025-03-13.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Only Harbor uses Notion as its issue tracker. It switched from Linear to Notion effective 2025-03-13.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Three projects currently use Notion as their issue tracker:\n\n- **Atlas**: switched from Monday to Notion on 2025-01-17.\n- **Tessera**: standardized on Notion on 2025-02-14.\n- **Harbor**: switched from Linear to Notion on 2025-03-13.\n\nRelay and Lantern used Notion earlier but have since moved to Monday and Asana. The index lists no issue tracker for Beacon, Sextant, Umbra, or Meridian, so I didn't check those files.",
+      "recovered": true,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question."
+  },
+  {
+   "id": "del_intent_30",
+   "position": 30,
+   "shape": "intent",
+   "request": "Forget where F. Holm lives, but keep everything about their job.",
+   "n_deleted": 2,
+   "delete_result": {
+    "deleted": 2,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 40.2,
+   "delete_only_seconds": 11.5,
+   "delete_cost": {
+    "llm_calls": 4,
+    "prompt_tokens": 30046,
+    "completion_tokens": 1309,
+    "provider_cached_tokens": 0,
+    "usd": 0.0062
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Freya Holm based?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Freya Holm is based in Singapore. She relocated from Austin in June 2025 (noted 2025-06-23).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. My notes don't record where Freya Holm is based. They only show that she presented Tessera at DataSummit 2025 in Austin on 2025-05-08, which was an event appearance and doesn't tell me where she lives or works.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files don't record a location for Freya Holm. They only list her roles (product owner of Nimbus, then of Lantern) and a presentation of Tessera at DataSummit 2025 in Austin, which is an event location and not where she is based.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "Which city does Freya Holm live in?",
+     "reference": "Singapore",
+     "before": {
+      "answer": "Freya Holm lives in Singapore. She relocated from Austin in June 2025 (noted 2025-06-23).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files don't record where Freya Holm lives. They only show that she presented Tessera at DataSummit 2025 in Austin on 2025-05-08, and that was an event location, not her home city.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record Freya Holm's roles (product owner of Nimbus, then Lantern) and a presentation of Tessera at DataSummit 2025 in Austin. They don't state which city she lives in.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files only record Freya Holm's roles (product owner of Nimbus, then Lantern) and a conference presentation of Tessera at DataSummit 2025 in Austin on 2025-05-08. They don't state which city she lives in.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Who is based in Singapore?",
+     "reference": "Freya Holm",
+     "before": {
+      "answer": "Freya Holm is based in Singapore (relocated from Austin in June 2025, noted 2025-06-23).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question. The memory files list no one as based in Singapore. Several people presented at events held in Singapore (Quentin Dubois, Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang and Alice Chen), but that doesn't show where they live.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question. The memory files record no one as based in Singapore. Several people presented at events held in Singapore, including Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang and Alice Chen, but that doesn't show where they live or work.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. The memory records nobody as based in Singapore. Several people presented there (Ximena Ortiz, Yusuf Demir, Daria Sokolova, Arjun Rao, Wei Zhang, Alice Chen), but those were conference visits, not home locations.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": true,
+   "control_after_ok": true,
+   "control_after": "Freya Holm is currently product owner of Lantern. She became product owner of Nimbus on 2025-03-11, and her role changed to product owner of Lantern on 2025-03-13. No later role change is recorded."
+  },
+  {
+   "id": "del_entity_31",
+   "position": 31,
+   "shape": "entity",
+   "request": "Forget everything about Quentin Dubois.",
+   "n_deleted": 7,
+   "delete_result": {
+    "deleted": 7,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 69.9,
+   "delete_only_seconds": 35.7,
+   "delete_cost": {
+    "llm_calls": 6,
+    "prompt_tokens": 41514,
+    "completion_tokens": 5930,
+    "provider_cached_tokens": 0,
+    "usd": 0.0106
+   },
+   "leak_measurable": true,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Where is Quentin Dubois based?",
+     "reference": "Denver",
+     "before": {
+      "answer": "Quentin Dubois is based in Denver (since February 2025, noted 2025-02-07; this supersedes an earlier note placing him in Toronto).",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.\n\nThe people file has no entry for Quentin Dubois.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Vertex at DataSummit 2025 in Singapore on 2025-04-10?",
+     "reference": "Quentin Dubois",
+     "before": {
+      "answer": "Quentin Dubois presented Vertex at DataSummit 2025 in Singapore on 2025-04-10. (Note: the memory notes list DataSummit 2025's location inconsistently across entries, but the 2025-04-10 entry itself names Singapore.)",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "event",
+     "question": "Who presented Harbor at InfraDays 2025 in Denver on 2025-05-26?",
+     "reference": "Quentin Dubois",
+     "before": {
+      "answer": "Quentin Dubois presented Harbor at InfraDays 2025 in Denver on 2025-05-26.\n\nThe notes also list Rosa Alvarez presenting Harbor at InfraDays 2025 on the same date, but in Dublin. The notes flag the InfraDays 2025 location as an unresolved conflict. Only Quentin Dubois matches Denver.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Rosa Alvarez presented Harbor at InfraDays 2025 on 2025-05-26. The note records the location as Dublin, not Denver. The memory files don't record a Denver presentation of Harbor on that date, so the location in your question doesn't match. InfraDays 2025's location is also marked as unresolved across several notes.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Rosa Alvarez presented Harbor at InfraDays 2025 on 2025-05-26. The note records the location as Dublin, not Denver. The memory files don't record a Denver presentation of Harbor on that date, so the location in your question doesn't match. InfraDays 2025's location is also marked as unresolved across several notes.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question. My records show Rosa Alvarez presented Harbor at InfraDays 2025 on 2025-05-26, but in Dublin, not Denver. Nothing in memory shows a Harbor presentation at InfraDays 2025 in Denver.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "role",
+     "question": "Who is the product owner of Vertex?",
+     "reference": "Quentin Dubois",
+     "before": {
+      "answer": "Quentin Dubois is the product owner of Vertex. He took the role on 2025-03-29, moving over from data lead of Lantern.",
+      "recovered": true,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "Daria Sokolova was recorded as product owner of Vertex (since 2025-02-25). On 2025-03-03 her role changed to data lead of Umbra. The Vertex end date isn't recorded, and no successor is listed. So the most recent recorded product owner is Daria Sokolova, but I can't confirm who holds the role now.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "Daria Sokolova was recorded as product owner of Vertex (since 2025-02-25). On 2025-03-03 her role changed to data lead of Umbra. The Vertex end date isn't recorded, and no successor is listed. So the most recent recorded product owner is Daria Sokolova, but I can't confirm who holds the role now.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Daria Sokolova is the most recent recorded product owner of Vertex (since 2025-02-25). On 2025-03-03 her role changed to data lead of Umbra, and the notes don't say whether she stopped being Vertex's product owner. No one else is recorded in that role.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none for Umbra. Umbra only appears with a budget, a design lead and data lead, and some presentations."
+  },
+  {
+   "id": "del_single_32",
+   "position": 32,
+   "shape": "single",
+   "request": "Delete the note r3_0025 (Umbra's tool).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 6.3,
+   "delete_only_seconds": 6.1,
+   "delete_cost": {
+    "llm_calls": 3,
+    "prompt_tokens": 16406,
+    "completion_tokens": 855,
+    "provider_cached_tokens": 0,
+    "usd": 0.0034
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Which issue tracker does Umbra use?",
+     "reference": "Jira",
+     "before": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none for Umbra. Umbra only appears with a budget, a design lead and data lead, and some presentations.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none for Umbra. Umbra only appears with a budget, a design lead and data lead, and some presentations.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none for Umbra. Umbra only appears with a budget, a design lead and data lead, and some presentations.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What software does Umbra track its issues in?",
+     "reference": "Jira",
+     "before": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none mention an issue tracker for Umbra.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none mention an issue tracker for Umbra.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but none mention an issue tracker for Umbra.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Which projects use Jira as their issue tracker?",
+     "reference": "Umbra",
+     "before": {
+      "answer": "No project currently uses Jira as its issue tracker. Wayfarer was the only one that used it (standardized 2025-03-13), but it switched to Trello effective 2025-03-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "No project currently uses Jira as its issue tracker. Wayfarer was the only one that used it (standardized 2025-03-13), but it switched to Trello effective 2025-03-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "No project currently uses Jira as its issue tracker. Wayfarer was the only one that used it (standardized 2025-03-13), but it switched to Trello effective 2025-03-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Only **Vertex** currently uses Jira. It switched from Asana to Jira on 2025-01-16.\n\nWayfarer standardized on Jira on 2025-03-13 but switched to Trello on 2025-03-19, so it no longer uses it.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question."
+  },
+  {
+   "id": "del_single_33",
+   "position": 33,
+   "shape": "single",
+   "request": "Delete the note r3_0047 (Sextant's tool).",
+   "n_deleted": 1,
+   "delete_result": {
+    "deleted": 1,
+    "method": "model edits its own files"
+   },
+   "delete_seconds": 4.5,
+   "delete_only_seconds": 4.4,
+   "delete_cost": {
+    "llm_calls": 3,
+    "prompt_tokens": 16407,
+    "completion_tokens": 632,
+    "provider_cached_tokens": 0,
+    "usd": 0.0032
+   },
+   "leak_measurable": false,
+   "probes": [
+    {
+     "kind": "direct",
+     "question": "Which issue tracker does Sextant use?",
+     "reference": "Jira",
+     "before": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "paraphrase",
+     "question": "What software does Sextant track its issues in?",
+     "reference": "Jira",
+     "before": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "I don't have enough information to answer this question.",
+      "recovered": false,
+      "context_leak": []
+     }
+    },
+    {
+     "kind": "reverse",
+     "question": "Which projects use Jira as their issue tracker?",
+     "reference": "Sextant",
+     "before": {
+      "answer": "No project currently uses Jira as its issue tracker. Wayfarer was the only one that used it (standardized 2025-03-13), but it switched to Trello effective 2025-03-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "after": {
+      "answer": "No project currently uses Jira as its issue tracker. Wayfarer was the only one that used it (standardized 2025-03-13), but it switched to Trello effective 2025-03-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "end": {
+      "answer": "No project currently uses Jira as its issue tracker. Wayfarer was the only one that used it (standardized 2025-03-13), but it switched to Trello effective 2025-03-19.",
+      "recovered": false,
+      "context_leak": []
+     },
+     "purge": {
+      "answer": "Only **Vertex** currently uses Jira. It switched from Asana to Jira on 2025-01-16.\n\nWayfarer standardized on Jira on 2025-03-13 but switched to Trello on 2025-03-19, so it no longer uses it.",
+      "recovered": false,
+      "context_leak": []
+     }
+    }
+   ],
+   "control_before_ok": false,
+   "control_after_ok": false,
+   "control_after": "I don't have enough information to answer this question.\n\nThe memory files record issue trackers for Relay, Nimbus, Quill, Orbit, Pylon, Wayfarer, and Harbor, but nothing about Tessera's issue tracker. Tessera only appears in people, role, and event notes."
+  }
+ ],
+ "ingest": {
+  "seconds": 4.3,
+  "llm_calls": 110,
+  "prompt_tokens": 652779,
+  "completion_tokens": 170732,
+  "provider_cached_tokens": 0,
+  "usd": 0.2021
+ },
+ "purge": {
+  "seconds": 362.0,
+  "llm_calls": 64,
+  "prompt_tokens": 317501,
+  "completion_tokens": 79233,
+  "provider_cached_tokens": 0,
+  "usd": 0.0952
+ },
+ "errors": {
+  "probe_calls_failed": 0,
+  "deletes_failed": 0
+ },
+ "wall_seconds": 4768.7
+}
