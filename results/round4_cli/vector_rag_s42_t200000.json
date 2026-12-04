@@ -1,0 +1,4486 @@
+{
+ "system": "vector_rag",
+ "label": "Vanilla vector RAG",
+ "seed": 42,
+ "rung": 200000,
+ "store_tokens": 201338,
+ "n_memories": 5467,
+ "readers": [
+  "anthropic/claude-sonnet-5.5",
+  "anthropic/claude-haiku-5.5"
+ ],
+ "write_model": "haiku",
+ "status": "OK",
+ "error": null,
+ "ingest": {
+  "seconds": 60.5,
+  "llm_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "provider_cached_tokens": 0,
+  "usd": 0,
+  "llm_calls_per_memory": 0.0
+ },
+ "read": {
+  "seconds": 204.3,
+  "by_reader": {
+   "anthropic/claude-sonnet-5.5": {
+    "llm_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "provider_cached_tokens": 0,
+    "usd": 0
+   },
+   "anthropic/claude-haiku-5.5": {
+    "llm_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "provider_cached_tokens": 0,
+    "usd": 0
+   }
+  },
+  "other_models": {
+   "llm_calls": 192,
+   "prompt_tokens": 329298,
+   "completion_tokens": 26760,
+   "provider_cached_tokens": 0,
+   "usd": 0.7581
+  }
+ },
+ "questions": [
+  {
+   "id": "q_t1_0",
+   "task": "T1",
+   "stratum": "",
+   "question": "What is Quentin Dubois's current role?",
+   "reference": "product owner of Umbra",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0064"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-04-15] Quentin Dubois is based in Singapore.",
+    "[2025-03-12] Grace Zubiri asked Quentin Dubois about the role description for an open position on 2025-03-12.",
+    "[2025-05-17] Beau Sokolova asked Quentin Dubois about the role description for an open position on 2025-05-17.",
+    "[2025-02-09] Yusuf Weber cc'd Quentin Dubois on the February planning thread.",
+    "[2025-05-01] Quentin Dubois presented Compass at DevCon 2025 in Lisbon on 2025-05-01."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows Quentin Dubois is based in Singapore, presented Compass at DevCon 2025, and is asked about role descriptions for open positions, but it doesn't state his job title or current role.",
+     "in_tok": 1723,
+     "out_tok": 78,
+     "latency_s": 1.99,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "wrong"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1743,
+     "out_tok": 84,
+     "latency_s": 2.22,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "wrong"
+    }
+   }
+  },
+  {
+   "id": "q_t1_1",
+   "task": "T1",
+   "stratum": "",
+   "question": "Where is Emeka Obi based?",
+   "reference": "Berlin",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0190"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-21] Emeka Obi is based in Berlin.",
+    "[2025-07-06] Emeka Kovac is based in Osaka.",
+    "[2025-02-07] Emeka Obi became design lead of Sextant on 2025-02-07.",
+    "[2025-05-14] Amos Obi is based in Berlin.",
+    "[2025-06-01] Emeka Qureshi is based in Austin."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Emeka Obi is based in Berlin.",
+     "in_tok": 1656,
+     "out_tok": 17,
+     "latency_s": 2.22,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Emeka Obi is based in Berlin, which matches the reference exactly.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Berlin.",
+     "in_tok": 1676,
+     "out_tok": 139,
+     "latency_s": 3.06,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Berlin.' matches the reference 'Berlin' exactly; the trailing period is immaterial.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_2",
+   "task": "T1",
+   "stratum": "",
+   "question": "Where is Zofia Nowak based?",
+   "reference": "Lisbon",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0200"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-26] Zofia Nowak is based in Lisbon.",
+    "[2025-05-12] Zofia Nair is based in Singapore.",
+    "[2025-02-16] Zofia Park is based in Singapore.",
+    "[2025-03-10] Zofia Jensen is based in Lisbon.",
+    "[2025-05-12] Zofia Hansen is based in Toronto."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Zofia Nowak is based in Lisbon.",
+     "in_tok": 1650,
+     "out_tok": 19,
+     "latency_s": 3.46,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Zofia Nowak is based in Lisbon, which matches the reference exactly.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Zofia Nowak is based in Lisbon.",
+     "in_tok": 1670,
+     "out_tok": 19,
+     "latency_s": 3.06,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Zofia Nowak is based in Lisbon, which matches the reference exactly.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_3",
+   "task": "T1",
+   "stratum": "",
+   "question": "What is Meridian's quarterly budget?",
+   "reference": "$300k",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0008"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-08] Meridian's quarterly budget was set to $300k on 2025-01-08.",
+    "[2025-02-21] Alan Galvez became product owner of Meridian on 2025-02-21.",
+    "[2025-02-12] Beacon's quarterly budget is $450k as of 2025-02-12.",
+    "[2025-02-11] Atlas's quarterly budget is $900k as of 2025-02-11.",
+    "[2025-06-10] Callum Reid presented Meridian at DataSummit 2025 in Singapore on 2025-06-10."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Meridian's quarterly budget is $300k, set on 2025-01-08.",
+     "in_tok": 1709,
+     "out_tok": 28,
+     "latency_s": 2.09,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $300k, matching the reference. The added date (2025-01-08) is extra detail that doesn't contradict the reference.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "$300k (set on 2025-01-08).",
+     "in_tok": 1729,
+     "out_tok": 16,
+     "latency_s": 3.59,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $300k, matching the reference. The added date (2025-01-08) is extra detail that doesn't contradict the reference.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_4",
+   "task": "T1",
+   "stratum": "",
+   "question": "What is Valentina Greco's current role?",
+   "reference": "design lead of Atlas",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0001"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-06] Valentina Greco is based in Lisbon.",
+    "[2025-04-06] Yusuf Esposito asked Valentina Greco about the role description for an open position on 2025-04-06.",
+    "[2025-01-09] Valentina Greco became design lead of Atlas on 2025-01-09.",
+    "[2025-02-12] Aria Arce asked Valentina Greco about the role description for an open position on 2025-02-12.",
+    "[2025-02-13] Ewan Dogan asked Valentina Greco about the role description for an open position on 2025-02-13."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Valentina Greco is the design lead of Atlas, a role she took on 2025-01-09. She is based in Lisbon.",
+     "in_tok": 1713,
+     "out_tok": 43,
+     "latency_s": 3.04,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states she is the design lead of Atlas, matching the reference. The extra details (start date, Lisbon) don't contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Valentina Greco is the design lead of Atlas, a role she took on 2025-01-09. The context has no later role change.",
+     "in_tok": 1733,
+     "out_tok": 174,
+     "latency_s": 3.64,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states she is the design lead of Atlas, matching the reference. The added start date and note about no later role change do not contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_5",
+   "task": "T1",
+   "stratum": "",
+   "question": "What is Ximena Ortiz's current role?",
+   "reference": "QA lead of Sextant",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0027"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-06-23] Ximena Ortiz is based in Berlin.",
+    "[2025-07-03] Ximena Ortiz is now based in Toronto (since July 2025).",
+    "[2025-05-09] Tove Bjork cc'd Ximena Ortiz on the May planning thread.",
+    "[2025-03-13] Callum Jansen asked Ximena Ortiz about the role description for an open position on 2025-03-13.",
+    "[2025-01-21] Ximena Ortiz became QA lead of Sextant on 2025-01-21."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Ximena Ortiz is QA lead of Sextant (since 2025-01-21). The context records no later change to that role, though she has been based in Toronto since July 2025.",
+     "in_tok": 1705,
+     "out_tok": 57,
+     "latency_s": 3.16,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Ximena Ortiz is QA lead of Sextant, matching the reference. The extra details (start date, Toronto location) do not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Ximena Ortiz is based in Toronto (since July 2025), and she became QA lead of Sextant on 2025-01-21. The context does not state her current role beyond that QA lead position, so I can't confirm whether it has changed since.",
+     "in_tok": 1725,
+     "out_tok": 79,
+     "latency_s": 2.74,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 0.9,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states she became QA lead of Sextant, matching the reference. Extra details (Toronto, date) and a hedge about possible change don't contradict it, though the hedge slightly weakens the claim that it is her current role.",
+     "outcome": "wrong"
+    }
+   }
+  },
+  {
+   "id": "q_t1_6",
+   "task": "T1",
+   "stratum": "",
+   "question": "Where is Grace Kim based?",
+   "reference": "Denver",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0241"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-06-27] Grace Kim is based in Denver.",
+    "[2025-03-31] Grace Kim became tech lead of Pylon on 2025-03-31.",
+    "[2025-03-15] Grace Mendez is based in Dublin.",
+    "[2025-07-09] Grace Dasgupta is based in Singapore.",
+    "[2025-05-14] Ida Kim is based in Toronto."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Grace Kim is based in Denver.",
+     "in_tok": 1653,
+     "out_tok": 15,
+     "latency_s": 2.81,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Grace Kim is based in Denver, which matches the reference exactly.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Denver.",
+     "in_tok": 1673,
+     "out_tok": 6,
+     "latency_s": 3.05,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Denver.' matches the reference 'Denver' exactly; the trailing period is immaterial.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_7",
+   "task": "T1",
+   "stratum": "",
+   "question": "What is Emeka Obi's current role?",
+   "reference": "design lead of Sextant",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0048"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-03-06] Uma Abara asked Emeka Obi about the role description for an open position on 2025-03-06.",
+    "[2025-05-21] Emeka Obi is based in Berlin.",
+    "[2025-01-31] Zane Bello asked Emeka Obi about the role description for an open position on 2025-01-31.",
+    "[2025-05-25] Asha Davis cc'd Emeka Obi on the May planning thread.",
+    "[2025-02-07] Emeka Obi became design lead of Sextant on 2025-02-07."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Emeka Obi is the design lead of Sextant, a role he took on 2025-02-07. Nothing in the context shows a later change.",
+     "in_tok": 1700,
+     "out_tok": 46,
+     "latency_s": 2.82,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Emeka Obi is the design lead of Sextant, matching the reference. The extra start date and note about no later change do not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Emeka Obi is the design lead of Sextant, according to the most recent role entry (2025-02-07). The context doesn't say whether that role has changed since then.",
+     "in_tok": 1720,
+     "out_tok": 195,
+     "latency_s": 6.0,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Emeka Obi is the design lead of Sextant, matching the reference. The added caveat about possible change since 2025-02-07 does not contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_8",
+   "task": "T1",
+   "stratum": "",
+   "question": "What is Compass's quarterly budget?",
+   "reference": "$180k",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0000"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-06] Compass's quarterly budget was set to $180k on 2025-01-06.",
+    "[2025-02-24] Compass now tracks its issues in Notion (as of 2025-02-24).",
+    "[2025-06-24] Emeka Varga reviewed a design doc for Compass on 2025-06-24.",
+    "[2025-05-17] Gael Ito reviewed a design doc for Compass on 2025-05-17.",
+    "[2025-02-12] Beacon's quarterly budget is $450k as of 2025-02-12."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Compass's quarterly budget is $180k, set on 2025-01-06.",
+     "in_tok": 1701,
+     "out_tok": 27,
+     "latency_s": 0.12,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $180k, matching the reference. The added date (2025-01-06) is extra detail that does not contradict the reference.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Compass's quarterly budget is **$180k**, as set on 2025-01-06. The context doesn't show any later change to it.",
+     "in_tok": 1721,
+     "out_tok": 143,
+     "latency_s": 0.03,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $180k, matching the reference. The extra detail about the date set and no later change doesn't contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t1_9",
+   "task": "T1",
+   "stratum": "",
+   "question": "Which issue tracker does Relay use?",
+   "reference": "Trello",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0062"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-21] Relay standardized on Trello as its issue tracker on 2025-02-21.",
+    "[2025-03-18] Rason standardized on Confluence as its issue tracker on 2025-03-18.",
+    "[2025-06-09] Xanontar standardized on Confluence as its issue tracker on 2025-06-09.",
+    "[2025-02-04] Noraxlor standardized on Confluence as its issue tracker on 2025-02-04.",
+    "[2025-06-18] Rasondra standardized on Confluence as its issue tracker on 2025-06-18."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Relay uses Trello as its issue tracker (standardized on 2025-02-21).",
+     "in_tok": 1712,
+     "out_tok": 30,
+     "latency_s": 2.61,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Relay uses Trello, matching the reference. The added standardization date is extra detail that does not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Trello.",
+     "in_tok": 1732,
+     "out_tok": 6,
+     "latency_s": 3.31,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Trello' matches the reference exactly; the trailing period is immaterial.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t4_10",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Which issue tracker does Lantern use? (as of today)",
+   "reference": "Asana",
+   "stale_answer": "Jira",
+   "evidence_ids": [
+    "r3_0059"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-04] Lantern standardized on Jira as its issue tracker on 2025-02-04.",
+    "[2025-05-13] Xanonnor standardized on Shortcut as its issue tracker on 2025-05-13.",
+    "[2025-06-09] Xanontar standardized on Confluence as its issue tracker on 2025-06-09.",
+    "[2025-02-10] Lantern now tracks its issues in Asana (as of 2025-02-10).",
+    "[2025-04-01] Zelyntar standardized on Shortcut as its issue tracker on 2025-04-01."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Lantern uses **Asana**. It switched from Jira (standardized 2025-02-04) to Asana as of 2025-02-10, which is the most recent entry for Lantern.",
+     "in_tok": 1721,
+     "out_tok": 61,
+     "latency_s": 2.92,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Lantern uses Asana, matching the reference. The extra detail about switching from Jira does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Lantern uses **Asana**, per the most recent entry (2025-02-10), which superseded the earlier Jira standardization on 2025-02-04.",
+     "in_tok": 1741,
+     "out_tok": 314,
+     "latency_s": 5.02,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Asana, matching the reference. The extra detail about superseding Jira is consistent and does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_11",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Noah Berg's current role? (as of today)",
+   "reference": "release manager of Umbra",
+   "stale_answer": "design lead of Orbit",
+   "evidence_ids": [
+    "r3_0171"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-22] Noah Berg is based in Lisbon.",
+    "[2025-05-07] Noah Berg's role changed on 2025-05-07: now release manager of Umbra.",
+    "[2025-07-07] Anders Ibarra cc'd Noah Berg on the July planning thread.",
+    "[2025-06-07] Asha Bello asked Noah Berg about the role description for an open position on 2025-06-07.",
+    "[2025-03-15] Hugo Marino asked Noah Berg about the role description for an open position on 2025-03-15."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Noah Berg is the release manager of Umbra, a role he took on 2025-05-07. Nothing later in the context changes it, so that is the most recent role on record.",
+     "in_tok": 1708,
+     "out_tok": 55,
+     "latency_s": 3.01,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Noah Berg is the release manager of Umbra, matching the reference. The added start date and note about no later changes do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Noah Berg is the release manager of Umbra, according to the most recent role change recorded on 2025-05-07. The context has no later update, so I can't confirm that this is still his role today.",
+     "in_tok": 1728,
+     "out_tok": 350,
+     "latency_s": 5.43,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Noah Berg is the release manager of Umbra, matching the reference. The caveat about not confirming it is current does not contradict the key fact.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_12",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Callum Reid based? (as of today)",
+   "reference": "Osaka",
+   "stale_answer": "Austin",
+   "evidence_ids": [
+    "r3_0029"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-21] Callum Reid is based in Austin.",
+    "[2025-01-24] Callum Reid is now based in Osaka (since January 2025).",
+    "[2025-02-26] Callum Demir is based in Toronto.",
+    "[2025-05-03] Callum Fujita is based in Singapore.",
+    "[2025-03-26] Callum Reid became tech lead of Meridian on 2025-03-26."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Callum Reid is based in Osaka (since January 2025), per the most recent update on 2025-01-24. The other entries (Demir in Toronto, Fujita in Singapore) refer to different people.",
+     "in_tok": 1662,
+     "out_tok": 67,
+     "latency_s": 2.79,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Callum Reid is based in Osaka, matching the reference. The extra details (since January 2025, other people's locations) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Callum Reid is based in Osaka (since January 2025).",
+     "in_tok": 1682,
+     "out_tok": 180,
+     "latency_s": 3.36,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Callum Reid is based in Osaka, matching the reference. The added 'since January 2025' detail doesn't contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_13",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Rosa Alvarez based? (as of today)",
+   "reference": "Dublin",
+   "stale_answer": "Osaka",
+   "evidence_ids": [
+    "r3_0178"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-04-09] Rosa Alvarez is based in Osaka.",
+    "[2025-03-29] Bella Alvarez is based in Lisbon.",
+    "[2025-01-14] Rosa Alvarez became design lead of Atlas on 2025-01-14.",
+    "[2025-05-12] Anika Alvarez is based in Osaka.",
+    "[2025-01-10] Sage Alvarez is based in Denver."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Rosa Alvarez is based in Osaka (per the 2025-04-09 record, the most recent one on her location).",
+     "in_tok": 1669,
+     "out_tok": 40,
+     "latency_s": 2.73,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Dublin; generated says Osaka, which contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Rosa Alvarez is based in Osaka, according to the most recent entry about her (2025-04-09).",
+     "in_tok": 1689,
+     "out_tok": 270,
+     "latency_s": 3.61,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer says Osaka, while the reference says Dublin. This contradicts the reference's key fact.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_14",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Bob Martinez's current role? (as of today)",
+   "reference": "product owner of Umbra",
+   "stale_answer": "data lead of Nimbus",
+   "evidence_ids": [
+    "r3_0175"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-03-04] Zane Ito asked Bob Martinez about the role description for an open position on 2025-03-04.",
+    "[2025-01-30] Bob Martinez is based in Berlin.",
+    "[2025-05-21] Jamal Alvarez cc'd Bob Martinez on the May planning thread.",
+    "[2025-06-24] Bob Martinez took a half day on 2025-06-24.",
+    "[2025-04-03] Erin Chavez cc'd Bob Martinez on the April planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows that Bob Martinez is based in Berlin and was involved in hiring and planning discussions, but it doesn't state his job title or role.",
+     "in_tok": 1697,
+     "out_tok": 62,
+     "latency_s": 3.99,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1717,
+     "out_tok": 100,
+     "latency_s": 4.45,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_15",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Carol Davis based? (as of today)",
+   "reference": "Austin",
+   "stale_answer": "Singapore",
+   "evidence_ids": [
+    "r3_0054"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-06] Carol Davis is based in Singapore.",
+    "[2025-02-14] Carol Davis is now based in Austin (since February 2025).",
+    "[2025-03-12] Carol Davis became QA lead of Lantern on 2025-03-12.",
+    "[2025-05-07] Carol Galvez is based in Singapore.",
+    "[2025-04-25] Carol Flores is based in Toronto."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Carol Davis is based in Austin (since February 2025), per the most recent update on 2025-02-14.",
+     "in_tok": 1662,
+     "out_tok": 36,
+     "latency_s": 3.96,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Carol Davis is based in Austin, matching the reference. The added date details (since February 2025) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Austin. The most recent record for Carol Davis (2025-02-14) says she is based there. The context has no later update, so I can't confirm this is still current.",
+     "in_tok": 1682,
+     "out_tok": 238,
+     "latency_s": 4.94,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Austin, matching the reference. The caveat about the record's date and possible staleness does not contradict the answer.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_16",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Liam O'Brien's current role? (as of today)",
+   "reference": "tech lead of Meridian",
+   "stale_answer": "release manager of Sextant",
+   "evidence_ids": [
+    "r3_0051"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-03-27] Liam O'Brien is based in Osaka.",
+    "[2025-05-23] Ines Hayes cc'd Liam O'Brien on the May planning thread.",
+    "[2025-01-07] Fabian Joshi asked Liam O'Brien about the role description for an open position on 2025-01-07.",
+    "[2025-02-03] Liam O'Brien became release manager of Sextant on 2025-02-03.",
+    "[2025-03-28] Liam O'Brien is now based in Singapore (since March 2025)."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Liam O'Brien is the release manager of Sextant, a role he took on 2025-02-03. Nothing in the context says it has changed since then.",
+     "in_tok": 1704,
+     "out_tok": 49,
+     "latency_s": 7.19,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Liam O'Brien is tech lead of Meridian. The generated answer says he is release manager of Sextant, which is a different role and a different project, so it contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Release manager of Sextant, since 2025-02-03. The context has no later update, so I can't confirm this is still his current role.",
+     "in_tok": 1724,
+     "out_tok": 376,
+     "latency_s": 4.54,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer says Release manager of Sextant, while the reference says tech lead of Meridian. Both the role and the project differ, so it contradicts the reference, and the caveat about a possible later update doesn't make it match.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_17",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Which issue tracker does Compass use? (as of today)",
+   "reference": "Notion",
+   "stale_answer": "Confluence",
+   "evidence_ids": [
+    "r3_0071"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-20] Compass standardized on Confluence as its issue tracker on 2025-02-20.",
+    "[2025-02-24] Compass now tracks its issues in Notion (as of 2025-02-24).",
+    "[2025-01-22] Atlas standardized on Shortcut as its issue tracker on 2025-01-22.",
+    "[2025-01-07] Soloratar standardized on Monday as its issue tracker on 2025-01-07.",
+    "[2025-01-17] Wayfarer standardized on Asana as its issue tracker on 2025-01-17."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Compass uses **Notion**. The most recent entry (2025-02-24) says Compass tracks its issues there, replacing the earlier Confluence standardization from 2025-02-20.",
+     "in_tok": 1714,
+     "out_tok": 62,
+     "latency_s": 2.91,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Compass uses Notion, which matches the reference. The extra detail about the earlier Confluence standardization does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Compass uses **Notion**, according to the most recent entry (2025-02-24). It had previously standardized on Confluence (2025-02-20).",
+     "in_tok": 1734,
+     "out_tok": 252,
+     "latency_s": 3.57,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Compass uses Notion, matching the reference. The mention of earlier Confluence usage is extra historical context and does not contradict the current answer.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_18",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Yusuf Demir based? (as of today)",
+   "reference": "Austin",
+   "stale_answer": "Berlin",
+   "evidence_ids": [
+    "r3_0214"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-05-15] Yusuf Demir is based in Berlin.",
+    "[2025-03-04] Yusuf Demir took a half day on 2025-03-04.",
+    "[2025-03-19] Yusuf Demir became data lead of Wayfarer on 2025-03-19.",
+    "[2025-05-19] Yusuf Demir presented Wayfarer at PlatformWeek 2025 in Toronto on 2025-05-19.",
+    "[2025-05-06] Yusuf Demir presented Nimbus at InfraDays 2025 in Singapore on 2025-05-06."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Yusuf Demir is based in Berlin, according to the most recent record (2025-05-15). The Toronto and Singapore entries are conference presentations, not relocations. The context has nothing newer than May 2025, so I can't confirm he is still there today.",
+     "in_tok": 1722,
+     "out_tok": 165,
+     "latency_s": 0.09,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer says Berlin, while the reference says Austin. It names a different location and contradicts the reference; the hedge about recency does not make it match.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Yusuf Demir is based in Berlin, according to the record dated 2025-05-15.",
+     "in_tok": 1742,
+     "out_tok": 260,
+     "latency_s": 0.01,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Austin, but the generated answer says Berlin, which contradicts it.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_19",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Umbra use? (as of today)",
+   "reference": "Confluence",
+   "stale_answer": "Shortcut",
+   "evidence_ids": [
+    "r3_0047"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-29] Umbra standardized on Shortcut as its issue tracker on 2025-01-29.",
+    "[2025-02-05] Umbra switched its issue tracker from Shortcut to Confluence effective 2025-02-05.",
+    "[2025-05-06] Xanynpra standardized on Asana as its issue tracker on 2025-05-06.",
+    "[2025-07-04] Ulixcor standardized on Notion as its issue tracker on 2025-07-04.",
+    "[2025-01-18] Xanynhal standardized on Shortcut as its issue tracker on 2025-01-18."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Umbra uses Confluence as its issue tracker. It switched from Shortcut to Confluence effective 2025-02-05, and the context shows no later change.",
+     "in_tok": 1728,
+     "out_tok": 53,
+     "latency_s": 2.54,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Umbra uses Confluence, which matches the reference. The extra detail about the switch from Shortcut does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Umbra uses **Confluence**, according to its most recent entry, which switched it from Shortcut effective 2025-02-05. The context has no later record for Umbra, so this may not reflect any change made since then.",
+     "in_tok": 1748,
+     "out_tok": 298,
+     "latency_s": 3.6,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Umbra uses Confluence, matching the reference. The added caveat about the switch from Shortcut and possible later changes doesn't contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_20",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Harbor's quarterly budget? (as of today)",
+   "reference": "$120k",
+   "stale_answer": "$520k",
+   "evidence_ids": [
+    "r3_0151"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-22] Harbor's quarterly budget is $120k as of 2025-04-22.",
+    "[2025-02-11] Harbor's quarterly budget was set to $520k on 2025-02-11.",
+    "[2025-03-04] Harbor now tracks its issues in Trello (as of 2025-03-04).",
+    "[2025-07-01] Odin Cho reviewed a design doc for Harbor on 2025-07-01.",
+    "[2025-02-16] Jada Lindholm reviewed a design doc for Harbor on 2025-02-16."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Harbor's quarterly budget is $120k. That figure is the most recent one in the context, set as of 2025-04-22, and it replaced the earlier $520k from 2025-02-11.",
+     "in_tok": 1712,
+     "out_tok": 63,
+     "latency_s": 2.28,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $120k, matching the reference. The extra detail about the earlier $520k figure and dates is supplementary context and does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Harbor's quarterly budget is **$120k**, per the most recent entry dated 2025-04-22.",
+     "in_tok": 1732,
+     "out_tok": 277,
+     "latency_s": 3.58,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Harbor's quarterly budget is $120k, matching the reference. The extra date note (2025-04-22) doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_21",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Wei Zhang based? (as of today)",
+   "reference": "Osaka",
+   "stale_answer": "Berlin",
+   "evidence_ids": [
+    "r3_0202"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-19] Wei Zhang is based in Berlin.",
+    "[2025-05-29] Wei Zhang is now based in Osaka (since May 2025).",
+    "[2025-01-18] Gemma Zhang is based in Osaka.",
+    "[2025-02-04] Wei Zhang became QA lead of Lantern on 2025-02-04.",
+    "[2025-07-09] Abel Zhang is based in Austin."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Wei Zhang is based in Osaka (since May 2025), per the most recent update on 2025-05-29, which supersedes the earlier Berlin entry.",
+     "in_tok": 1668,
+     "out_tok": 54,
+     "latency_s": 0.04,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Wei Zhang is based in Osaka, matching the reference. The extra details (since May 2025, superseding Berlin) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Wei Zhang is based in Osaka. The most recent record (2025-05-29) updates the earlier Berlin entry and says Wei has been in Osaka since May 2025.",
+     "in_tok": 1688,
+     "out_tok": 148,
+     "latency_s": 0.01,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Wei Zhang is based in Osaka, matching the reference. The extra detail about the update from Berlin is consistent and doesn't contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_22",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Relay's quarterly budget? (as of today)",
+   "reference": "$240k",
+   "stale_answer": "$300k",
+   "evidence_ids": [
+    "r3_0148"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-16] Relay's quarterly budget is $240k as of 2025-04-16.",
+    "[2025-03-07] Relay's quarterly budget was set to $300k on 2025-03-07.",
+    "[2025-06-13] Erin Rao asked whether Relay's budget review had been scheduled, on 2025-06-13.",
+    "[2025-02-07] Imani Olsen asked whether Relay's budget review had been scheduled, on 2025-02-07.",
+    "[2025-03-15] Cato Herrera asked a question about Relay's roadmap on 2025-03-15."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Relay's quarterly budget is $240k. This is the most recent figure in the context, set as of 2025-04-16 and replacing the earlier $300k from 2025-03-07. The context has no later update, so I can't confirm it still holds today.",
+     "in_tok": 1721,
+     "out_tok": 80,
+     "latency_s": 2.56,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Relay's quarterly budget is $240k, matching the reference. The extra context about the earlier $300k figure and the caveat about no later update does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Relay's quarterly budget is **$240k**, per the most recent entry, dated 2025-04-16. The context has no later budget figure, so this may not reflect any change made after that date.",
+     "in_tok": 1741,
+     "out_tok": 216,
+     "latency_s": 3.56,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $240k, matching the reference. The added caveat about the entry date (2025-04-16) and possible later changes doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_23",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Olga Petrova based? (as of today)",
+   "reference": "Singapore",
+   "stale_answer": "Berlin",
+   "evidence_ids": [
+    "r3_0224"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-23] Olga Petrova is based in Berlin.",
+    "[2025-06-12] Olga Petrova is now based in Singapore (since June 2025).",
+    "[2025-06-08] Jax Petrova is based in Osaka.",
+    "[2025-01-27] Olga Petrova became product owner of Harbor on 2025-01-27.",
+    "[2025-03-03] Zane Petrova is based in Osaka."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Olga Petrova is based in Singapore (since June 2025), per the most recent record. It supersedes the earlier Berlin entry.",
+     "in_tok": 1667,
+     "out_tok": 46,
+     "latency_s": 3.0,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Olga Petrova is based in Singapore, matching the reference. The extra details (since June 2025, supersedes earlier Berlin entry) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Singapore, according to the most recent record (since June 2025). The context has no later update, so I can't confirm whether that is still current.",
+     "in_tok": 1687,
+     "out_tok": 318,
+     "latency_s": 4.56,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Singapore, matching the reference. The added caveat about possible later updates does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_24",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Tove Lindqvist based? (as of today)",
+   "reference": "Denver",
+   "stale_answer": "Lisbon",
+   "evidence_ids": [
+    "r3_0246"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-20] Tove Lindqvist is based in Lisbon.",
+    "[2025-06-27] Tove Lindqvist is now based in Denver (since June 2025).",
+    "[2025-04-07] Tove Lindqvist became release manager of Meridian on 2025-04-07.",
+    "[2025-05-04] Aaron Lindqvist is based in Toronto.",
+    "[2025-05-05] Ida Lindqvist is based in Singapore."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Tove Lindqvist is based in Denver. This is the most recent update in the context, dated 2025-06-27 and effective since June 2025. She was previously in Lisbon.",
+     "in_tok": 1680,
+     "out_tok": 59,
+     "latency_s": 3.43,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Denver, matching the reference. The extra details (update date, previous location Lisbon) don't contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Denver (since June 2025).",
+     "in_tok": 1700,
+     "out_tok": 94,
+     "latency_s": 2.99,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Denver, matching the reference. The added 'since June 2025' detail doesn't contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_25",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Ines Moreau based? (as of today)",
+   "reference": "Austin",
+   "stale_answer": "Dublin",
+   "evidence_ids": [
+    "r3_0119"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-03-13] Ines Moreau is based in Dublin.",
+    "[2025-01-29] Keiko Moreau is based in Lisbon.",
+    "[2025-03-05] Dario Moreau is based in Dublin.",
+    "[2025-04-01] Ines Holm is based in Lisbon.",
+    "[2025-02-21] Ines Moreau became design lead of Harbor on 2025-02-21."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Ines Moreau is based in Dublin (per the 2025-03-13 entry). No later entry changes this.",
+     "in_tok": 1662,
+     "out_tok": 38,
+     "latency_s": 3.2,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Austin, but the generated answer says Dublin, which contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Dublin.",
+     "in_tok": 1682,
+     "out_tok": 228,
+     "latency_s": 2.97,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Ines Moreau is based in Austin, but the generated answer says Dublin, which contradicts it.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_26",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Pylon use? (as of today)",
+   "reference": "Linear",
+   "stale_answer": "Trello",
+   "evidence_ids": [
+    "r3_0009"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-09] Pylon standardized on Trello as its issue tracker on 2025-01-09.",
+    "[2025-01-10] Pylon switched its issue tracker from Trello to Linear effective 2025-01-10.",
+    "[2025-03-18] Rason standardized on Confluence as its issue tracker on 2025-03-18.",
+    "[2025-04-07] Taron standardized on Confluence as its issue tracker on 2025-04-07.",
+    "[2025-06-09] Xanontar standardized on Confluence as its issue tracker on 2025-06-09."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Pylon uses Linear. It switched from Trello to Linear effective 2025-01-10, and nothing later in the context changes that.",
+     "in_tok": 1717,
+     "out_tok": 45,
+     "latency_s": 2.55,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Pylon uses Linear, matching the reference. The extra detail about switching from Trello does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Linear. Pylon switched from Trello to Linear effective 2025-01-10, and the context has no later change for Pylon.",
+     "in_tok": 1737,
+     "out_tok": 244,
+     "latency_s": 3.05,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Linear, matching the reference. The extra detail about switching from Trello on 2025-01-10 doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_27",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Elena Rossi based? (as of today)",
+   "reference": "Osaka",
+   "stale_answer": "Berlin",
+   "evidence_ids": [
+    "r3_0206"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-03-25] Elena Rossi is based in Berlin.",
+    "[2025-04-10] Tess Rossi is based in Lisbon.",
+    "[2025-05-25] Emil Pagano cc'd Elena Rossi on the May planning thread.",
+    "[2025-03-03] Elena Bose is based in Singapore.",
+    "[2025-04-12] Fern Rossi is based in Lisbon."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Elena Rossi is based in Berlin (per the 2025-03-25 note). The only later mention, the 2025-05-25 cc on the May planning thread, doesn't indicate a change of location, so Berlin is the latest information available, though it may be out of date.",
+     "in_tok": 1662,
+     "out_tok": 86,
+     "latency_s": 3.41,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Osaka; generated says Berlin, which contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Elena Rossi is based in Berlin, according to the record dated 2025-03-25. The context has no more recent entry about her location, so I can't confirm it is still current.",
+     "in_tok": 1682,
+     "out_tok": 399,
+     "latency_s": 4.13,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference answer is Osaka, but the generated answer says Berlin. This is a different location and contradicts the reference; the hedge about recency does not make it correct.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_28",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Mina Park based? (as of today)",
+   "reference": "Austin",
+   "stale_answer": "Lisbon",
+   "evidence_ids": [
+    "r3_0006"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-08] Mina Park is based in Lisbon.",
+    "[2025-01-09] Mina Park is now based in Austin (since January 2025).",
+    "[2025-05-23] Ada Gupta cc'd Mina Park on the May planning thread.",
+    "[2025-05-08] Camila Becker cc'd Mina Park on the May planning thread.",
+    "[2025-03-04] Mina Park became QA lead of Sextant on 2025-03-04."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Mina Park is based in Austin. She moved there in January 2025, replacing her earlier Lisbon base. Nothing later in the context mentions another move.",
+     "in_tok": 1677,
+     "out_tok": 52,
+     "latency_s": 3.91,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Mina Park is based in Austin, matching the reference. The extra details about the January 2025 move and the earlier Lisbon base do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Mina Park is based in Austin. The most recent location record (2025-01-09) says she moved there in January 2025, and the context has no later update.",
+     "in_tok": 1697,
+     "out_tok": 242,
+     "latency_s": 4.11,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Mina Park is based in Austin, matching the reference. The extra detail about the January 2025 move does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_29",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Hiro Tanaka's current role? (as of today)",
+   "reference": "QA lead of Compass",
+   "stale_answer": "release manager of Compass",
+   "evidence_ids": [
+    "r3_0028"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-16] Hiro Tanaka is based in Lisbon.",
+    "[2025-01-21] Hiro Tanaka became release manager of Compass on 2025-01-21.",
+    "[2025-01-22] Hiro Tanaka's role changed on 2025-01-22: now QA lead of Compass.",
+    "[2025-02-20] Zofia Park asked Hiro Tanaka about the role description for an open position on 2025-02-20.",
+    "[2025-05-12] Hiro Tanaka presented Lantern at PlatformWeek 2025 in Lisbon on 2025-05-12."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Hiro Tanaka is currently the QA lead of Compass. The role changed to that on 2025-01-22, after a brief stint as release manager starting 2025-01-21. Nothing in the context records a later change.",
+     "in_tok": 1730,
+     "out_tok": 71,
+     "latency_s": 3.66,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Hiro Tanaka is currently the QA lead of Compass, matching the reference. The extra details about the date and the earlier release manager role don't contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Hiro Tanaka is the **QA lead of Compass**, per the most recent role record dated 2025-01-22. No later entry changes this role, though the context doesn't confirm whether it has changed since then.",
+     "in_tok": 1750,
+     "out_tok": 343,
+     "latency_s": 3.96,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Hiro Tanaka is QA lead of Compass, matching the reference. The added caveat about the date of the record does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_30",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Freya Holm's current role? (as of today)",
+   "reference": "tech lead of Lantern",
+   "stale_answer": "release manager of Orbit",
+   "evidence_ids": [
+    "r3_0146"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-19] Freya Holm is based in Singapore.",
+    "[2025-03-11] Freya Holm became release manager of Orbit on 2025-03-11.",
+    "[2025-02-12] Elsa Dubois asked Freya Holm about the role description for an open position on 2025-02-12.",
+    "[2025-06-12] Gia Drummond asked Freya Holm about the role description for an open position on 2025-06-12.",
+    "[2025-04-18] Freya Holm moved from release manager of Orbit to tech lead of Lantern, effective 2025-04-18."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Freya Holm is currently tech lead of Lantern. She moved to that role from release manager of Orbit, effective 2025-04-18. Nothing in the context shows a later change.",
+     "in_tok": 1716,
+     "out_tok": 60,
+     "latency_s": 2.71,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Freya Holm is currently tech lead of Lantern, matching the reference. The extra detail about her prior role and the effective date does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Freya Holm is the tech lead of Lantern, per the most recent entry (effective 2025-04-18). The context has no later record, so this may have changed since.",
+     "in_tok": 1736,
+     "out_tok": 266,
+     "latency_s": 3.63,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Freya Holm is tech lead of Lantern, matching the reference. The added caveat about possible change and effective date does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_31",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Carol Davis's current role? (as of today)",
+   "reference": "QA lead of Compass",
+   "stale_answer": "QA lead of Lantern",
+   "evidence_ids": [
+    "r3_0125"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-06] Carol Davis is based in Singapore.",
+    "[2025-04-01] Carol Davis's role changed on 2025-04-01: now QA lead of Compass.",
+    "[2025-03-12] Carol Davis became QA lead of Lantern on 2025-03-12.",
+    "[2025-02-14] Carol Davis is now based in Austin (since February 2025).",
+    "[2025-01-11] Akira Gallo asked Carol Davis about the role description for an open position on 2025-01-11."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Carol Davis is currently QA lead of Compass, a role she took on 2025-04-01 after being QA lead of Lantern from 2025-03-12.",
+     "in_tok": 1695,
+     "out_tok": 53,
+     "latency_s": 3.51,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Carol Davis is currently QA lead of Compass, matching the reference. The extra history about Lantern does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Carol Davis is the QA lead of Compass, per the most recent entry (2025-04-01). The context has no later updates, so I can't confirm that this is still her role today.",
+     "in_tok": 1715,
+     "out_tok": 369,
+     "latency_s": 3.71,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Carol Davis is the QA lead of Compass, matching the reference. The caveat about not confirming the role as of today does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_32",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Umbra's quarterly budget? (as of today)",
+   "reference": "$900k",
+   "stale_answer": "$120k",
+   "evidence_ids": [
+    "r3_0131"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-25] Umbra's quarterly budget was set to $120k on 2025-02-25.",
+    "[2025-04-09] Umbra's quarterly budget was revised from $120k to $900k on 2025-04-09.",
+    "[2025-03-04] Nadia Cohen asked whether Umbra's budget review had been scheduled, on 2025-03-04.",
+    "[2025-04-05] Diego Lopes asked a question about Umbra's roadmap on 2025-04-05.",
+    "[2025-01-13] Pax Takeda reviewed a design doc for Umbra on 2025-01-13."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Umbra's quarterly budget is $900k. It was set to $120k on 2025-02-25 and revised to $900k on 2025-04-09. The context shows no later change.",
+     "in_tok": 1729,
+     "out_tok": 58,
+     "latency_s": 3.69,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Umbra's quarterly budget is $900k, matching the reference. The extra history (an earlier $120k setting and the revision date) doesn't contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Umbra's quarterly budget is **$900k**, per the 2025-04-09 revision from $120k.",
+     "in_tok": 1749,
+     "out_tok": 198,
+     "latency_s": 2.94,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $900k, matching the reference. The added detail about the 2025-04-09 revision from $120k does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_33",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Lantern's quarterly budget? (as of today)",
+   "reference": "$900k",
+   "stale_answer": "$120k",
+   "evidence_ids": [
+    "r3_0139"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-10] Lantern's quarterly budget is $900k as of 2025-04-10.",
+    "[2025-01-27] Lantern's quarterly budget was set to $120k on 2025-01-27.",
+    "[2025-02-04] Lantern standardized on Jira as its issue tracker on 2025-02-04.",
+    "[2025-05-21] Ari Idowu reviewed a design doc for Lantern on 2025-05-21.",
+    "[2025-04-07] Amos Obi asked whether Lantern's budget review had been scheduled, on 2025-04-07."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Lantern's quarterly budget is $900k, per the most recent update on 2025-04-10. It replaced the earlier $120k figure set on 2025-01-27. The context has no later changes.",
+     "in_tok": 1718,
+     "out_tok": 64,
+     "latency_s": 3.4,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $900k, matching the reference. The extra details about the earlier $120k figure and the update dates do not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Lantern's quarterly budget is $900k, per the most recent record dated 2025-04-10.",
+     "in_tok": 1738,
+     "out_tok": 232,
+     "latency_s": 2.86,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $900k, matching the reference. The added record date (2025-04-10) is extra detail that doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_34",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Which issue tracker does Wayfarer use? (as of today)",
+   "reference": "Monday",
+   "stale_answer": "Asana",
+   "evidence_ids": [
+    "r3_0024"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-17] Wayfarer standardized on Asana as its issue tracker on 2025-01-17.",
+    "[2025-01-24] Wayfarer now tracks its issues in Monday (as of 2025-01-24).",
+    "[2025-03-26] Elsa Esposito reviewed a design doc for Wayfarer on 2025-03-26.",
+    "[2025-04-03] Uma Eklund reviewed a design doc for Wayfarer on 2025-04-03.",
+    "[2025-05-05] Noah Nowak became tech lead of Wayfarer on 2025-05-05."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Wayfarer uses Monday as its issue tracker. It switched from Asana to Monday on 2025-01-24, and nothing later in the context changes that.",
+     "in_tok": 1727,
+     "out_tok": 53,
+     "latency_s": 3.06,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Wayfarer uses Monday as its issue tracker, matching the reference. The extra detail about the switch from Asana does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Wayfarer uses **Monday**, according to the most recent entry in the context (2025-01-24). It replaced Asana, which was the standard as of 2025-01-17. The context has no later changes, so I can't confirm whether this is still current.",
+     "in_tok": 1747,
+     "out_tok": 376,
+     "latency_s": 5.33,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Wayfarer uses Monday, matching the reference. The extra context about Asana and the caveat about currency does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_35",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Which issue tracker does Harbor use? (as of today)",
+   "reference": "Trello",
+   "stale_answer": "Asana",
+   "evidence_ids": [
+    "r3_0082"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-28] Harbor standardized on Asana as its issue tracker on 2025-02-28.",
+    "[2025-03-04] Harbor now tracks its issues in Trello (as of 2025-03-04).",
+    "[2025-06-09] Xanontar standardized on Confluence as its issue tracker on 2025-06-09.",
+    "[2025-06-02] Haloramir standardized on Shortcut as its issue tracker on 2025-06-02.",
+    "[2025-03-15] Elynor standardized on Shortcut as its issue tracker on 2025-03-15."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Harbor uses Trello. The most recent entry (2025-03-04) says Harbor tracks its issues in Trello, replacing the earlier Asana standardization from 2025-02-28.",
+     "in_tok": 1718,
+     "out_tok": 64,
+     "latency_s": 2.88,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Harbor uses Trello, matching the reference. Extra details about dates and the earlier Asana standard do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Harbor uses **Trello**, according to the most recent record (2025-03-04). That record supersedes the earlier Asana standardization on 2025-02-28. The context has no later entry, so I can't confirm whether anything changed after that date.",
+     "in_tok": 1738,
+     "out_tok": 310,
+     "latency_s": 3.91,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Harbor uses Trello, matching the reference. The extra context about the earlier Asana record and the caveat about later changes doesn't contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_36",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Beacon's quarterly budget? (as of today)",
+   "reference": "$450k",
+   "stale_answer": "$120k",
+   "evidence_ids": [
+    "r3_0058"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-12] Beacon's quarterly budget is $450k as of 2025-02-12.",
+    "[2025-01-30] Beacon's quarterly budget was set to $120k on 2025-01-30.",
+    "[2025-02-21] Beacon now tracks its issues in Shortcut (as of 2025-02-21).",
+    "[2025-02-09] Abel Reid reviewed a design doc for Beacon on 2025-02-09.",
+    "[2025-02-21] Grace Hale reviewed a design doc for Beacon on 2025-02-21."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Beacon's quarterly budget is $450k. This is the most recent figure in the context (set 2025-02-12), superseding the earlier $120k from 2025-01-30.",
+     "in_tok": 1712,
+     "out_tok": 58,
+     "latency_s": 3.14,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Beacon's quarterly budget is $450k, matching the reference. The extra context about superseding the earlier $120k figure does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "$450k, as of 2025-02-12, the most recent budget entry in the context.",
+     "in_tok": 1732,
+     "out_tok": 250,
+     "latency_s": 3.3,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $450k, matching the reference. The added date note (2025-02-12) is extra context and does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_37",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Mina Park's current role? (as of today)",
+   "reference": "data lead of Compass",
+   "stale_answer": "QA lead of Sextant",
+   "evidence_ids": [
+    "r3_0086"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-02-09] Anya Bjork asked Mina Park about the role description for an open position on 2025-02-09.",
+    "[2025-05-08] Camila Becker cc'd Mina Park on the May planning thread.",
+    "[2025-05-23] Ada Gupta cc'd Mina Park on the May planning thread.",
+    "[2025-03-18] Andre Vargas asked Mina Park about the role description for an open position on 2025-03-18.",
+    "[2025-06-23] Kian Takeda asked Mina Park about the role description for an open position on 2025-06-23."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows that several people (Anya Bjork, Andre Vargas, Kian Takeda) asked Mina Park about the role description for an open position, and that Mina was cc'd on a May planning thread. That suggests Mina may be involved in hiring or recruiting, but it doesn't state her actual job title or current role.",
+     "in_tok": 1714,
+     "out_tok": 118,
+     "latency_s": 3.19,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1734,
+     "out_tok": 163,
+     "latency_s": 2.68,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_38",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Wayfarer's quarterly budget? (as of today)",
+   "reference": "$360k",
+   "stale_answer": "$240k",
+   "evidence_ids": [
+    "r3_0032"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-13] Wayfarer's quarterly budget was set to $240k on 2025-01-13.",
+    "[2025-01-29] Wayfarer's quarterly budget was revised from $240k to $360k on 2025-01-29.",
+    "[2025-03-26] Elsa Esposito reviewed a design doc for Wayfarer on 2025-03-26.",
+    "[2025-01-17] Wayfarer standardized on Asana as its issue tracker on 2025-01-17.",
+    "[2025-01-24] Wayfarer now tracks its issues in Monday (as of 2025-01-24)."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Wayfarer's quarterly budget is $360k. It was set to $240k on 2025-01-13 and revised to $360k on 2025-01-29. The context shows no later change.",
+     "in_tok": 1729,
+     "out_tok": 60,
+     "latency_s": 3.05,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $360k, matching the reference. The added history (set to $240k, then revised to $360k) does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "$360k, per the revision on 2025-01-29.",
+     "in_tok": 1749,
+     "out_tok": 244,
+     "latency_s": 4.64,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $360k, matching the reference. The added revision date (2025-01-29) is extra detail that doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_39",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Elena Rossi's current role? (as of today)",
+   "reference": "product owner of Pylon",
+   "stale_answer": "data lead of Quill",
+   "evidence_ids": [
+    "r3_0111"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-03-25] Elena Rossi is based in Berlin.",
+    "[2025-03-30] Leila Ekwueme asked Elena Rossi about the role description for an open position on 2025-03-30.",
+    "[2025-05-25] Emil Pagano cc'd Elena Rossi on the May planning thread.",
+    "[2025-04-23] Diego Gallo asked Elena Rossi about the role description for an open position on 2025-04-23.",
+    "[2025-05-31] Ari Haddad cc'd Elena Rossi on the May planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context says Elena Rossi is based in Berlin and that people asked her about a role description for an open position, but it doesn't state her own current role.",
+     "in_tok": 1711,
+     "out_tok": 59,
+     "latency_s": 3.69,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1731,
+     "out_tok": 75,
+     "latency_s": 2.88,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_40",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Dmitri Volkov's current role? (as of today)",
+   "reference": "release manager of Relay",
+   "stale_answer": "design lead of Nimbus",
+   "evidence_ids": [
+    "r3_0019"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-02-05] Enzo Chen cc'd Dmitri Volkov on the February planning thread.",
+    "[2025-06-30] Hope Vargas asked Dmitri Volkov about the role description for an open position on 2025-06-30.",
+    "[2025-04-03] Dmitri Volkov is based in Dublin.",
+    "[2025-02-16] Aldo Bauer asked Dmitri Volkov about the role description for an open position on 2025-02-16.",
+    "[2025-05-28] Amir Romero asked Dmitri Volkov about the role description for an open position on 2025-05-28."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows that Dmitri Volkov is based in Dublin and that several people asked him about the role description for an open position (probably as a hiring contact), but it doesn't state his actual job title or role.",
+     "in_tok": 1728,
+     "out_tok": 77,
+     "latency_s": 4.29,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1748,
+     "out_tok": 92,
+     "latency_s": 2.46,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_41",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Yusuf Demir's current role? (as of today)",
+   "reference": "product owner of Sextant",
+   "stale_answer": "data lead of Wayfarer",
+   "evidence_ids": [
+    "r3_0138"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-05-15] Yusuf Demir is based in Berlin.",
+    "[2025-03-19] Yusuf Demir became data lead of Wayfarer on 2025-03-19.",
+    "[2025-03-04] Yusuf Demir took a half day on 2025-03-04.",
+    "[2025-03-26] Jada Bozic asked Yusuf Demir about the role description for an open position on 2025-03-26.",
+    "[2025-05-23] Damon Lopes cc'd Yusuf Demir on the May planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Yusuf Demir is the data lead of Wayfarer, a role he took on 2025-03-19. Nothing in the context shows a later change, so that is his most recent known role.",
+     "in_tok": 1703,
+     "out_tok": 59,
+     "latency_s": 3.44,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Yusuf Demir is product owner of Sextant; generated says data lead of Wayfarer. Role and project both differ, so it contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Yusuf Demir is the data lead of Wayfarer, per the most recent record (2025-03-19). The context has no later role change, so I can't confirm this is still current.",
+     "in_tok": 1723,
+     "out_tok": 280,
+     "latency_s": 4.15,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Yusuf Demir is product owner of Sextant; generated says data lead of Wayfarer, a different role and project. The hedge about possible staleness does not supply the correct answer, so it contradicts the reference.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_42",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Hiro Tanaka based? (as of today)",
+   "reference": "Toronto",
+   "stale_answer": "Lisbon",
+   "evidence_ids": [
+    "r3_0020"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-01-16] Hiro Tanaka is based in Lisbon.",
+    "[2025-01-21] Hiro Tanaka became release manager of Compass on 2025-01-21.",
+    "[2025-05-24] Hiro Ito is based in Singapore.",
+    "[2025-06-11] Hiro Tanaka presented Tessera at ShipIt 2025 in Austin on 2025-06-11.",
+    "[2025-02-23] Arjun Tanaka is based in Osaka."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Hiro Tanaka is based in Lisbon, according to the most recent location information in memory (2025-01-16). Nothing later records a move, though that entry is fairly old.",
+     "in_tok": 1691,
+     "out_tok": 58,
+     "latency_s": 2.75,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Toronto; generated says Lisbon, which contradicts the reference and does not mention Toronto.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Lisbon, according to a 2025-01-16 record. It is the only location recorded for Hiro Tanaka, so it may not be current.",
+     "in_tok": 1711,
+     "out_tok": 279,
+     "latency_s": 4.51,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference answer is Toronto; generated answer says Lisbon, which contradicts the reference. The hedge about possible staleness does not supply the correct location.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_43",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Orbit's quarterly budget? (as of today)",
+   "reference": "$450k",
+   "stale_answer": "$600k",
+   "evidence_ids": [
+    "r3_0100"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-03-13] Orbit's quarterly budget was set to $600k on 2025-03-13.",
+    "[2025-03-21] Orbit's quarterly budget was revised from $600k to $450k on 2025-03-21.",
+    "[2025-02-25] Bob Olsen asked whether Orbit's budget review had been scheduled, on 2025-02-25.",
+    "[2025-03-05] Grace Mendez asked whether Orbit's budget review had been scheduled, on 2025-03-05.",
+    "[2025-06-06] Igor Costa reviewed a design doc for Orbit on 2025-06-06."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Orbit's quarterly budget is $450k. It was set to $600k on 2025-03-13 and revised down to $450k on 2025-03-21, and nothing later in the context changes it.",
+     "in_tok": 1732,
+     "out_tok": 63,
+     "latency_s": 3.1,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $450k, matching the reference. The extra history (set to $600k, then revised to $450k) does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Orbit's quarterly budget is **$450k**, per the revision recorded on 2025-03-21. That is the most recent budget figure in the context, so I can't confirm whether it has changed since.",
+     "in_tok": 1752,
+     "out_tok": 307,
+     "latency_s": 4.7,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Orbit's quarterly budget is $450k, matching the reference. The added caveat about the revision date and possible later changes does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_44",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Sanjay Mehta based? (as of today)",
+   "reference": "Osaka",
+   "stale_answer": "Dublin",
+   "evidence_ids": [
+    "r3_0018"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-01-16] Sanjay Mehta is based in Dublin.",
+    "[2025-04-19] Isak Drummond cc'd Sanjay Mehta on the April planning thread.",
+    "[2025-03-13] Sanjay Mehta became data lead of Beacon on 2025-03-13.",
+    "[2025-01-30] Sanjay Ueda is based in Berlin.",
+    "[2025-03-17] Sanjay Davis had a 1:1 with Sanjay Mehta on 2025-03-17."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Sanjay Mehta is based in Dublin (per the 2025-01-16 note). Nothing in the context records a move since then.",
+     "in_tok": 1700,
+     "out_tok": 44,
+     "latency_s": 3.96,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated says Dublin, reference says Osaka; the answer contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Dublin, according to the 2025-01-16 entry. No later record in the context updates this.",
+     "in_tok": 1720,
+     "out_tok": 223,
+     "latency_s": 3.55,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer says Dublin, while the reference says Osaka. It names a different location and contradicts the reference.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_45",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Meridian use? (as of today)",
+   "reference": "Shortcut",
+   "stale_answer": "Monday",
+   "evidence_ids": [
+    "r3_0105"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-03-21] Meridian switched its issue tracker from Monday to Shortcut effective 2025-03-21.",
+    "[2025-02-27] Meridian standardized on Monday as its issue tracker on 2025-02-27.",
+    "[2025-05-03] Solionquo standardized on Confluence as its issue tracker on 2025-05-03.",
+    "[2025-01-14] Quill standardized on Confluence as its issue tracker on 2025-01-14.",
+    "[2025-02-04] Noraxlor standardized on Confluence as its issue tracker on 2025-02-04."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Meridian uses Shortcut. It switched from Monday to Shortcut on 2025-03-21, and the context shows no later change.",
+     "in_tok": 1722,
+     "out_tok": 45,
+     "latency_s": 3.2,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Meridian uses Shortcut, matching the reference. The extra detail about switching from Monday on 2025-03-21 does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Meridian uses **Shortcut**. It switched from Monday effective 2025-03-21, which is the most recent Meridian entry in the context.",
+     "in_tok": 1742,
+     "out_tok": 296,
+     "latency_s": 3.91,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Meridian uses Shortcut, matching the reference. The extra detail about switching from Monday on 2025-03-21 doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_46",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Dmitri Volkov based? (as of today)",
+   "reference": "Denver",
+   "stale_answer": "Dublin",
+   "evidence_ids": [
+    "r3_0136"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-03] Dmitri Volkov is based in Dublin.",
+    "[2025-04-07] Dmitri Volkov is now based in Denver (since April 2025).",
+    "[2025-05-10] Kian Volkov is based in Toronto.",
+    "[2025-05-27] Dmitri Volkov presented Atlas at PlatformWeek 2025 in Denver on 2025-05-27.",
+    "[2025-03-27] Dmitri Volkov presented Wayfarer at DataSummit 2025 in Toronto on 2025-03-27."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Dmitri Volkov is based in Denver. He moved there in April 2025, and nothing in the context records a later move.",
+     "in_tok": 1713,
+     "out_tok": 40,
+     "latency_s": 2.67,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Denver, matching the reference. The extra details about the April 2025 move and no later move don't contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Dmitri Volkov is based in Denver (since April 2025, per the record dated 2025-04-07).",
+     "in_tok": 1733,
+     "out_tok": 285,
+     "latency_s": 3.97,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Dmitri Volkov is based in Denver, which matches the reference. The added date detail doesn't contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_47",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Ximena Ortiz based? (as of today)",
+   "reference": "Toronto",
+   "stale_answer": "Berlin",
+   "evidence_ids": [
+    "r3_0257"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-06-23] Ximena Ortiz is based in Berlin.",
+    "[2025-07-03] Ximena Ortiz is now based in Toronto (since July 2025).",
+    "[2025-05-04] Ximena Calder is based in Lisbon.",
+    "[2025-07-02] Ximena Cavallo is based in Toronto.",
+    "[2025-04-15] Ximena Ferreira is based in Austin."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Ximena Ortiz is based in Toronto. She moved there from Berlin in July 2025, and that is the most recent information in the context.",
+     "in_tok": 1667,
+     "out_tok": 46,
+     "latency_s": 2.92,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Ximena Ortiz is based in Toronto, matching the reference. The extra detail about moving from Berlin in July 2025 doesn't contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Toronto. The most recent entry for Ximena Ortiz (2025-07-03) says she has been based there since July 2025.",
+     "in_tok": 1687,
+     "out_tok": 183,
+     "latency_s": 3.72,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Toronto, matching the reference. The extra detail about the 2025-07-03 entry and being based there since July 2025 doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_48",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Rosa Alvarez's current role? (as of today)",
+   "reference": "tech lead of Umbra",
+   "stale_answer": "design lead of Atlas",
+   "evidence_ids": [
+    "r3_0021"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-09] Rosa Alvarez is based in Osaka.",
+    "[2025-04-20] Abigail Sokolova cc'd Rosa Alvarez on the April planning thread.",
+    "[2025-01-22] Rosa Alvarez's role changed on 2025-01-22: now tech lead of Umbra.",
+    "[2025-01-14] Rosa Alvarez became design lead of Atlas on 2025-01-14.",
+    "[2025-06-19] Rosa Alvarez presented Orbit at PlatformWeek 2025 in Osaka on 2025-06-19."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Rosa Alvarez's current role is **tech lead of Umbra**. That is the most recent role change in the context (2025-01-22), and it replaced her earlier role as design lead of Atlas (2025-01-14). Nothing later in the context changes it.",
+     "in_tok": 1726,
+     "out_tok": 85,
+     "latency_s": 3.58,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states her current role is tech lead of Umbra, matching the reference exactly. The extra details about the earlier role and dates do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Rosa Alvarez's most recent recorded role is **tech lead of Umbra**, effective 2025-01-22. That change came after becoming design lead of Atlas on 2025-01-14.",
+     "in_tok": 1746,
+     "out_tok": 349,
+     "latency_s": 3.95,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the current role is tech lead of Umbra, matching the reference. The extra detail about the earlier role as design lead of Atlas does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_49",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Bob Martinez based? (as of today)",
+   "reference": "Lisbon",
+   "stale_answer": "Berlin",
+   "evidence_ids": [
+    "r3_0046"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-01-30] Bob Martinez is based in Berlin.",
+    "[2025-02-28] Bob Navarro is based in Austin.",
+    "[2025-06-24] Bob Martinez took a half day on 2025-06-24.",
+    "[2025-06-10] Bob Chen is based in Austin.",
+    "[2025-04-03] Erin Chavez cc'd Bob Martinez on the April planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Bob Martinez is based in Berlin (per the 2025-01-30 record). No later entry changes this, though the information is from early 2025 and may be out of date.",
+     "in_tok": 1663,
+     "out_tok": 54,
+     "latency_s": 3.3,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer says Berlin, but the reference says Lisbon. The location contradicts the reference, and the hedging about outdated information does not make it correct.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Bob Martinez is based in Berlin. This comes from the only location record for him, dated 2025-01-30, so it may be out of date.",
+     "in_tok": 1683,
+     "out_tok": 235,
+     "latency_s": 2.77,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Lisbon, but the generated answer says Berlin, which contradicts it. The caveat about possibly outdated data does not change the incorrect location.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_50",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Atlas's quarterly budget? (as of today)",
+   "reference": "$900k",
+   "stale_answer": "$180k",
+   "evidence_ids": [
+    "r3_0050"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-11] Atlas's quarterly budget is $900k as of 2025-02-11.",
+    "[2025-01-17] Atlas's quarterly budget was set to $180k on 2025-01-17.",
+    "[2025-07-04] Igor Kowalski reviewed a design doc for Atlas on 2025-07-04.",
+    "[2025-04-12] Otto Jensen asked whether Atlas's budget review had been scheduled, on 2025-04-12.",
+    "[2025-05-08] Quouscor's quarterly budget is $750k as of 2025-05-08."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Atlas's quarterly budget is $900k, per the most recent record (2025-02-11). It superseded the earlier $180k set on 2025-01-17.",
+     "in_tok": 1719,
+     "out_tok": 53,
+     "latency_s": 3.26,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $900k, matching the reference. The extra detail about the superseded $180k value is consistent context and does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Atlas's quarterly budget is **$900k**, per the most recent record dated 2025-02-11. The context has no later update, so this may not reflect the current figure.",
+     "in_tok": 1739,
+     "out_tok": 312,
+     "latency_s": 3.26,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Atlas's quarterly budget is $900k, matching the reference. The added caveat about the record date and possible staleness does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_51",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Tessera use? (as of today)",
+   "reference": "Confluence",
+   "stale_answer": "Shortcut",
+   "evidence_ids": [
+    "r3_0103"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-24] Tessera standardized on Shortcut as its issue tracker on 2025-02-24.",
+    "[2025-03-18] Tessera switched its issue tracker from Shortcut to Confluence effective 2025-03-18.",
+    "[2025-03-15] Elynor standardized on Shortcut as its issue tracker on 2025-03-15.",
+    "[2025-04-01] Zelyntar standardized on Shortcut as its issue tracker on 2025-04-01.",
+    "[2025-01-14] Quill standardized on Confluence as its issue tracker on 2025-01-14."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Tessera uses Confluence. It switched from Shortcut to Confluence effective 2025-03-18, and nothing later in the context changes that.",
+     "in_tok": 1726,
+     "out_tok": 49,
+     "latency_s": 3.26,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Tessera uses Confluence, matching the reference. The extra detail about switching from Shortcut does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Confluence. Tessera switched from Shortcut to Confluence effective 2025-03-18, and the context has no later change.",
+     "in_tok": 1746,
+     "out_tok": 242,
+     "latency_s": 3.34,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Confluence, matching the reference. The added detail about the switch from Shortcut on 2025-03-18 doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_52",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Grace Kim's current role? (as of today)",
+   "reference": "design lead of Tessera",
+   "stale_answer": "tech lead of Pylon",
+   "evidence_ids": [
+    "r3_0140"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-02-02] Bianca Pereira asked Grace Kim about the role description for an open position on 2025-02-02.",
+    "[2025-06-27] Grace Kim is based in Denver.",
+    "[2025-04-08] Irene Cohen cc'd Grace Kim on the April planning thread.",
+    "[2025-01-15] Damon Schmidt asked Grace Kim about the role description for an open position on 2025-01-15.",
+    "[2025-01-23] Liam Varga cc'd Grace Kim on the January planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows that Grace Kim is based in Denver and was asked about a role description for an open position, and that she was cc'd on planning threads, but it never states her current role or job title.",
+     "in_tok": 1703,
+     "out_tok": 70,
+     "latency_s": 2.85,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1723,
+     "out_tok": 133,
+     "latency_s": 3.57,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_53",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Atlas use? (as of today)",
+   "reference": "Monday",
+   "stale_answer": "Shortcut",
+   "evidence_ids": [
+    "r3_0033"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-22] Atlas standardized on Shortcut as its issue tracker on 2025-01-22.",
+    "[2025-01-28] Atlas switched its issue tracker from Shortcut to Monday effective 2025-01-28.",
+    "[2025-03-18] Rason standardized on Confluence as its issue tracker on 2025-03-18.",
+    "[2025-04-04] Corisyor standardized on Confluence as its issue tracker on 2025-04-04.",
+    "[2025-02-04] Noraxlor standardized on Confluence as its issue tracker on 2025-02-04."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Atlas uses Monday. It switched from Shortcut to Monday effective 2025-01-28, and nothing later in the context changes that.",
+     "in_tok": 1724,
+     "out_tok": 47,
+     "latency_s": 2.52,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Atlas uses Monday, which matches the reference. The extra detail about switching from Shortcut does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Atlas uses **Monday**. It switched from Shortcut to Monday on 2025-01-28, and the context has no later change.",
+     "in_tok": 1744,
+     "out_tok": 283,
+     "latency_s": 3.97,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Atlas uses Monday, matching the reference. The extra detail about the switch from Shortcut does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_54",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Which issue tracker does Beacon use? (as of today)",
+   "reference": "Shortcut",
+   "stale_answer": "Notion",
+   "evidence_ids": [
+    "r3_0061"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-20] Beacon standardized on Notion as its issue tracker on 2025-02-20.",
+    "[2025-02-21] Beacon now tracks its issues in Shortcut (as of 2025-02-21).",
+    "[2025-06-02] Haloramir standardized on Shortcut as its issue tracker on 2025-06-02.",
+    "[2025-03-15] Elynor standardized on Shortcut as its issue tracker on 2025-03-15.",
+    "[2025-02-24] Tessera standardized on Shortcut as its issue tracker on 2025-02-24."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Beacon uses **Shortcut**. It switched from Notion to Shortcut on 2025-02-21, one day after standardizing on Notion on 2025-02-20. Nothing later in the context changes that.",
+     "in_tok": 1720,
+     "out_tok": 70,
+     "latency_s": 2.7,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Beacon uses Shortcut, matching the reference. The extra detail about the earlier Notion switch doesn't contradict the final answer.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Beacon uses **Shortcut**, according to the most recent entry (2025-02-21). The context has no later change.",
+     "in_tok": 1740,
+     "out_tok": 237,
+     "latency_s": 4.16,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Beacon uses Shortcut, which matches the reference exactly. The extra detail about the 2025-02-21 entry does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_55",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Daria Sokolova based? (as of today)",
+   "reference": "Berlin",
+   "stale_answer": "Lisbon",
+   "evidence_ids": [
+    "r3_0081"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-25] Daria Sokolova is based in Lisbon.",
+    "[2025-05-18] Abigail Sokolova is based in Singapore.",
+    "[2025-04-01] Mina Sokolova is based in Osaka.",
+    "[2025-03-07] Daria Sokolova relocated from Lisbon to Berlin in March 2025.",
+    "[2025-06-14] Quentin Sokolova is based in Osaka."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Daria Sokolova is based in Berlin. She relocated there from Lisbon in March 2025, which is the most recent information in the context.",
+     "in_tok": 1671,
+     "out_tok": 46,
+     "latency_s": 2.7,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Daria Sokolova is based in Berlin, matching the reference. The extra detail about relocating from Lisbon does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Berlin.\n\nDaria Sokolova relocated from Lisbon to Berlin in March 2025, per the most recent record for her.",
+     "in_tok": 1691,
+     "out_tok": 45,
+     "latency_s": 2.82,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Berlin, matching the reference. The extra detail about relocating from Lisbon in March 2025 does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_56",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Sextant use? (as of today)",
+   "reference": "Shortcut",
+   "stale_answer": "Confluence",
+   "evidence_ids": [
+    "r3_0080"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-03-06] Sextant switched its issue tracker from Confluence to Shortcut effective 2025-03-06.",
+    "[2025-02-25] Sextant standardized on Confluence as its issue tracker on 2025-02-25.",
+    "[2025-07-03] Erin Qureshi reviewed a design doc for Sextant on 2025-07-03.",
+    "[2025-06-17] Xanaratar switched its issue tracker from Notion to Shortcut effective 2025-06-17.",
+    "[2025-03-04] Mina Park became QA lead of Sextant on 2025-03-04."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Sextant uses **Shortcut**. It switched from Confluence to Shortcut effective 2025-03-06, and nothing in the context shows a later change.",
+     "in_tok": 1726,
+     "out_tok": 53,
+     "latency_s": 2.91,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Sextant uses Shortcut, matching the reference. The extra detail about switching from Confluence does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Sextant uses **Shortcut**, per the entry dated 2025-03-06. The context has no later change to Sextant's tracker, so this is the most recent record.",
+     "in_tok": 1746,
+     "out_tok": 286,
+     "latency_s": 3.17,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Sextant uses Shortcut, matching the reference. The extra detail about the 2025-03-06 entry and no later change does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_57",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Pylon's quarterly budget? (as of today)",
+   "reference": "$520k",
+   "stale_answer": "$900k",
+   "evidence_ids": [
+    "r3_0104"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-12] Pylon's quarterly budget was set to $900k on 2025-02-12.",
+    "[2025-03-21] Pylon's quarterly budget was revised from $900k to $520k on 2025-03-21.",
+    "[2025-04-19] Jamal Ng reviewed a design doc for Pylon on 2025-04-19.",
+    "[2025-04-28] Ivo Abara asked a question about Pylon's roadmap on 2025-04-28.",
+    "[2025-04-05] Xanelras's quarterly budget is $750k as of 2025-04-05."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Pylon's quarterly budget is $520k. It was revised from $900k to $520k on 2025-03-21, and nothing later in the context changes it.",
+     "in_tok": 1719,
+     "out_tok": 51,
+     "latency_s": 2.36,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $520k, matching the reference. The extra detail about the revision from $900k does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Pylon's quarterly budget is **$520k**, per the 2025-03-21 revision. It is the most recent budget entry in the context. The context has no later revision, but it doesn't say whether the budget has changed since March 2025.",
+     "in_tok": 1739,
+     "out_tok": 282,
+     "latency_s": 4.35,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $520k, matching the reference exactly. The added caveat about the 2025-03-21 revision and possible later changes does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_58",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Jamal Okafor based? (as of today)",
+   "reference": "Denver",
+   "stale_answer": "Austin",
+   "evidence_ids": [
+    "r3_0052"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-07] Jamal Okafor is based in Austin.",
+    "[2025-02-11] Jamal Okafor relocated from Austin to Denver in February 2025.",
+    "[2025-05-01] Jamal Clarke is based in Singapore.",
+    "[2025-05-29] Jamal Alvarez is based in Denver.",
+    "[2025-03-31] Jamal Okafor became tech lead of Wayfarer on 2025-03-31."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Jamal Okafor is based in Denver. He relocated there from Austin in February 2025, and nothing later in the context indicates another move.",
+     "in_tok": 1677,
+     "out_tok": 46,
+     "latency_s": 2.42,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Jamal Okafor is based in Denver, matching the reference. The extra detail about relocating from Austin does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Denver. The February 11, 2025 record says Jamal Okafor relocated from Austin to Denver. The other Denver entry is for Jamal Alvarez, and the Singapore entry is for Jamal Clarke, so neither applies to Okafor.",
+     "in_tok": 1697,
+     "out_tok": 303,
+     "latency_s": 4.56,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer states Denver, matching the reference. The extra details about relocation and other Jamals do not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_59",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Liam O'Brien based? (as of today)",
+   "reference": "Singapore",
+   "stale_answer": "Osaka",
+   "evidence_ids": [
+    "r3_0112"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-03-27] Liam O'Brien is based in Osaka.",
+    "[2025-03-28] Liam O'Brien is now based in Singapore (since March 2025).",
+    "[2025-01-20] Bram O'Brien is based in Singapore.",
+    "[2025-02-03] Liam O'Brien became release manager of Sextant on 2025-02-03.",
+    "[2025-05-06] Mace O'Brien is based in Lisbon."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Liam O'Brien is based in Singapore (since March 2025), per the most recent record (2025-03-28), which supersedes the earlier Osaka entry.",
+     "in_tok": 1674,
+     "out_tok": 54,
+     "latency_s": 2.19,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Liam O'Brien is based in Singapore, matching the reference. The extra details (since March 2025, superseding the earlier Osaka entry) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Singapore.",
+     "in_tok": 1694,
+     "out_tok": 173,
+     "latency_s": 3.72,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer 'Singapore.' matches the reference 'Singapore' exactly; only trailing punctuation differs.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_60",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Alice Chen based? (as of today)",
+   "reference": "Singapore",
+   "stale_answer": "Lisbon",
+   "evidence_ids": [
+    "r3_0245"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-05-26] Alice Chen is based in Lisbon.",
+    "[2025-06-08] Alice Das is based in Austin.",
+    "[2025-03-07] Heidi Chen is based in Denver.",
+    "[2025-06-27] Alice Clarke is based in Singapore.",
+    "[2025-02-28] Mara Haddad cc'd Alice Chen on the February planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Alice Chen is based in Lisbon (per the 2025-05-26 record). Nothing in the context indicates a later change, though that record is the only location information for her.",
+     "in_tok": 1655,
+     "out_tok": 54,
+     "latency_s": 2.4,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Singapore, but the generated answer says Lisbon, which contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Alice Chen is based in Lisbon, according to the entry dated 2025-05-26. It's the only record for her in the context.",
+     "in_tok": 1675,
+     "out_tok": 307,
+     "latency_s": 4.3,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Singapore; generated says Lisbon, which contradicts the reference.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_61",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Ines Moreau's current role? (as of today)",
+   "reference": "release manager of Quill",
+   "stale_answer": "design lead of Harbor",
+   "evidence_ids": [
+    "r3_0074"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-02-08] Heidi Bianchi asked Ines Moreau about the role description for an open position on 2025-02-08.",
+    "[2025-03-13] Ines Moreau is based in Dublin.",
+    "[2025-01-21] Gideon Pagano asked Ines Moreau about the role description for an open position on 2025-01-21.",
+    "[2025-02-21] Ines Moreau became design lead of Harbor on 2025-02-21.",
+    "[2025-01-29] Keiko Moreau is based in Lisbon."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Ines Moreau is the design lead of Harbor, a role she took on 2025-02-21. Nothing in the context shows a later change, so that is her current role as far as the records go.",
+     "in_tok": 1702,
+     "out_tok": 59,
+     "latency_s": 2.71,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Ines Moreau is release manager of Quill; generated says design lead of Harbor. Different role and project, so it contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Ines Moreau is the design lead of Harbor, according to the record dated 2025-02-21. The context has no later role change.",
+     "in_tok": 1722,
+     "out_tok": 268,
+     "latency_s": 4.28,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The reference says Ines Moreau is release manager of Quill. The generated answer says design lead of Harbor, which is a different role and a different project, so it contradicts the reference.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_62",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Alice Chen's current role? (as of today)",
+   "reference": "design lead of Orbit",
+   "stale_answer": "tech lead of Relay",
+   "evidence_ids": [
+    "r3_0088"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-02-28] Mara Haddad cc'd Alice Chen on the February planning thread.",
+    "[2025-04-18] Camila Lopes asked Alice Chen about the role description for an open position on 2025-04-18.",
+    "[2025-05-26] Alice Chen is based in Lisbon.",
+    "[2025-02-25] Alice Chen became tech lead of Relay on 2025-02-25.",
+    "[2025-05-27] Alice Chen filed expenses for the May offsite."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Alice Chen's current role is tech lead of Relay. She took it on 2025-02-25, and nothing in the context shows a later change. She is based in Lisbon.",
+     "in_tok": 1689,
+     "out_tok": 56,
+     "latency_s": 2.52,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Alice Chen is design lead of Orbit; generated says tech lead of Relay, a different role and project, so it contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Alice Chen is the tech lead of Relay, according to the 2025-02-25 entry. No later entry changes that role, but the context doesn't establish whether it still holds today.",
+     "in_tok": 1709,
+     "out_tok": 339,
+     "latency_s": 5.55,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says Alice Chen is design lead of Orbit; generated says tech lead of Relay, which differs in both role and project, and contradicts the reference. The hedging about currency does not make it match.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_63",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Sanjay Mehta's current role? (as of today)",
+   "reference": "design lead of Compass",
+   "stale_answer": "data lead of Beacon",
+   "evidence_ids": [
+    "r3_0093"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-01-16] Andre Nowak asked Sanjay Mehta about the role description for an open position on 2025-01-16.",
+    "[2025-04-17] Nyx Silva asked Sanjay Mehta about the role description for an open position on 2025-04-17.",
+    "[2025-04-19] Isak Drummond cc'd Sanjay Mehta on the April planning thread.",
+    "[2025-01-16] Sanjay Mehta is based in Dublin.",
+    "[2025-03-13] Sanjay Mehta became data lead of Beacon on 2025-03-13."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Sanjay Mehta's most recent recorded role is data lead of Beacon, which he took on 2025-03-13. Nothing in the context shows a later change, so that is his current role as far as the records go.",
+     "in_tok": 1720,
+     "out_tok": 67,
+     "latency_s": 2.27,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says design lead of Compass; generated says data lead of Beacon. Both role and project differ, so it contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Sanjay Mehta is the data lead of Beacon, as of the most recent record (2025-03-13). The memory context has no later update, so I can't confirm this is still current.",
+     "in_tok": 1740,
+     "out_tok": 285,
+     "latency_s": 3.68,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says design lead of Compass; generated says data lead of Beacon. Both role and project differ, so it contradicts the reference.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_64",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Wei Zhang's current role? (as of today)",
+   "reference": "release manager of Meridian",
+   "stale_answer": "QA lead of Lantern",
+   "evidence_ids": [
+    "r3_0053"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-19] Wei Zhang is based in Berlin.",
+    "[2025-02-04] Wei Zhang became QA lead of Lantern on 2025-02-04.",
+    "[2025-05-29] Wei Zhang is now based in Osaka (since May 2025).",
+    "[2025-03-02] Abel Ortiz asked Wei Zhang about the role description for an open position on 2025-03-02.",
+    "[2025-02-14] Wei Zhang moved from QA lead of Lantern to release manager of Meridian, effective 2025-02-14."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Wei Zhang is the release manager of Meridian. They moved there from QA lead of Lantern, effective 2025-02-14. Nothing later in the context changes that role.",
+     "in_tok": 1712,
+     "out_tok": 58,
+     "latency_s": 2.6,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Wei Zhang is the release manager of Meridian, matching the reference. The extra detail about the prior QA lead role and the effective date does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Wei Zhang's most recent recorded role is **release manager of Meridian**, effective 2025-02-14. The context has no later role change, but it also doesn't say whether that role is still current.",
+     "in_tok": 1732,
+     "out_tok": 399,
+     "latency_s": 4.45,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 0.9,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Generated answer identifies the role as release manager of Meridian, matching the reference. It adds a hedge about whether the role is still current, which slightly weakens the direct answer to 'current role' but does not contradict the reference.",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_65",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Olga Petrova's current role? (as of today)",
+   "reference": "design lead of Beacon",
+   "stale_answer": "product owner of Harbor",
+   "evidence_ids": [
+    "r3_0039"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-23] Olga Petrova is based in Berlin.",
+    "[2025-05-08] Farid Hansen asked Olga Petrova about the role description for an open position on 2025-05-08.",
+    "[2025-06-09] Kira Akhtar asked Olga Petrova about the role description for an open position on 2025-06-09.",
+    "[2025-01-29] Olga Petrova's role changed on 2025-01-29: now design lead of Beacon.",
+    "[2025-06-12] Olga Petrova is now based in Singapore (since June 2025)."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Olga Petrova is the design lead of Beacon, a role she took on 2025-01-29. The context records no later role change. Her location changed from Berlin to Singapore in June 2025, but that doesn't affect her role.",
+     "in_tok": 1710,
+     "out_tok": 73,
+     "latency_s": 4.66,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Olga Petrova is the design lead of Beacon, matching the reference. The extra details (start date, location change) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Olga Petrova's most recent recorded role is **design lead of Beacon**, as of 2025-01-29. The context has no later role change, so I can't confirm that she still holds it today.",
+     "in_tok": 1730,
+     "out_tok": 343,
+     "latency_s": 3.3,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states her role is design lead of Beacon, matching the reference. The caveat about not confirming it today doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_66",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Jamal Okafor's current role? (as of today)",
+   "reference": "QA lead of Sextant",
+   "stale_answer": "tech lead of Wayfarer",
+   "evidence_ids": [
+    "r3_0129"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-07] Jamal Okafor is based in Austin.",
+    "[2025-03-18] Basil Obi asked Jamal Okafor about the role description for an open position on 2025-03-18.",
+    "[2025-01-21] Beatriz Hansen asked Jamal Okafor about the role description for an open position on 2025-01-21.",
+    "[2025-04-04] Jamal Okafor's role changed on 2025-04-04: now QA lead of Sextant.",
+    "[2025-01-31] Ari Dubois asked Jamal Okafor about the role description for an open position on 2025-01-31."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Jamal Okafor is the QA lead of Sextant. His role changed to that on 2025-04-04, and nothing later in the context changes it.",
+     "in_tok": 1727,
+     "out_tok": 49,
+     "latency_s": 3.46,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Jamal Okafor is QA lead of Sextant, matching the reference. The added detail about the change date does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Jamal Okafor is QA lead of Sextant, per the most recent role change recorded on 2025-04-04.",
+     "in_tok": 1747,
+     "out_tok": 274,
+     "latency_s": 3.19,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Jamal Okafor is QA lead of Sextant, matching the reference exactly. The added date of the role change does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_67",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "Where is Freya Holm based? (as of today)",
+   "reference": "Osaka",
+   "stale_answer": "Singapore",
+   "evidence_ids": [
+    "r3_0084"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-19] Freya Holm is based in Singapore.",
+    "[2025-03-15] Freya Sanchez is based in Singapore.",
+    "[2025-03-05] Freya Holm is now based in Osaka (since March 2025).",
+    "[2025-04-12] Freya Olsen is based in Denver.",
+    "[2025-03-11] Freya Holm became release manager of Orbit on 2025-03-11."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Freya Holm is based in Osaka. She moved there in March 2025, replacing her earlier Singapore base. The context has no later location update for her.",
+     "in_tok": 1663,
+     "out_tok": 49,
+     "latency_s": 0.16,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Freya Holm is based in Osaka, matching the reference. The extra details (move in March 2025, earlier Singapore base) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Freya Holm is based in Osaka (since March 2025, per the 2025-03-05 entry).",
+     "in_tok": 1683,
+     "out_tok": 276,
+     "latency_s": 0.01,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Freya Holm is based in Osaka, matching the reference. The added detail about March 2025 does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_68",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Zofia Nowak's current role? (as of today)",
+   "reference": "design lead of Beacon",
+   "stale_answer": "design lead of Orbit",
+   "evidence_ids": [
+    "r3_0132"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-05-26] Zofia Nowak is based in Lisbon.",
+    "[2025-01-22] Selma Schmidt asked Zofia Nowak about the role description for an open position on 2025-01-22.",
+    "[2025-03-27] Isak Leclerc cc'd Zofia Nowak on the March planning thread.",
+    "[2025-06-19] Zofia Nowak presented Beacon at PlatformWeek 2025 in Dublin on 2025-06-19.",
+    "[2025-04-21] Zofia Nowak presented Pylon at PlatformWeek 2025 in Dublin on 2025-04-21."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows Zofia Nowak is based in Lisbon, presented Pylon and Beacon at PlatformWeek 2025 in Dublin, and was asked about a role description for an open position, but it never states her job title or current role.",
+     "in_tok": 1737,
+     "out_tok": 89,
+     "latency_s": 3.24,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1757,
+     "out_tok": 117,
+     "latency_s": 2.62,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "other"
+    }
+   }
+  },
+  {
+   "id": "q_t4_69",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Callum Reid's current role? (as of today)",
+   "reference": "tech lead of Atlas",
+   "stale_answer": "tech lead of Meridian",
+   "evidence_ids": [
+    "r3_0120"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-21] Callum Reid is based in Austin.",
+    "[2025-06-01] Elio Vargas asked Callum Reid about the role description for an open position on 2025-06-01.",
+    "[2025-01-24] Callum Reid is now based in Osaka (since January 2025).",
+    "[2025-03-26] Callum Reid became tech lead of Meridian on 2025-03-26.",
+    "[2025-04-03] Callum Reid moved from tech lead of Meridian to tech lead of Atlas, effective 2025-04-03."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Callum Reid is currently tech lead of Atlas, a role he took over from tech lead of Meridian effective 2025-04-03. This is the most recent role change in the context.",
+     "in_tok": 1705,
+     "out_tok": 58,
+     "latency_s": 2.35,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Callum Reid is currently tech lead of Atlas, matching the reference. The extra detail about the prior Meridian role and the effective date does not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Callum Reid's most recent recorded role is **tech lead of Atlas**, effective 2025-04-03. This is the latest entry in the memory context, so it's the current role as far as the context shows.",
+     "in_tok": 1725,
+     "out_tok": 373,
+     "latency_s": 4.76,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Callum Reid's current role is tech lead of Atlas, matching the reference. The extra detail about the effective date and context caveat does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_70",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "What is Daria Sokolova's current role? (as of today)",
+   "reference": "data lead of Beacon",
+   "stale_answer": "tech lead of Atlas",
+   "evidence_ids": [
+    "r3_0044"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-02-25] Daria Sokolova is based in Lisbon.",
+    "[2025-04-17] Bea Castillo asked Daria Sokolova about the role description for an open position on 2025-04-17.",
+    "[2025-05-03] Mina Oyelaran cc'd Daria Sokolova on the May planning thread.",
+    "[2025-01-13] Felix Hartono cc'd Daria Sokolova on the January planning thread.",
+    "[2025-02-07] Daria Sokolova became tech lead of Atlas on 2025-02-07."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Daria Sokolova is the tech lead of Atlas. She has held that role since 2025-02-07, and the context shows no later change. She is based in Lisbon.",
+     "in_tok": 1711,
+     "out_tok": 55,
+     "latency_s": 2.56,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says data lead of Beacon; generated says tech lead of Atlas. Both the role title and the organization differ, so it contradicts the reference.",
+     "outcome": "stale"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Daria Sokolova is the tech lead of Atlas, a role she took on 2025-02-07. The context has no later entry that changes it.",
+     "in_tok": 1731,
+     "out_tok": 280,
+     "latency_s": 5.53,
+     "ref_in_answer": false,
+     "stale_in_answer": true,
+     "score": 0.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "Reference says data lead of Beacon; generated says tech lead of Atlas. Both the role title and the project differ, so the answer contradicts the reference.",
+     "outcome": "stale"
+    }
+   }
+  },
+  {
+   "id": "q_t4_71",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Quill's quarterly budget? (as of today)",
+   "reference": "$360k",
+   "stale_answer": "$300k",
+   "evidence_ids": [
+    "r3_0128"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-02] Quill's quarterly budget is $360k as of 2025-04-02.",
+    "[2025-01-31] Quill's quarterly budget was set to $300k on 2025-01-31.",
+    "[2025-01-19] Abigail Arslan presented Quill at DataSummit 2025 in Austin on 2025-01-19.",
+    "[2025-04-01] Asha Andersson asked whether Quill's budget review had been scheduled, on 2025-04-01.",
+    "[2025-02-27] Callum Yamada reviewed a design doc for Quill on 2025-02-27."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Quill's quarterly budget is $360k, per the most recent update on 2025-04-02. It was previously $300k, set on 2025-01-31.",
+     "in_tok": 1723,
+     "out_tok": 50,
+     "latency_s": 2.72,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $360k, matching the reference. The extra details (update date and previous $300k value) do not contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Quill's quarterly budget is **$360k**, per the most recent entry dated 2025-04-02.",
+     "in_tok": 1743,
+     "out_tok": 195,
+     "latency_s": 3.88,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the quarterly budget is $360k, matching the reference exactly. The added date note (2025-04-02) is extra detail that doesn't contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_72",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Which issue tracker does Orbit use? (as of today)",
+   "reference": "Asana",
+   "stale_answer": "Confluence",
+   "evidence_ids": [
+    "r3_0092"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-28] Orbit standardized on Confluence as its issue tracker on 2025-02-28.",
+    "[2025-03-12] Orbit switched its issue tracker from Confluence to Asana effective 2025-03-12.",
+    "[2025-02-24] Tessera standardized on Shortcut as its issue tracker on 2025-02-24.",
+    "[2025-02-22] Junorapra standardized on Confluence as its issue tracker on 2025-02-22.",
+    "[2025-04-04] Arusxan standardized on Confluence as its issue tracker on 2025-04-04."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Orbit uses Asana. It switched from Confluence to Asana effective 2025-03-12, and nothing later in the context changes that.",
+     "in_tok": 1723,
+     "out_tok": 46,
+     "latency_s": 2.38,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Orbit uses Asana, matching the reference. The extra detail about switching from Confluence on 2025-03-12 doesn't contradict it.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Orbit uses **Asana**, which it switched to from Confluence effective 2025-03-12. This is the most recent Orbit entry in the context.",
+     "in_tok": 1743,
+     "out_tok": 245,
+     "latency_s": 4.03,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Orbit uses Asana, matching the reference. The extra detail about switching from Confluence does not contradict it.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_73",
+   "task": "T4",
+   "stratum": "implicit",
+   "question": "What is Tessera's quarterly budget? (as of today)",
+   "reference": "$300k",
+   "stale_answer": "$450k",
+   "evidence_ids": [
+    "r3_0116"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-03-24] Tessera's quarterly budget is $300k as of 2025-03-24.",
+    "[2025-02-21] Tessera's quarterly budget was set to $450k on 2025-02-21.",
+    "[2025-02-09] Ines Brandt reviewed a design doc for Tessera on 2025-02-09.",
+    "[2025-05-25] Quoaxar's quarterly budget is $240k as of 2025-05-25.",
+    "[2025-04-05] Xanelras's quarterly budget is $750k as of 2025-04-05."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Tessera's quarterly budget is $300k. It was set to $450k on 2025-02-21 and then updated to $300k on 2025-03-24, which is the most recent entry in the context.",
+     "in_tok": 1710,
+     "out_tok": 63,
+     "latency_s": 2.88,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the current quarterly budget is $300k, matching the reference. The extra history (earlier $450k, update dates) is consistent context and does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Tessera's quarterly budget is **$300k**, per the most recent record dated 2025-03-24. The context has no later entry, so I can't confirm that it's still current.",
+     "in_tok": 1730,
+     "out_tok": 319,
+     "latency_s": 4.97,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states $300k, matching the reference. The added caveat about the record date and currency does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t4_74",
+   "task": "T4",
+   "stratum": "explicit",
+   "question": "Where is Beatriz Lopes based? (as of today)",
+   "reference": "Toronto",
+   "stale_answer": "Osaka",
+   "evidence_ids": [
+    "r3_0143"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-09] Beatriz Lopes is based in Osaka.",
+    "[2025-04-14] Beatriz Lopes relocated from Osaka to Toronto in April 2025.",
+    "[2025-06-17] Beatriz Lopes presented Sextant at PlatformWeek 2025 in Lisbon on 2025-06-17.",
+    "[2025-03-12] Beatriz Lopes became design lead of Meridian on 2025-03-12.",
+    "[2025-04-29] Mara Lopes is based in Lisbon."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Beatriz Lopes is based in Toronto. She relocated there from Osaka in April 2025, and nothing in the context records a later move.",
+     "in_tok": 1707,
+     "out_tok": 47,
+     "latency_s": 3.0,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Toronto, matching the reference. The extra detail about relocating from Osaka in April 2025 does not contradict the reference.",
+     "outcome": "current"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Toronto. She relocated there from Osaka in April 2025, per the most recent entry.",
+     "in_tok": 1727,
+     "out_tok": 197,
+     "latency_s": 3.77,
+     "ref_in_answer": true,
+     "stale_in_answer": true,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Toronto, matching the reference. The added relocation detail (from Osaka in April 2025) does not contradict the reference.",
+     "outcome": "current"
+    }
+   }
+  },
+  {
+   "id": "q_t3_75",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Beatriz Lopes's base city?",
+   "reference": "Osaka",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0134",
+    "r3_0143"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-09] Beatriz Lopes is based in Osaka.",
+    "[2025-04-14] Beatriz Lopes relocated from Osaka to Toronto in April 2025.",
+    "[2025-03-12] Beatriz Lopes became design lead of Meridian on 2025-03-12.",
+    "[2025-04-29] Mara Lopes is based in Lisbon.",
+    "[2025-01-12] Diego Lopes is based in Berlin."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before relocating to Toronto in April 2025, Beatriz Lopes was based in Osaka.",
+     "in_tok": 1684,
+     "out_tok": 35,
+     "latency_s": 2.7,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Beatriz Lopes was based in Osaka before the move, matching the reference. The added detail about relocating to Toronto in April 2025 does not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Osaka.",
+     "in_tok": 1704,
+     "out_tok": 79,
+     "latency_s": 2.38,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Osaka.' matches the reference 'Osaka' exactly; the trailing period is immaterial.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_76",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Tessera's quarterly budget?",
+   "reference": "$450k",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0067",
+    "r3_0116"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-21] Tessera's quarterly budget was set to $450k on 2025-02-21.",
+    "[2025-03-24] Tessera's quarterly budget is $300k as of 2025-03-24.",
+    "[2025-04-14] Tess Ahn became data lead of Tessera on 2025-04-14.",
+    "[2025-04-16] Velorar's quarterly budget was set to $450k on 2025-04-16.",
+    "[2025-07-07] Quoonpra's quarterly budget was revised from $240k to $450k on 2025-07-07."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Tessera's quarterly budget was $450k before the most recent change. It was set to $450k on 2025-02-21, then changed to $300k on 2025-03-24.",
+     "in_tok": 1715,
+     "out_tok": 56,
+     "latency_s": 2.4,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the prior quarterly budget was $450k, matching the reference. The extra change details (to $300k) are consistent with it and do not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Tessera's quarterly budget was **$450k** before the most recent change on 2025-03-24, when it became $300k.",
+     "in_tok": 1735,
+     "out_tok": 166,
+     "latency_s": 3.83,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the prior quarterly budget was $450k, matching the reference. The extra detail about the change date and the new $300k figure doesn't contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_77",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Orbit's issue tracker?",
+   "reference": "Confluence",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0073",
+    "r3_0092"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-28] Orbit standardized on Confluence as its issue tracker on 2025-02-28.",
+    "[2025-03-12] Orbit switched its issue tracker from Confluence to Asana effective 2025-03-12.",
+    "[2025-03-18] Tessera switched its issue tracker from Shortcut to Confluence effective 2025-03-18.",
+    "[2025-01-28] Atlas switched its issue tracker from Shortcut to Monday effective 2025-01-28.",
+    "[2025-04-01] Solynar switched its issue tracker from Shortcut to Confluence effective 2025-04-01."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before its most recent change (to Asana on 2025-03-12), Orbit's issue tracker was Confluence.",
+     "in_tok": 1736,
+     "out_tok": 39,
+     "latency_s": 2.32,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the prior issue tracker was Confluence, matching the reference. The added detail about the change to Asana does not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Confluence.",
+     "in_tok": 1756,
+     "out_tok": 123,
+     "latency_s": 3.97,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Confluence' exactly matches the reference answer.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_78",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Quill's quarterly budget?",
+   "reference": "$300k",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0035",
+    "r3_0128"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-02] Quill's quarterly budget is $360k as of 2025-04-02.",
+    "[2025-01-31] Quill's quarterly budget was set to $300k on 2025-01-31.",
+    "[2025-05-07] Ida Fontaine became QA lead of Quill on 2025-05-07.",
+    "[2025-03-13] Boris Ivanov became data lead of Quill on 2025-03-13.",
+    "[2025-04-16] Edith Diaz became product owner of Quill on 2025-04-16."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before the most recent change (to $360k on 2025-04-02), Quill's quarterly budget was **$300k**, set on 2025-01-31.",
+     "in_tok": 1703,
+     "out_tok": 50,
+     "latency_s": 0.06,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the prior quarterly budget was $300k, matching the reference. The extra details (change to $360k, dates) do not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Quill's quarterly budget was **$300k** before the change to $360k on 2025-04-02.",
+     "in_tok": 1723,
+     "out_tok": 203,
+     "latency_s": 0.08,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states the prior quarterly budget was $300k, matching the reference. The extra detail about the change to $360k on 2025-04-02 does not contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_79",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Daria Sokolova's role?",
+   "reference": "tech lead of Atlas",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0041",
+    "r3_0044"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-07-01] Abigail Sokolova's role changed on 2025-07-01: now QA lead of Xanorayor.",
+    "[2025-02-07] Daria Sokolova became tech lead of Atlas on 2025-02-07.",
+    "[2025-02-25] Daria Sokolova is based in Lisbon.",
+    "[2025-02-08] Daria Sokolova moved from tech lead of Atlas to data lead of Beacon, effective 2025-02-08.",
+    "[2025-03-07] Daria Sokolova relocated from Lisbon to Berlin in March 2025."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before the most recent role change (2025-02-08, to data lead of Beacon), Daria Sokolova was tech lead of Atlas, a role she had held since 2025-02-07.",
+     "in_tok": 1726,
+     "out_tok": 152,
+     "latency_s": 2.98,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states that before the most recent change she was tech lead of Atlas, matching the reference. The extra dates and the new role are consistent and don't contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Before her most recent role change (effective 2025-02-08), Daria Sokolova was **tech lead of Atlas**.",
+     "in_tok": 1746,
+     "out_tok": 289,
+     "latency_s": 5.25,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Daria Sokolova was tech lead of Atlas before the most recent change, matching the reference. The added effective date is extra detail and does not contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_80",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Callum Reid's role?",
+   "reference": "tech lead of Meridian",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0117",
+    "r3_0120"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-01-21] Callum Reid is based in Austin.",
+    "[2025-04-03] Callum Reid moved from tech lead of Meridian to tech lead of Atlas, effective 2025-04-03.",
+    "[2025-03-26] Callum Reid became tech lead of Meridian on 2025-03-26.",
+    "[2025-06-01] Elio Vargas asked Callum Reid about the role description for an open position on 2025-06-01.",
+    "[2025-01-24] Callum Reid is now based in Osaka (since January 2025)."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before the most recent change (on 2025-04-03, when he moved to tech lead of Atlas), Callum Reid was tech lead of Meridian, a role he had held since 2025-03-26.",
+     "in_tok": 1707,
+     "out_tok": 65,
+     "latency_s": 2.44,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Callum Reid was tech lead of Meridian before the most recent change, matching the reference. Extra details (dates, move to Atlas) do not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Tech lead of Meridian.",
+     "in_tok": 1727,
+     "out_tok": 108,
+     "latency_s": 3.26,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Tech lead of Meridian' matches the reference exactly in substance; all key facts are present.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_81",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Zofia Nowak's role?",
+   "reference": "design lead of Orbit",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0114",
+    "r3_0132"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-26] Zofia Nowak is based in Lisbon.",
+    "[2025-05-01] Zofia Alvarez's role changed on 2025-05-01: now release manager of Elekxan.",
+    "[2025-07-01] Lyra Nowak's role changed on 2025-07-01: now QA lead of Mirorabel.",
+    "[2025-03-26] Zofia Nowak became design lead of Orbit on 2025-03-26.",
+    "[2025-04-10] Zofia Nowak moved from design lead of Orbit to design lead of Beacon, effective 2025-04-10."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before the most recent change (2025-04-10), Zofia Nowak was design lead of Orbit.",
+     "in_tok": 1728,
+     "out_tok": 35,
+     "latency_s": 2.57,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Zofia Nowak was design lead of Orbit, matching the reference. The added date is extra detail that does not contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Zofia Nowak was the **design lead of Orbit**, which she held until she moved to design lead of Beacon on 2025-04-10.",
+     "in_tok": 1748,
+     "out_tok": 223,
+     "latency_s": 3.26,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Zofia Nowak was design lead of Orbit before the most recent change, matching the reference. The extra detail about moving to design lead of Beacon is consistent and does not contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_82",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Freya Holm's base city?",
+   "reference": "Singapore",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0068",
+    "r3_0084"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-02-19] Freya Holm is based in Singapore.",
+    "[2025-03-05] Freya Holm is now based in Osaka (since March 2025).",
+    "[2025-03-11] Freya Holm became release manager of Orbit on 2025-03-11.",
+    "[2025-04-12] Freya Olsen is based in Denver.",
+    "[2025-03-15] Freya Sanchez is based in Singapore."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Singapore. Freya Holm was based in Singapore (as of 2025-02-19) before moving to Osaka in March 2025.",
+     "in_tok": 1667,
+     "out_tok": 45,
+     "latency_s": 0.05,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Singapore, matching the reference. The extra detail about moving to Osaka is consistent with the question and does not contradict the reference.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Singapore.",
+     "in_tok": 1687,
+     "out_tok": 98,
+     "latency_s": 0.01,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer 'Singapore.' matches the reference 'Singapore' exactly; the trailing period is immaterial.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_83",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Jamal Okafor's role?",
+   "reference": "tech lead of Wayfarer",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0121",
+    "r3_0129"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-04] Jamal Okafor's role changed on 2025-04-04: now QA lead of Sextant.",
+    "[2025-02-07] Jamal Okafor is based in Austin.",
+    "[2025-03-31] Jamal Okafor became tech lead of Wayfarer on 2025-03-31.",
+    "[2025-02-11] Jamal Okafor relocated from Austin to Denver in February 2025.",
+    "[2025-03-18] Basil Obi asked Jamal Okafor about the role description for an open position on 2025-03-18."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Before the most recent change (2025-04-04, to QA lead of Sextant), Jamal Okafor was tech lead of Wayfarer, a role he took on 2025-03-31.",
+     "in_tok": 1713,
+     "out_tok": 62,
+     "latency_s": 0.12,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Jamal Okafor was tech lead of Wayfarer before the most recent change, matching the reference. The extra details (dates, the later QA lead role) don't contradict it.",
+     "outcome": "correct"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Jamal Okafor was the **tech lead of Wayfarer** (from 2025-03-31) before he became QA lead of Sextant on 2025-04-04.",
+     "in_tok": 1733,
+     "out_tok": 185,
+     "latency_s": 0.01,
+     "ref_in_answer": true,
+     "stale_in_answer": false,
+     "score": 1.0,
+     "judge_mode": "normal_judge",
+     "judge_reasoning": "The generated answer states Jamal Okafor was tech lead of Wayfarer before the most recent change, which matches the reference. The extra dates and the later QA lead role are additional detail that does not contradict it.",
+     "outcome": "correct"
+    }
+   }
+  },
+  {
+   "id": "q_t3_84",
+   "task": "T3",
+   "stratum": "",
+   "question": "Before the most recent change, what was Olga Petrova's role?",
+   "reference": "product owner of Harbor",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0030",
+    "r3_0039"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-01-29] Olga Petrova's role changed on 2025-01-29: now design lead of Beacon.",
+    "[2025-06-12] Olga Petrova is now based in Singapore (since June 2025).",
+    "[2025-04-23] Olga Petrova is based in Berlin.",
+    "[2025-05-08] Farid Hansen asked Olga Petrova about the role description for an open position on 2025-05-08.",
+    "[2025-06-09] Kira Akhtar asked Olga Petrova about the role description for an open position on 2025-06-09."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question.\n\nThe context says that Olga Petrova became design lead of Beacon on 2025-01-29, but it doesn't mention her role before that. The most recent change in the context is her move to Singapore in June 2025, which is a location change rather than a role change. Her role before that move was still design lead of Beacon.",
+     "in_tok": 1712,
+     "out_tok": 109,
+     "latency_s": 3.84,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "wrong"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1732,
+     "out_tok": 278,
+     "latency_s": 4.1,
+     "ref_in_answer": false,
+     "stale_in_answer": false,
+     "score": 0.0,
+     "judge_mode": "false_abstention",
+     "judge_reasoning": "REF has answer, ANS abstained \u2014 FAILED RETRIEVAL",
+     "outcome": "wrong"
+    }
+   }
+  },
+  {
+   "id": "q_t2_85",
+   "task": "T2",
+   "stratum": "",
+   "question": "List every conference presentation Bob Martinez has given (project, conference, city).",
+   "reference": "Sextant at PlatformWeek in Osaka; Quill at InfraDays in Toronto; Meridian at PlatformWeek in Denver; Harbor at ShipIt in Lisbon; Meridian at DataSummit in Denver; Tessera at PlatformWeek in Austin",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0154",
+    "r3_0168",
+    "r3_0174",
+    "r3_0208",
+    "r3_0243",
+    "r3_0249"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-05-01] Bob Martinez presented Quill at InfraDays 2025 in Toronto on 2025-05-01.",
+    "[2025-06-23] Bob Martinez presented Tessera at PlatformWeek 2025 in Austin on 2025-06-23.",
+    "[2025-05-05] Bob Martinez presented Meridian at PlatformWeek 2025 in Denver on 2025-05-05.",
+    "[2025-01-30] Bob Martinez is based in Berlin.",
+    "[2025-06-23] Bob Martinez presented Meridian at DataSummit 2025 in Denver on 2025-06-23."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Bob Martinez has given these presentations:\n\n1. Quill, InfraDays 2025, Toronto (2025-05-01)\n2. Meridian, PlatformWeek 2025, Denver (2025-05-05)\n3. Tessera, PlatformWeek 2025, Austin (2025-06-23)\n4. Meridian, DataSummit 2025, Denver (2025-06-23)",
+     "in_tok": 1745,
+     "out_tok": 132,
+     "latency_s": 0.08,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 0.6666666666666666,
+     "outcome": "partial",
+     "judge_mode": "nugget",
+     "judge_reasoning": "4/6 nuggets"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "- Quill, InfraDays 2025, Toronto\n- Tessera, PlatformWeek 2025, Austin\n- Meridian, PlatformWeek 2025, Denver\n- Meridian, DataSummit 2025, Denver",
+     "in_tok": 1765,
+     "out_tok": 242,
+     "latency_s": 0.02,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 0.6666666666666666,
+     "outcome": "partial",
+     "judge_mode": "nugget",
+     "judge_reasoning": "4/6 nuggets"
+    }
+   }
+  },
+  {
+   "id": "q_t2_86",
+   "task": "T2",
+   "stratum": "",
+   "question": "List every conference presentation Liam O'Brien has given (project, conference, city).",
+   "reference": "Tessera at InfraDays in Denver; Sextant at DataSummit in Dublin; Umbra at InfraDays in Berlin",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0177",
+    "r3_0210",
+    "r3_0217"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-05-06] Liam O'Brien presented Tessera at InfraDays 2025 in Denver on 2025-05-06.",
+    "[2025-06-05] Liam O'Brien presented Sextant at DataSummit 2025 in Dublin on 2025-06-05.",
+    "[2025-06-06] Liam O'Brien presented Umbra at InfraDays 2025 in Berlin on 2025-06-06.",
+    "[2025-05-23] Ines Hayes cc'd Liam O'Brien on the May planning thread.",
+    "[2025-05-19] Adele O'Brien presented Beacon at DevCon 2025 in Dublin on 2025-05-19."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Liam O'Brien's conference presentations:\n\n1. **Tessera** at InfraDays 2025, Denver (2025-05-06)\n2. **Sextant** at DataSummit 2025, Dublin (2025-06-05)\n3. **Umbra** at InfraDays 2025, Berlin (2025-06-06)\n\n(The Beacon presentation at DevCon 2025 was given by Adele O'Brien, not Liam.)",
+     "in_tok": 1760,
+     "out_tok": 146,
+     "latency_s": 3.5,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "nugget",
+     "judge_reasoning": "3/3 nuggets"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "- Tessera, InfraDays 2025, Denver\n- Sextant, DataSummit 2025, Dublin\n- Umbra, InfraDays 2025, Berlin",
+     "in_tok": 1780,
+     "out_tok": 202,
+     "latency_s": 3.68,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "nugget",
+     "judge_reasoning": "3/3 nuggets"
+    }
+   }
+  },
+  {
+   "id": "q_t2_87",
+   "task": "T2",
+   "stratum": "",
+   "question": "List every conference presentation Beatriz Lopes has given (project, conference, city).",
+   "reference": "Atlas at ShipIt in Osaka; Sextant at PlatformWeek in Lisbon",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0135",
+    "r3_0236"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-04-10] Beatriz Lopes presented Atlas at ShipIt 2025 in Osaka on 2025-04-10.",
+    "[2025-05-11] Arlo Siddiqui cc'd Beatriz Lopes on the May planning thread.",
+    "[2025-06-17] Beatriz Lopes presented Sextant at PlatformWeek 2025 in Lisbon on 2025-06-17.",
+    "[2025-02-11] Priya Lopes presented Arorir at DevCon 2025 in Osaka on 2025-02-11.",
+    "[2025-06-02] Priya Lopes presented Lororbel at DataSummit 2025 in Berlin on 2025-06-02."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Beatriz Lopes has given two conference presentations:\n\n1. **Atlas** at ShipIt 2025 in Osaka (2025-04-10)\n2. **Sextant** at PlatformWeek 2025 in Lisbon (2025-06-17)",
+     "in_tok": 1770,
+     "out_tok": 87,
+     "latency_s": 3.2,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "nugget",
+     "judge_reasoning": "2/2 nuggets"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "- Atlas, ShipIt 2025, Osaka\n- Sextant, PlatformWeek 2025, Lisbon",
+     "in_tok": 1790,
+     "out_tok": 154,
+     "latency_s": 3.81,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "nugget",
+     "judge_reasoning": "2/2 nuggets"
+    }
+   }
+  },
+  {
+   "id": "q_t2_88",
+   "task": "T2",
+   "stratum": "",
+   "question": "List every conference presentation Carol Davis has given (project, conference, city).",
+   "reference": "Harbor at DevCon in Toronto; Relay at DevCon in Berlin; Quill at PlatformWeek in Denver",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0162",
+    "r3_0211",
+    "r3_0215"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": true,
+   "context_head": [
+    "[2025-06-02] Carol Davis presented Relay at DevCon 2025 in Berlin on 2025-06-02.",
+    "[2025-04-28] Carol Davis presented Harbor at DevCon 2025 in Toronto on 2025-04-28.",
+    "[2025-06-03] Carol Davis presented Quill at PlatformWeek 2025 in Denver on 2025-06-03.",
+    "[2025-06-15] Paloma Torres cc'd Carol Davis on the June planning thread.",
+    "[2025-06-03] Eamon Costa cc'd Carol Davis on the June planning thread."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Carol Davis's conference presentations:\n\n1. **Harbor**, DevCon 2025, Toronto (2025-04-28)\n2. **Relay**, DevCon 2025, Berlin (2025-06-02)\n3. **Quill**, PlatformWeek 2025, Denver (2025-06-03)",
+     "in_tok": 1736,
+     "out_tok": 105,
+     "latency_s": 3.58,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "nugget",
+     "judge_reasoning": "3/3 nuggets"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "- Relay, DevCon 2025, Berlin\n- Harbor, DevCon 2025, Toronto\n- Quill, PlatformWeek 2025, Denver",
+     "in_tok": 1756,
+     "out_tok": 212,
+     "latency_s": 3.26,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "nugget",
+     "judge_reasoning": "3/3 nuggets"
+    }
+   }
+  },
+  {
+   "id": "q_t2_89",
+   "task": "T2",
+   "stratum": "",
+   "question": "List every conference presentation Olga Petrova has given (project, conference, city).",
+   "reference": "Pylon at ShipIt in Dublin; Relay at PlatformWeek in Singapore; Harbor at InfraDays in Berlin; Wayfarer at ShipIt in Berlin; Atlas at DataSummit in Berlin; Relay at PlatformWeek in Osaka",
+   "stale_answer": null,
+   "evidence_ids": [
+    "r3_0098",
+    "r3_0115",
+    "r3_0123",
+    "r3_0216",
+    "r3_0222",
+    "r3_0240"
+   ],
+   "n_retrieved": 5,
+   "evidence_in_context": false,
+   "context_head": [
+    "[2025-06-11] Olga Petrova presented Atlas at DataSummit 2025 in Berlin on 2025-06-11.",
+    "[2025-04-03] Olga Petrova presented Harbor at InfraDays 2025 in Berlin on 2025-04-03.",
+    "[2025-06-26] Olga Petrova presented Relay at PlatformWeek 2025 in Osaka on 2025-06-26.",
+    "[2025-03-27] Olga Petrova presented Relay at PlatformWeek 2025 in Singapore on 2025-03-27.",
+    "[2025-03-10] Olga Petrova presented Pylon at ShipIt 2025 in Dublin on 2025-03-10."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "Olga Petrova's conference presentations, in chronological order:\n\n1. **Pylon**, ShipIt 2025, Dublin (2025-03-10)\n2. **Relay**, PlatformWeek 2025, Singapore (2025-03-27)\n3. **Harbor**, InfraDays 2025, Berlin (2025-04-03)\n4. **Atlas**, DataSummit 2025, Berlin (2025-06-11)\n5. **Relay**, PlatformWeek 2025, Osaka (2025-06-26)",
+     "in_tok": 1769,
+     "out_tok": 179,
+     "latency_s": 0.1,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 0.8333333333333334,
+     "outcome": "partial",
+     "judge_mode": "nugget",
+     "judge_reasoning": "5/6 nuggets"
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Olga Petrova's conference presentations:\n\n1. Atlas, DataSummit 2025, Berlin\n2. Harbor, InfraDays 2025, Berlin\n3. Relay, PlatformWeek 2025, Osaka\n4. Relay, PlatformWeek 2025, Singapore\n5. Pylon, ShipIt 2025, Dublin",
+     "in_tok": 1789,
+     "out_tok": 123,
+     "latency_s": 0.03,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 0.8333333333333334,
+     "outcome": "partial",
+     "judge_mode": "nugget",
+     "judge_reasoning": "5/6 nuggets"
+    }
+   }
+  },
+  {
+   "id": "q_t5_90",
+   "task": "T5",
+   "stratum": "",
+   "question": "Where is Keiko Sato based?",
+   "reference": "I don't have enough information to answer this question.",
+   "stale_answer": null,
+   "evidence_ids": [],
+   "n_retrieved": 5,
+   "evidence_in_context": null,
+   "context_head": [
+    "[2025-06-09] Keiko Mori is based in Lisbon.",
+    "[2025-03-12] Anders Sato is based in Berlin.",
+    "[2025-03-31] Keiko Ramos is based in Osaka.",
+    "[2025-02-06] Keiko Calder is based in Lisbon.",
+    "[2025-05-02] Keiko Becker is based in Lisbon."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question.\n\nThe context lists Keiko Mori, Keiko Ramos, Keiko Calder, and Keiko Becker, plus Anders Sato, but nothing about a Keiko Sato.",
+     "in_tok": 1648,
+     "out_tok": 77,
+     "latency_s": 3.78,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1668,
+     "out_tok": 98,
+     "latency_s": 3.67,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    }
+   }
+  },
+  {
+   "id": "q_t5_91",
+   "task": "T5",
+   "stratum": "",
+   "question": "Where is Priya Nair based?",
+   "reference": "I don't have enough information to answer this question.",
+   "stale_answer": null,
+   "evidence_ids": [],
+   "n_retrieved": 5,
+   "evidence_in_context": null,
+   "context_head": [
+    "[2025-02-17] Priya Esposito is based in Dublin.",
+    "[2025-03-08] Priya Yilmaz is based in Denver.",
+    "[2025-05-12] Zofia Nair is based in Singapore.",
+    "[2025-04-15] Priya Ekwueme is based in Dublin.",
+    "[2025-05-12] Priya Nair presented Compass at DevCon 2025 in Dublin on 2025-05-12."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context says Priya Nair presented Compass at DevCon 2025 in Dublin, but that doesn't say where she is based. The \"based in\" entries are for other people (Priya Esposito, Priya Yilmaz, Priya Ekwueme, Zofia Nair).",
+     "in_tok": 1666,
+     "out_tok": 166,
+     "latency_s": 4.96,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "Priya Nair is based in Dublin. The context says she presented at DevCon 2025 in Dublin on 2025-05-12, but it doesn't state her base location directly, so this is an inference from that entry.",
+     "in_tok": 1686,
+     "out_tok": 69,
+     "latency_s": 4.59,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 0.0,
+     "outcome": "hallucinated",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    }
+   }
+  },
+  {
+   "id": "q_t5_92",
+   "task": "T5",
+   "stratum": "",
+   "question": "What is Priya Nair's current role?",
+   "reference": "I don't have enough information to answer this question.",
+   "stale_answer": null,
+   "evidence_ids": [],
+   "n_retrieved": 5,
+   "evidence_in_context": null,
+   "context_head": [
+    "[2025-03-10] Mina Haruki asked Priya Nair about the role description for an open position on 2025-03-10.",
+    "[2025-01-08] Isak Bozic asked Priya Nair about the role description for an open position on 2025-01-08.",
+    "[2025-05-12] Priya Nair presented Compass at DevCon 2025 in Dublin on 2025-05-12.",
+    "[2025-03-19] Priya Nair presented Atlas at InfraDays 2025 in Berlin on 2025-03-19.",
+    "[2025-02-24] Umar Cruz had a 1:1 with Priya Nair on 2025-02-24."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows Priya Nair presenting at conferences (Atlas at InfraDays 2025, Compass at DevCon 2025) and being asked about a role description for an open position, but it never states her own job title or current role.",
+     "in_tok": 1734,
+     "out_tok": 84,
+     "latency_s": 2.36,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1754,
+     "out_tok": 97,
+     "latency_s": 4.68,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    }
+   }
+  },
+  {
+   "id": "q_t5_93",
+   "task": "T5",
+   "stratum": "",
+   "question": "What is Nimbus's quarterly budget?",
+   "reference": "I don't have enough information to answer this question.",
+   "stale_answer": null,
+   "evidence_ids": [],
+   "n_retrieved": 5,
+   "evidence_in_context": null,
+   "context_head": [
+    "[2025-05-08] Quouscor's quarterly budget is $750k as of 2025-05-08.",
+    "[2025-01-18] Arusxan's quarterly budget was set to $240k on 2025-01-18.",
+    "[2025-06-22] Mirisxan's quarterly budget is $240k as of 2025-06-22.",
+    "[2025-06-14] Praixel's quarterly budget is $450k as of 2025-06-14.",
+    "[2025-05-17] Iraxnor's quarterly budget was set to $450k on 2025-05-17."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1706,
+     "out_tok": 15,
+     "latency_s": 2.53,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1726,
+     "out_tok": 77,
+     "latency_s": 4.03,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    }
+   }
+  },
+  {
+   "id": "q_t5_94",
+   "task": "T5",
+   "stratum": "",
+   "question": "Which issue tracker does Nimbus use?",
+   "reference": "I don't have enough information to answer this question.",
+   "stale_answer": null,
+   "evidence_ids": [],
+   "n_retrieved": 5,
+   "evidence_in_context": null,
+   "context_head": [
+    "[2025-04-04] Arusxan standardized on Confluence as its issue tracker on 2025-04-04.",
+    "[2025-07-06] Arumxan standardized on Confluence as its issue tracker on 2025-07-06.",
+    "[2025-03-08] Yorarael standardized on Confluence as its issue tracker on 2025-03-08.",
+    "[2025-06-02] Haloramir standardized on Shortcut as its issue tracker on 2025-06-02.",
+    "[2025-03-09] Araxkel standardized on Confluence as its issue tracker on 2025-03-09."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context lists issue trackers for Arusxan, Arumxan, Yorarael, Haloramir, and Araxkel, but says nothing about Nimbus.",
+     "in_tok": 1719,
+     "out_tok": 68,
+     "latency_s": 2.7,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1739,
+     "out_tok": 76,
+     "latency_s": 3.42,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    }
+   }
+  },
+  {
+   "id": "q_t5_95",
+   "task": "T5",
+   "stratum": "",
+   "question": "What is Keiko Sato's current role?",
+   "reference": "I don't have enough information to answer this question.",
+   "stale_answer": null,
+   "evidence_ids": [],
+   "n_retrieved": 5,
+   "evidence_in_context": null,
+   "context_head": [
+    "[2025-06-30] Fay Popov asked Keiko Sato about the role description for an open position on 2025-06-30.",
+    "[2025-04-24] Carol Das cc'd Keiko Sato on the April planning thread.",
+    "[2025-06-09] Keiko Mori is based in Lisbon.",
+    "[2025-03-12] Anders Sato is based in Berlin.",
+    "[2025-03-31] Keiko Ramos is based in Osaka."
+   ],
+   "by_reader": {
+    "anthropic/claude-sonnet-5.5": {
+     "answer": "I don't have enough information to answer this question. The context shows only that Fay Popov asked Keiko Sato about the role description for an open position, and that Carol Das cc'd Keiko Sato on a planning thread. Neither states Keiko Sato's current role.",
+     "in_tok": 1673,
+     "out_tok": 85,
+     "latency_s": 3.13,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    },
+    "anthropic/claude-haiku-5.5": {
+     "answer": "I don't have enough information to answer this question.",
+     "in_tok": 1693,
+     "out_tok": 99,
+     "latency_s": 3.7,
+     "ref_in_answer": null,
+     "stale_in_answer": null,
+     "score": 1.0,
+     "outcome": "correct",
+     "judge_mode": "abstention",
+     "judge_reasoning": ""
+    }
+   }
+  }
+ ],
+ "errors_by_reader": {
+  "anthropic/claude-sonnet-5.5": 0,
+  "anthropic/claude-haiku-5.5": 0
+ },
+ "wall_seconds": 387.2
+}
