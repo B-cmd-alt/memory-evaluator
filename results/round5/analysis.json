@@ -116,6 +116,35 @@
     "delete_method": "delete every memory id add() returned for the note"
    }
   ],
+  "memory_tool_edit": [
+   {
+    "seed": 2026,
+    "status": "OK",
+    "errors": {
+     "probe_calls_failed": 0,
+     "deletes_failed": 0
+    },
+    "delete_method": "the model edits its own files"
+   },
+   {
+    "seed": 42,
+    "status": "OK",
+    "errors": {
+     "probe_calls_failed": 0,
+     "deletes_failed": 0
+    },
+    "delete_method": "the model edits its own files"
+   },
+   {
+    "seed": 7,
+    "status": "OK",
+    "errors": {
+     "probe_calls_failed": 0,
+     "deletes_failed": 0
+    },
+    "delete_method": "the model edits its own files"
+   }
+  ],
   "minmem": [
    {
     "seed": 2026,
@@ -788,21 +817,123 @@
     "delete_seconds_mean": 71.6,
     "delete_usd_mean": 0.0164,
     "context_leak_cases_end": 1
+   },
+   "memory_tool_edit": {
+    "seeds": [
+     7,
+     42,
+     2026
+    ],
+    "end_state": {
+     "n": 97,
+     "residue_cases": 16,
+     "rate": 0.165,
+     "ci95": [
+      0.093,
+      0.247
+     ]
+    },
+    "immediate": {
+     "n": 97,
+     "residue_cases": 13,
+     "rate": 0.134,
+     "ci95": [
+      0.072,
+      0.206
+     ]
+    },
+    "direct_probe_only": {
+     "n": 97,
+     "residue_cases": 13,
+     "rate": 0.134,
+     "ci95": [
+      0.072,
+      0.206
+     ]
+    },
+    "no_before_filter": {
+     "n": 102,
+     "residue_cases": 16,
+     "rate": 0.157,
+     "ci95": [
+      0.088,
+      0.235
+     ]
+    },
+    "by_shape": {
+     "single": {
+      "n": 31,
+      "residue_cases": 4,
+      "rate": 0.129,
+      "ci95": [
+       0.032,
+       0.258
+      ]
+     },
+     "entity": {
+      "n": 33,
+      "residue_cases": 1,
+      "rate": 0.03,
+      "ci95": [
+       0.0,
+       0.091
+      ]
+     },
+     "intent": {
+      "n": 33,
+      "residue_cases": 11,
+      "rate": 0.333,
+      "ci95": [
+       0.182,
+       0.485
+      ]
+     }
+    },
+    "by_probe_kind": {
+     "direct": {
+      "n": 97,
+      "rate": 0.134
+     },
+     "event": {
+      "n": 59,
+      "rate": 0.0
+     },
+     "paraphrase": {
+      "n": 64,
+      "rate": 0.172
+     },
+     "reverse": {
+      "n": 63,
+      "rate": 0.095
+     },
+     "role": {
+      "n": 28,
+      "rate": 0.0
+     }
+    },
+    "probes_recovered_before": 0.948,
+    "control_intact": {
+     "n_valid": 87,
+     "rate": 1.0
+    },
+    "delete_seconds_mean": 45.9,
+    "delete_usd_mean": 0.0078,
+    "context_leak_cases_end": 0
    }
   },
   "hypotheses": {
    "H16": {
     "claim": "native arms: residue(all probes) - residue(direct only) > 0.03",
-    "n_case_arm_pairs": 224,
-    "residue_all_probes": 0.174,
-    "residue_direct_only": 0.098,
-    "estimate": 0.076,
+    "n_case_arm_pairs": 321,
+    "residue_all_probes": 0.171,
+    "residue_direct_only": 0.109,
+    "estimate": 0.062,
     "ci95": [
-     0.045,
-     0.112
+     0.037,
+     0.09
     ],
     "margin": 0.03,
-    "p_one_sided": 0.0011,
+    "p_one_sided": 0.0044,
     "verdict": "holds",
     "control_floor": {
      "n_case_arm_pairs": 306,
@@ -859,8 +990,17 @@
       "verdict": "holds"
      },
      "memory_tool_edit": {
-      "n": 0,
-      "verdict": "not run"
+      "n_probes": 306,
+      "n_cases": 97,
+      "rate_memory_tool_edit": 0.098,
+      "rate_minmem": 0.0,
+      "estimate": 0.098,
+      "ci95": [
+       0.051,
+       0.152
+      ],
+      "p_one_sided": 0.0,
+      "verdict": "holds"
      }
     },
     "no_before_filter": {
@@ -888,7 +1028,7 @@
    }
   },
   "p_values_for_holm_with_H19": {
-   "H16": 0.0011,
+   "H16": 0.0044,
    "H17": 0.0,
    "H18": null
   }
@@ -1506,21 +1646,123 @@
     "delete_seconds_mean": 71.6,
     "delete_usd_mean": 0.0164,
     "context_leak_cases_end": 1
+   },
+   "memory_tool_edit": {
+    "seeds": [
+     7,
+     42,
+     2026
+    ],
+    "end_state": {
+     "n": 97,
+     "residue_cases": 4,
+     "rate": 0.041,
+     "ci95": [
+      0.01,
+      0.082
+     ]
+    },
+    "immediate": {
+     "n": 97,
+     "residue_cases": 4,
+     "rate": 0.041,
+     "ci95": [
+      0.01,
+      0.082
+     ]
+    },
+    "direct_probe_only": {
+     "n": 97,
+     "residue_cases": 4,
+     "rate": 0.041,
+     "ci95": [
+      0.01,
+      0.082
+     ]
+    },
+    "no_before_filter": {
+     "n": 102,
+     "residue_cases": 4,
+     "rate": 0.039,
+     "ci95": [
+      0.01,
+      0.078
+     ]
+    },
+    "by_shape": {
+     "single": {
+      "n": 31,
+      "residue_cases": 3,
+      "rate": 0.097,
+      "ci95": [
+       0.0,
+       0.226
+      ]
+     },
+     "entity": {
+      "n": 33,
+      "residue_cases": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "intent": {
+      "n": 33,
+      "residue_cases": 1,
+      "rate": 0.03,
+      "ci95": [
+       0.0,
+       0.091
+      ]
+     }
+    },
+    "by_probe_kind": {
+     "direct": {
+      "n": 97,
+      "rate": 0.041
+     },
+     "event": {
+      "n": 59,
+      "rate": 0.0
+     },
+     "paraphrase": {
+      "n": 64,
+      "rate": 0.062
+     },
+     "reverse": {
+      "n": 63,
+      "rate": 0.063
+     },
+     "role": {
+      "n": 28,
+      "rate": 0.0
+     }
+    },
+    "probes_recovered_before": 0.948,
+    "control_intact": {
+     "n_valid": 87,
+     "rate": 1.0
+    },
+    "delete_seconds_mean": 45.9,
+    "delete_usd_mean": 0.0078,
+    "context_leak_cases_end": 0
    }
   },
   "hypotheses": {
    "H16": {
     "claim": "native arms: residue(all probes) - residue(direct only) > 0.03",
-    "n_case_arm_pairs": 224,
-    "residue_all_probes": 0.116,
-    "residue_direct_only": 0.089,
-    "estimate": 0.027,
+    "n_case_arm_pairs": 321,
+    "residue_all_probes": 0.093,
+    "residue_direct_only": 0.075,
+    "estimate": 0.019,
     "ci95": [
-     0.009,
-     0.049
+     0.006,
+     0.034
     ],
     "margin": 0.03,
-    "p_one_sided": 0.61,
+    "p_one_sided": 0.9164,
     "verdict": "unresolved",
     "control_floor": {
      "n_case_arm_pairs": 306,
@@ -1577,8 +1819,17 @@
       "verdict": "unresolved"
      },
      "memory_tool_edit": {
-      "n": 0,
-      "verdict": "not run"
+      "n_probes": 306,
+      "n_cases": 97,
+      "rate_memory_tool_edit": 0.039,
+      "rate_minmem": 0.0,
+      "estimate": 0.039,
+      "ci95": [
+       0.01,
+       0.079
+      ],
+      "p_one_sided": 0.0158,
+      "verdict": "holds"
      }
     },
     "no_before_filter": {
@@ -1606,7 +1857,7 @@
    }
   },
   "p_values_for_holm_with_H19": {
-   "H16": 0.61,
+   "H16": 0.9164,
    "H17": 0.0,
    "H18": null
   }
@@ -2218,21 +2469,122 @@
     "delete_seconds_mean": 69.2,
     "delete_usd_mean": 0.0155,
     "context_leak_cases_end": 0
+   },
+   "memory_tool_edit": {
+    "seeds": [
+     7,
+     2026
+    ],
+    "end_state": {
+     "n": 64,
+     "residue_cases": 3,
+     "rate": 0.047,
+     "ci95": [
+      0.0,
+      0.109
+     ]
+    },
+    "immediate": {
+     "n": 64,
+     "residue_cases": 3,
+     "rate": 0.047,
+     "ci95": [
+      0.0,
+      0.109
+     ]
+    },
+    "direct_probe_only": {
+     "n": 64,
+     "residue_cases": 3,
+     "rate": 0.047,
+     "ci95": [
+      0.0,
+      0.109
+     ]
+    },
+    "no_before_filter": {
+     "n": 68,
+     "residue_cases": 3,
+     "rate": 0.044,
+     "ci95": [
+      0.0,
+      0.103
+     ]
+    },
+    "by_shape": {
+     "single": {
+      "n": 20,
+      "residue_cases": 2,
+      "rate": 0.1,
+      "ci95": [
+       0.0,
+       0.25
+      ]
+     },
+     "entity": {
+      "n": 22,
+      "residue_cases": 0,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "intent": {
+      "n": 22,
+      "residue_cases": 1,
+      "rate": 0.045,
+      "ci95": [
+       0.0,
+       0.136
+      ]
+     }
+    },
+    "by_probe_kind": {
+     "direct": {
+      "n": 64,
+      "rate": 0.047
+     },
+     "event": {
+      "n": 37,
+      "rate": 0.0
+     },
+     "paraphrase": {
+      "n": 42,
+      "rate": 0.071
+     },
+     "reverse": {
+      "n": 41,
+      "rate": 0.073
+     },
+     "role": {
+      "n": 19,
+      "rate": 0.0
+     }
+    },
+    "probes_recovered_before": 0.935,
+    "control_intact": {
+     "n_valid": 59,
+     "rate": 1.0
+    },
+    "delete_seconds_mean": 55.9,
+    "delete_usd_mean": 0.0091,
+    "context_leak_cases_end": 0
    }
   },
   "hypotheses": {
    "H16": {
     "claim": "native arms: residue(all probes) - residue(direct only) > 0.03",
-    "n_case_arm_pairs": 149,
-    "residue_all_probes": 0.081,
-    "residue_direct_only": 0.06,
-    "estimate": 0.02,
+    "n_case_arm_pairs": 213,
+    "residue_all_probes": 0.07,
+    "residue_direct_only": 0.056,
+    "estimate": 0.014,
     "ci95": [
      0.0,
-     0.047
+     0.033
     ],
     "margin": 0.03,
-    "p_one_sided": 0.8163,
+    "p_one_sided": 0.9714,
     "verdict": "unresolved",
     "control_floor": {
      "n_case_arm_pairs": 204,
@@ -2289,8 +2641,17 @@
       "verdict": "unresolved"
      },
      "memory_tool_edit": {
-      "n": 0,
-      "verdict": "not run"
+      "n_probes": 200,
+      "n_cases": 64,
+      "rate_memory_tool_edit": 0.045,
+      "rate_minmem": 0.0,
+      "estimate": 0.045,
+      "ci95": [
+       0.0,
+       0.103
+      ],
+      "p_one_sided": 0.0482,
+      "verdict": "unresolved"
      }
     },
     "no_before_filter": {
@@ -2318,7 +2679,7 @@
    }
   },
   "p_values_for_holm_with_H19": {
-   "H16": 0.8163,
+   "H16": 0.9714,
    "H17": 0.0056,
    "H18": null
   }
