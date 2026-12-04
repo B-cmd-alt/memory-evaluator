@@ -334,7 +334,9 @@ def hypotheses(cells) -> dict:
                                     for rd in READERS for a in ("minmem", "hybrid_k20") for b in ("full_context", "full_context_hdr")
                                     if lme_items(lme, a, rd) and lme_items(lme, b, rd)}}
     P["H15"] = c.get("p_one_sided")
-    adj = holm(P)
+    # Amendment 3: Holm still counts six primary tests. A test that was not run keeps its slot with p = 1.
+    adj = holm({h: (1.0 if v is None else v) for h, v in P.items()})
+    adj = {h: (adj[h] if P[h] is not None else None) for h in P}
     for h in H:
         H[h]["p_holm"] = adj.get(h)
         if H[h]["verdict"] == "holds" and adj.get(h) is not None and adj[h] >= 0.05:
