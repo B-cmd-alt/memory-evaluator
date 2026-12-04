@@ -250,7 +250,7 @@ this path. Ingest times are not reported because the machine was heavily shared.
 | memory tool, registered | 0.43 | $0.14 / $0.20 | $1.69 / $4.13 (by seed $2.54, $2.13, $7.72) |
 | memory tool, guarded | 0.44 | $0.15 / $0.21 | $1.54 / $4.27 (by seed $1.81, $2.40, $8.60) |
 | GraphRAG | 2.8 | $0.56 / $0.84 | did not finish |
-| Zep / Graphiti | 3.9 | $0.93 / $1.06 | $4.66 / $5.31 (one seed) |
+| Zep / Graphiti | 3.7–3.9 | $0.93 / $1.06 | $4.66 / $5.31 (one seed) |
 
 On token counts Mem0 is the second most expensive writer at 50K, because every note is sent with a long prompt; the
 CLI figure hides that behind cache discounts. The memory tool's cost grows twelve-fold for five times the notes,
