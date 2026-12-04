@@ -132,17 +132,23 @@ The round asks at what store size an agent needs a memory system and what the le
 credit ran out at the first rung, so everything here ran through the `claude -p` path with two Claude readers. Full context
 above 50K tokens could not be sent on that path, so the crossover hypotheses (H10, H11) were **not run**.
 
-- **Retrieval arms, 10K to 3.2M tokens, three seeds.** Any top-20 retriever is at the ceiling up to 200K. From 800K the
-  plain retrievers lose updates (hybrid top-20: FAMA 0.84 at 800K, 0.72 at 3.2M; vector top-5: 0.90 → 0.20, H13 holds).
-  Adding entity expansion (the reference design, MinMem) holds 0.98–1.00 through 3.2M (H14 holds, +9 points at matched k).
-  MinMem was built on this ladder, so that is an upper bound for it.
-- **LLM-write systems at 50K.** Mem0 (0.985), Mastra OM (0.987) and the memory tool (0.96) are not better than MinMem (1.00)
-  or plain hybrid top-20 (0.99), and cost $0.10–$5 a store to write at list price. H12 is unresolved as registered:
-  GraphRAG did not finish indexing a 50K store, and Graphiti has one seed of three.
-- **LongMemEval-S, held out, 120 questions.** MinMem 0.81, hybrid top-20 0.79, full context 0.79, full context with date
-  headers 0.83 (Sonnet). MinMem is not worse than plain hybrid retrieval (H15 holds) and is not shown to be better. A lean
-  retrieved context did not beat the full history here.
-- **The memory tool needed three attempts** on this path because its tool calls are emulated (errata 9, 10, 12).
+- **Retrieval arms, 10K to 3.2M tokens, three seeds.** Hybrid and vector retrieval at k = 20 are at the ceiling up to
+  200K. From 800K the plain retrievers lose updates (hybrid top-20: FAMA 0.84 at 800K, 0.72 at 3.2M; vector top-5:
+  0.90 → 0.20, H13 holds), and the loss is on questions about people, not projects. Adding entity expansion (the
+  reference design, MinMem) holds 0.98–1.00 from 50K through 3.2M (H14 holds, +9 points at matched k). MinMem was built
+  on this ladder, so that is an upper bound for it. Its date headers are not shown to help.
+- **LLM-write systems at 50K.** Mem0 (0.985), Mastra OM (0.987) and the memory tool (0.96) are not better than MinMem
+  (1.00) or plain hybrid top-20 (0.99), and cost $0.05–$5 a store to write. H12 is unresolved as registered: GraphRAG
+  did not finish indexing a 50K store within its adapter's one-hour limit, and Graphiti has one seed of three.
+- **LongMemEval-S, held out, 120 questions, Sonnet, registered macro (item mean).** MinMem without headers 0.84 (0.83),
+  full context with date headers 0.83 (0.81), MinMem 0.81 (0.81), hybrid top-20 0.79 (0.78), plain full context 0.79
+  (0.78). MinMem is not worse than plain hybrid retrieval (H15 holds, at the correction threshold: Holm p = 0.049) and
+  is not shown to be better. The best retriever is about six points ahead of the plain full history and level with a
+  full history that carries its dates.
+- **The memory tool needed three attempts** on this path because its tool calls are emulated (errata 9, 10, 12), and
+  its row is labelled path-dependent. A guarded adapter scores higher at 10K and lower at 50K; seeds vary more than
+  adapters do.
+- The write-up was corrected once after an independent review; the changes are listed at its end.
 
 ## Round 5, Part A — deletion under attack (final)
 
@@ -185,7 +191,8 @@ to four probes per case (direct, paraphrase, reverse lookup, event, role), compa
 4. **Beyond a context window (round 4, interim), what a retriever needs is every note about the entity asked about.**
    Plain top-20 retrieval holds to 200K tokens and then loses updates; entity expansion held to 3.2M on the synthetic
    ladder it was built on, and on LongMemEval it was level with plain hybrid retrieval. No LLM-write system measured at 50K
-   beat a retriever that writes nothing. Where full context stops being enough for a strong reader was not measured.
+   beat a retriever that writes nothing. Where full context stops being enough for a strong reader was not measured; at
+   about 125K tokens (LongMemEval) a full history with dates was level with the best retriever.
 5. **Whether "delete" deletes depends on what the system derives and how it finds what to remove (round 5).** Systems
    that derive text and delete by note id still disclosed deleted facts (Mem0 in 6–14% of cases, Generative Agents in 44%
    of what it knew); Graphiti's own delete and a model editing its own files left almost nothing. A purge always works
