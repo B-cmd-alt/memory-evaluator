@@ -238,3 +238,34 @@ as a path check.
 
 Holm still counts six primary tests. Not available on this path, and reported as not done unless credit arrives: the Gemini
 and GPT readers, the 20% GPT re-judge of this round, full context above 50K, and the LLM-write systems above 50K.
+
+## Amendment 4 (2026-12-04): the first subscription-path cells are discarded for a harness fault, and re-run
+
+**What was seen.** The 10K rung ran on the subscription path for the ten retrieval arms (30 cells). The path check that
+amendment 3 added (the same cell on both paths) showed the Haiku reader agreeing with its own OpenRouter-path score on only
+78–86% of items in eight of the ten arms, against 96–99% for Sonnet. The cause is in the harness, not in any system: the
+`claude -p` CLI attaches the real calendar date to every prompt, and Haiku then declines "(as of today)" questions about a
+corpus whose notes end in mid-2025 (48% of its update answers cite the real date). `docs/ERRATA.md`, item 9.
+
+**What changes.**
+
+- The shim appends one fixed sentence to every system prompt on this path, telling the model that a date attached by the
+  delivery software is not part of the task. It is the same for every arm, reader and write model, and it is part of the
+  cache key, so nothing from the first pass is reused.
+- The 30 first-pass cells are moved to `results/round4_cli_dateleak/` and are not used for any hypothesis or table. The LLM
+  write and full-context cells that had started were stopped before they wrote a record.
+- The fix was checked on two cells (`hybrid_k20` and `vector_k20`, seed 42, 10K) before anything else was re-run: Haiku's
+  item-level agreement with the OpenRouter path went from 0.74 and 0.80 to 0.93 and 0.97, Sonnet's stayed at 0.99–1.00, and
+  no answer cites the real date. The two check cells are in `results/round4_cli_datefix_check/`; the real cells are run
+  again from scratch.
+- Everything else in amendment 3 stands: the same cells, the same order, the same hypothesis table. The path check is
+  reported for the re-run 10K cells.
+
+**What I had seen when writing this.** The first-pass 10K numbers for the ten retrieval arms with both readers, including
+that MinMem's cue line looked far better than `minmem_nohdr` with Haiku (FAMA 0.98 against 0.74). That gap is at least partly
+this fault (the cue line tells the reader how to read dates), which is why it must not be reported. No hypothesis is changed
+in response to those numbers; H14's test is at 3.2M, which had not run.
+
+**A second interruption.** The machine was restarted twice (2026-11-18 and afterwards), which killed every running job.
+Jobs are restarted from the shared prompt cache, so calls already made are replayed, not re-sampled.
+
