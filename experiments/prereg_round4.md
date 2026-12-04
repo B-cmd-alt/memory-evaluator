@@ -280,3 +280,21 @@ lost call and scored 0.86 (Sonnet) and 0.90 (Haiku); the remaining difference fr
 check over three seeds, and if it stays outside the range the other arms show, the memory tool's row on this path is
 labelled as path-dependent. No other system uses tool calls.
 
+## Amendment 6 (2026-12-04, before any cell named here is run): a second memory-tool arm with the documented guards
+
+The three 10K memory-tool cells on the subscription path scored 0.85–0.90 (seed 42), 0.91–0.92 (seed 7) and 0.10 (seed 2026).
+The seed-2026 cell is not a harness fault of the kind in amendments 4 and 5: no tool call was lost. The write model
+overwrote its own index without viewing the directory, and the reader followed the new index (`docs/ERRATA.md`, item 11).
+The adapter allows this where the documented tool has two guards against it: an instruction, added by the API, to view the
+memory directory before anything else, and a `create` that returns an error when the file exists.
+
+- The registered arm `anthropic_memory_tool` is unchanged. Its cells stay in the tables and in every test that names it,
+  with all three seeds. The seed-2026 result is reported as what it is, one index overwrite in 78 batches.
+- A new arm, `anthropic_memory_tool_ref`, differs only by the two guards (the API's instruction text prepended to the ingest,
+  query and forget prompts; `create` and `rename` refuse to overwrite). It runs on the same cells as the registered arm
+  (10K and 50K, seeds 42, 7, 2026, both readers) and is reported in the row below it.
+- It carries no hypothesis. It is a sensitivity row, and the comparison of interest is descriptive: the spread across seeds
+  with and without the guards. The path check of amendment 5 uses the registered arm, seed 42, as before.
+- Round 5 Part A is not re-run with the new arm. Its three edit records show no collapse before deletion, and its forget
+  prompt already tells the model to view files before editing.
+

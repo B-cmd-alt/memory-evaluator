@@ -32,6 +32,8 @@ REGISTRY: tuple[Entry, ...] = (
     Entry("mastra_om", "src.systems.mastra_om.MastraObservationalMemory", "Mastra Observational Memory", "observation log", 2026, "modern", "compression", "faithful re-implementation"),
     Entry("anthropic_memory_tool", "src.systems.anthropic_memory_tool.MemoryToolAdapter", "Anthropic memory tool (files)", "model-managed files", 2025, "modern", "self-managed", "faithful re-implementation",
           "memory_20250818 command set, client-executed"),
+    Entry("anthropic_memory_tool_ref", "src.systems.anthropic_memory_tool.MemoryToolRefAdapter", "Anthropic memory tool (files, reference guards)", "control", 2025, "modern",
+          "self-managed", "faithful re-implementation", "adds the API's view-first instruction; create/rename refuse to overwrite (erratum 11)"),
     Entry("generative_agents", "src.systems.generative_agents.GenerativeAgentsMemory", "Generative Agents memory stream", "scored stream + reflection", 2023, "classic", "stream", "faithful re-implementation"),
     Entry("minmem", "src.systems.minmem.MinMem", "MinMem (reference design)", "hybrid + entity expansion + latest-wins ordering", 2026, "modern", "retrieval", "this repository",
           "no LLM on the write path; pre-registered in experiments/prereg_round4.md"),

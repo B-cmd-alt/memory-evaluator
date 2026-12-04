@@ -142,3 +142,32 @@ class MemoryToolAdapter(BaseAdapter):
 
     async def close(self):
         shutil.rmtree(getattr(self, "_root", ""), ignore_errors=True)
+
+
+# The instruction the API adds to the system prompt whenever the memory tool is enabled (memory tool documentation).
+_PROTOCOL = ("IMPORTANT: ALWAYS VIEW YOUR MEMORY DIRECTORY BEFORE DOING ANYTHING ELSE.\nMEMORY PROTOCOL:\n"
+             "1. Use the `view` command of your `memory` tool to check for earlier progress.\n"
+             "2. ... (work on the task) ...\n"
+             "   - As you make progress, record status / progress / thoughts etc in your memory.\n"
+             "ASSUME INTERRUPTION: Your context window might be reset at any moment, so you risk losing any progress "
+             "that is not recorded in your memory directory.\n\n")
+
+
+class MemoryToolRefAdapter(MemoryToolAdapter):
+    """The memory tool with the two guards of the documented reference behaviour that `MemoryToolAdapter` lacks
+    (docs/ERRATA.md item 11): the view-first instruction the API adds to the system prompt, and `create` / `rename`
+    refusing to overwrite a file that exists. Everything else is inherited."""
+    name = "anthropic_memory_tool_ref"
+
+    def _exec(self, a: dict) -> str:
+        try:
+            if a.get("command") == "create" and os.path.exists(self._p(a["path"])):
+                return f"Error: File {a['path']} already exists"
+            if a.get("command") == "rename" and os.path.exists(self._p(a["new_path"])):
+                return f"Error: The destination {a['new_path']} already exists"
+        except Exception as e:  # noqa: BLE001
+            return f"error: {type(e).__name__}: {e}"
+        return super()._exec(a)
+
+    def _loop(self, system: str, user: str, max_turns: int, model: str | None = None) -> str:
+        return super()._loop(_PROTOCOL + system, user, max_turns, model)
