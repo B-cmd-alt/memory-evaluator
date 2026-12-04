@@ -314,15 +314,45 @@ async def _chat_openrouter(body: dict, x_caller: str | None):
     return JSONResponse(resp)
 
 
-def _parse_tool_calls(text: str) -> list[dict] | None:
+_TC_JSON = re.compile(r'\{\s*"tool_calls"\s*:')
+_TC_INVOKE = re.compile(r'<invoke\s+name="([^"]+)"\s*>(.*?)</invoke>', re.S)
+_TC_PARAM = re.compile(r'<parameter\s+name="([^"]+)"\s*>(.*?)</parameter>', re.S)
+_TC_LIKE = re.compile(r'"tool_calls"|<invoke|<parameter')
+
+
+_TC_RETRY = ("\n\n[Your previous reply could not be read. Reply again with exactly one JSON object of the form "
+             '{"tool_calls":[{"name":"<fn>","arguments":{...}}]} and nothing else, or with your final answer as plain text.]')
+
+
+def _raw_tool_calls(text: str) -> list[dict] | None:
+    """The calls a response asks for, as [{"name", "arguments"}], or None for a plain answer.
+
+    The prompt asks for {"tool_calls": [...]} and nothing else. Haiku does not always comply: it prefixes the JSON with a
+    stray tag ("<invoke_tool_call>", "<invoke:memory>"), or writes XML-style <invoke>/<parameter> blocks, sometimes followed
+    by tool results it made up. Until 2026-12-04 this parser accepted only a response that started with "{", so every such
+    response was passed back as a final answer and ended the caller's tool loop early (docs/ERRATA.md item 10). Now: the
+    first {"tool_calls": ...} object anywhere in the text; failing that, the leading run of <invoke> blocks, stopping at
+    the first text between blocks (anything after that is the model continuing on its own)."""
     t = _FENCE.sub("", text.strip())
-    if not t.startswith("{"):
-        return None
-    try:
-        obj = json.loads(t)
-    except ValueError:
-        return None
-    calls = obj.get("tool_calls") if isinstance(obj, dict) else None
+    m = _TC_JSON.search(t)
+    if m:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(t[m.start():])
+        except ValueError:
+            return None
+        calls = obj.get("tool_calls") if isinstance(obj, dict) else None
+        return [c for c in calls if isinstance(c, dict) and c.get("name")] or None if isinstance(calls, list) else None
+    out, pos = [], None
+    for b in _TC_INVOKE.finditer(t):
+        if pos is not None and t[pos:b.start()].strip():
+            break
+        out.append({"name": b.group(1), "arguments": {k: v.strip("\n") for k, v in _TC_PARAM.findall(b.group(2))}})
+        pos = b.end()
+    return out or None
+
+
+def _parse_tool_calls(text: str) -> list[dict] | None:
+    calls = _raw_tool_calls(text)
     if not calls:
         return None
     # deterministic ids (hash of the call, not uuid4): a tool-call id is echoed into the next prompt, so a random id would
@@ -374,6 +404,18 @@ async def chat(request: Request, x_caller: str | None = Header(default=None)):
     prompt_tokens = int(u.get("input_tokens", 0)) + int(u.get("cache_read_input_tokens", 0)) + int(u.get("cache_creation_input_tokens", 0))
     completion_tokens = int(u.get("output_tokens", 0))
     tool_calls = _parse_tool_calls(text) if body.get("tools") else None
+    # A reply that tries to call a tool but cannot be read would end the caller's tool loop as if it were a final answer.
+    # Native tool calling cannot produce that state, so this path repairs it: ask again, up to twice, saying why.
+    tool_retries = 0
+    while body.get("tools") and not tool_calls and _TC_LIKE.search(text) and tool_retries < 2:
+        tool_retries += 1
+        try:
+            data, c2 = await _claude_cached(system, prompt + _TC_RETRY * tool_retries, model, schema)
+        except Exception:  # noqa: BLE001
+            break
+        cached = cached and c2
+        text = data.get("result") or ""
+        tool_calls = _parse_tool_calls(text)
     message = {"role": "assistant", "content": None if tool_calls else text}
     if tool_calls:
         message["tool_calls"] = tool_calls
@@ -388,6 +430,9 @@ async def chat(request: Request, x_caller: str | None = Header(default=None)):
           "prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens,
           "cost_usd": 0.0 if cached else data.get("total_cost_usd"), "cost_usd_uncached": data.get("total_cost_usd"), "cached": cached,
           "tool_calls": len(tool_calls or []),
+          # tools were offered, the text looks like a call, and no call could be read: the caller's loop will end here
+          "tool_retries": tool_retries,
+          "tool_parse_failed": bool(body.get("tools") and not tool_calls and _TC_LIKE.search(text)),
           "json": bool(rf), "chars_in": len(prompt) + len(system)})
     if body.get("stream"):
         async def gen():
