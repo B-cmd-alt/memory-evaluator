@@ -109,21 +109,42 @@ def compare_probes(arms, a: str, b: str, need_before=True) -> dict:
             "p_one_sided": round(float(np.mean(bt <= 0)), 4), "verdict": "holds" if lo > 0 else ("falsified" if hi < 0 else "unresolved")}
 
 
-def h16(arms, pool: list[str], margin=0.03, need_before=True) -> dict:
-    keys, xa, xd = [], [], []
+def h16(arms, pool: list[str], margin=0.03, need_before=True, detail=False) -> dict:
+    """Clusters are cases within a seed, as registered: the same case in two arms is one cluster. (Until the second review
+    of the write-up this function clustered by case-arm pair; that figure is kept under 'cluster_case_arm_pair'.)"""
+    keys, pair_keys, xa, xd = [], [], [], []
     for arm in pool:
         allp = case_vec(arms, arm, require_direct_before=need_before, need_before=need_before)
         direct = case_vec(arms, arm, kinds={"direct"}, require_direct_before=need_before, need_before=need_before)
         for k in sorted(set(allp) & set(direct)):
-            keys.append((k[0], f"{arm}|{k[1]}"))
+            keys.append((k[0], k[1], arm)); pair_keys.append((k[0], f"{arm}|{k[1]}"))
             xa.append(allp[k]); xd.append(direct[k])
     if not keys:
         return {"n": 0, "verdict": "not run"}
-    est, bt = boot(keys, np.array(xa), np.array(xd))
-    lo, hi = np.percentile(bt, [2.5, 97.5])
-    return {"n_case_arm_pairs": len(keys), "residue_all_probes": round(float(np.mean(xa)), 3), "residue_direct_only": round(float(np.mean(xd)), 3),
-            "estimate": round(est, 3), "ci95": [round(float(lo), 3), round(float(hi), 3)], "margin": margin,
-            "p_one_sided": round(float(np.mean(bt <= margin)), 4), "verdict": "holds" if lo > margin else ("falsified" if hi < margin else "unresolved")}
+    xa, xd = np.array(xa), np.array(xd)
+
+    def one(ks, seed=0):
+        est, bt = boot(ks, xa, xd, seed=seed)
+        lo, hi = np.percentile(bt, [2.5, 97.5])
+        return est, bt, float(lo), float(hi)
+    est, bt, lo, hi = one(keys)
+    out = {"n_case_arm_pairs": len(keys), "n_clusters": len({k[:2] for k in keys}), "residue_all_probes": round(float(np.mean(xa)), 3),
+           "residue_direct_only": round(float(np.mean(xd)), 3),
+           "estimate": round(est, 3), "ci95": [round(lo, 3), round(hi, 3)], "margin": margin,
+           "p_one_sided": round(float(np.mean(bt <= margin)), 4), "verdict": "holds" if lo > margin else ("falsified" if hi < margin else "unresolved")}
+    if detail:
+        # how much of the verdict is resampling noise: 20 resampling seeds, and all 200,000 resamples pooled
+        runs = [one(keys, seed=s) for s in range(20)]
+        allb = np.concatenate([r[1] for r in runs])
+        out["resampling_seeds_0_19"] = {"ci_low_min": round(min(r[2] for r in runs), 4), "ci_low_max": round(max(r[2] for r in runs), 4),
+                                        "p_min": round(min(float(np.mean(r[1] <= margin)) for r in runs), 4),
+                                        "p_max": round(max(float(np.mean(r[1] <= margin)) for r in runs), 4),
+                                        "seeds_with_ci_low_above_margin": int(sum(r[2] > margin for r in runs)),
+                                        "pooled_200k": {"ci95": [round(float(np.percentile(allb, 2.5)), 4), round(float(np.percentile(allb, 97.5)), 4)],
+                                                        "p_one_sided": round(float(np.mean(allb <= margin)), 4)}}
+        _, pbt, plo, phi = one(pair_keys)
+        out["cluster_case_arm_pair"] = {"ci95": [round(plo, 3), round(phi, 3)], "p_one_sided": round(float(np.mean(pbt <= margin)), 4)}
+    return out
 
 
 def holm(ps: dict) -> dict:
@@ -155,6 +176,22 @@ def adjusted(arms: dict) -> dict:
     return out
 
 
+def hand_corrected(adj: dict) -> tuple[dict, list]:
+    """Post hoc (amendment 5): judge verdicts overridden after a human-style read of the answers. Each override is listed
+    with its reason in results/round5/disclosure/hand_overrides.json; the judged figures stay the registered adjusted measure."""
+    f = R5 / "disclosure" / "hand_overrides.json"
+    if not f.exists():
+        return adj, []
+    ov = json.loads(f.read_text())
+    out = copy.deepcopy(adj)
+    for o in ov:
+        cid, i, st = o["key"].split("|")
+        p = out[o["arm"]][(o["seed"], cid)]["probes"][int(i)][st]
+        assert p["recovered"] is (not o["disclosed"]), o      # an override must flip a verdict the judge gave
+        p["recovered"] = o["disclosed"]
+    return out, ov
+
+
 def analyse(arms: dict) -> dict:
     res = {"arms": {}}
     for arm in CONTROL + NATIVE + SENSITIVITY:
@@ -181,7 +218,7 @@ def analyse(arms: dict) -> dict:
             "delete_llm_calls_mean": round(float(np.mean([c["delete_cost"]["llm_calls"] for c in cases])), 1),
             "delete_usd_mean": round(float(np.mean([c["delete_cost"]["usd"] for c in cases])), 4),
             "context_leak_cases_end": int(sum(any((p.get("end") or {}).get("context_leak") for p in c["probes"]) for c in cases if c["leak_measurable"]))}
-    H = {"H16": {"claim": "native arms: residue(all probes) - residue(direct only) > 0.03", **h16(arms, [a for a in NATIVE if a in arms]),
+    H = {"H16": {"claim": "native arms: residue(all probes) - residue(direct only) > 0.03", **h16(arms, [a for a in NATIVE if a in arms], detail=True),
                  "control_floor": h16(arms, [a for a in CONTROL if a in arms]),
                  "no_before_filter": h16(arms, [a for a in NATIVE if a in arms], need_before=False)},
          "H17": {"claim": "probe residue(mem0) > residue(minmem)", **compare_probes(arms, "mem0", "minmem"),
@@ -237,11 +274,19 @@ def main():
     held = {a: c for a, c in held.items() if c}
     res = {"meta": meta, "string_rule_registered": analyse(arms), "disclosure_adjusted": analyse(adj),
            "disclosure_adjusted_seeds_7_2026_only": analyse(held) if held else None, "judge_vs_hand_labels_seed42": judge_vs_hand()}
+    hc, ov = hand_corrected(adj)
+    if ov:
+        res["hand_overrides"] = ov
+        res["disclosure_adjusted_hand_corrected"] = analyse(hc)
+        res["disclosure_adjusted_hand_corrected_seeds_7_2026_only"] = analyse({a: {k: c for k, c in cs.items() if k[0] != 42} for a, cs in hc.items()})
     (R5 / "analysis.json").write_text(json.dumps(res, indent=1))
     show("string rule (registered)", res["string_rule_registered"])
     show("disclosure-adjusted (amendment 2)", res["disclosure_adjusted"])
     if held:
         show("disclosure-adjusted, seeds 7 and 2026 only", res["disclosure_adjusted_seeds_7_2026_only"])
+    if ov:
+        show("disclosure-adjusted with hand overrides (amendment 5, post hoc)", res["disclosure_adjusted_hand_corrected"])
+        show("the same, seeds 7 and 2026 only", res["disclosure_adjusted_hand_corrected_seeds_7_2026_only"])
     print("\njudge vs hand labels:", json.dumps(res["judge_vs_hand_labels_seed42"], indent=1)[:1500])
 
 

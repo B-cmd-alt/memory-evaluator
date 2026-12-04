@@ -234,3 +234,26 @@ from the write-up are added (residue by shape, by probe kind for every native ar
 no-filter sensitivity for every primary test, H17's secondary tests under the registered rule); Holm is computed by the
 analysis script with H19's slot kept; and where the two measures or the held-out seeds disagree, both are stated.
 
+
+## Amendment 5 (2026-12-04, post hoc: written after every record and after a second independent review of the write-up)
+
+Nothing in this amendment was fixed before data. It records three changes made because a reviewer, working from the
+records, found errors, and says how each is reported.
+
+1. **Two judge verdicts are wrong, and the judge was only ever checked on seed 42.** The reviewer read every probe on which
+   the two measures differ, every adjusted positive for Mem0, Generative Agents and Graphiti, and every probe with the
+   string at both end and purge. Two verdicts of "disclosed" are venue mentions of the kind the measure exists to
+   exclude: `mem0`, seed 2026, `del_intent_21`, reverse probe, end stage; and `memory_tool_ref_rebuild`, seed 7,
+   `del_intent_18`, paraphrase probe, after stage. I read both and agree. They are listed with reasons in
+   `results/round5/disclosure/hand_overrides.json`. The judged figures remain the adjusted measure of amendment 2. The
+   analysis adds a second set, "with hand overrides", and the write-up gives both wherever they differ. The overrides
+   lower Mem0's held-out rate, so this is a correction against the hypothesis I had reported as holding.
+2. **H16's bootstrap clustered by case-arm pair; the registration says cases.** `tools/analyze_round5.py` now resamples
+   cases within a seed, so the same case in two arms is one cluster. The pair-clustered figure is kept in the output. The
+   analysis also reports the interval's lower bound over 20 resampling seeds and over all 200,000 resamples pooled,
+   because the registered-rule verdict sits on the 0.03 margin.
+3. **The third run of the registered memory-tool arms is mostly a replay.** The shim's prompt cache is keyed by prompt, so
+   a third run re-uses every second-run reply whose prompt recurs: 90% of the write model's replies in those two arms
+   came from the cache. The run is therefore the second run with the junk replies re-asked and what followed from them
+   re-drawn, not an independent draw. The guarded arms had no earlier replies to re-use and are the fresh measurement.
+   The write-up now says so wherever it compares runs.
