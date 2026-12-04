@@ -1,0 +1,16 @@
+{
+ "system": "ms_graphrag",
+ "label": "Microsoft GraphRAG",
+ "seed": 2026,
+ "rung": 50000,
+ "store_tokens": 50273,
+ "n_memories": 1360,
+ "readers": [
+  "anthropic/claude-sonnet-5.5",
+  "anthropic/claude-haiku-5.5"
+ ],
+ "write_model": "haiku",
+ "status": "FAILED_INGEST",
+ "error": "TimeoutExpired: Command '['/usr/local/bin/python3', '-m', 'graphrag', 'index', '--root', '/tmp/graphrag-m0n0w5kz']' timed out after 3600 seconds",
+ "trace": "ome/user/memory-evaluator/run_ladder.py\", line 173, in run_cell\n    await sysm.ingest(mems[i:i + step])\n  File \"/home/user/memory-evaluator/src/systems/base_adapter.py\", line 44, in ingest\n    self._on_ingest(memories)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/home/user/memory-evaluator/src/systems/graphrag_adapter.py\", line 66, in _on_ingest\n    r = subprocess.run([sys.executable, \"-m\", \"graphrag\", \"index\", \"--root\", self._root],\n                       capture_output=True, text=True, env=env, timeout=self.index_timeout, stdin=subprocess.DEVNULL)\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 1223, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 2156, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/subprocess.py\", line 1270, in _check_timeout\n    raise TimeoutExpired(\n    ...<2 lines>...\n            stderr=b''.join(stderr_seq) if stderr_seq else None)\nsubprocess.TimeoutExpired: Command '['/usr/local/bin/python3', '-m', 'graphrag', 'index', '--root', '/tmp/graphrag-m0n0w5kz']' timed out after 3600 seconds\n"
+}
