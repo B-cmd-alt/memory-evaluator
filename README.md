@@ -139,7 +139,7 @@ above 50K tokens could not be sent on that path, so the crossover hypotheses (H1
   on this ladder, so that is an upper bound for it. Its date headers are not shown to help.
 - **LLM-write systems at 50K.** Mem0 (0.985), Mastra OM (0.987) and the memory tool (0.96) are not better than MinMem
   (1.00) or plain hybrid top-20 (0.99), and cost $0.05–$5 a store to write. H12 is unresolved as registered: GraphRAG
-  did not finish indexing a 50K store within its adapter's one-hour limit, and Graphiti has one seed of three.
+  did not finish indexing a 50K store within its adapter's one-hour limit, and Graphiti has two seeds of three.
 - **LongMemEval-S, held out, 120 questions, Sonnet, registered macro (item mean).** MinMem without headers 0.84 (0.83),
   full context with date headers 0.83 (0.81), MinMem 0.81 (0.81), hybrid top-20 0.79 (0.78), plain full context 0.79
   (0.78). MinMem is not worse than plain hybrid retrieval (H15 holds, at the correction threshold: Holm p = 0.049) and
