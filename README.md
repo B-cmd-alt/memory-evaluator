@@ -123,7 +123,7 @@ All findings are inside one synthetic ~4K-token world (262 dated notes):
   - Implicit role updates that do not entail the old role ended.
   - The A4 "fooled" rule flags abstentions that mention the rumor; no system was actually fooled.
 
-## Round 4 — the scale ladder and a reference design (interim; subscription path only)
+## Round 4 — the scale ladder and a reference design (subscription path only)
 
 Full write-up: [`docs/ROUND4_RESULTS.md`](docs/ROUND4_RESULTS.md). Pre-registration with seven amendments:
 [`experiments/prereg_round4.md`](experiments/prereg_round4.md).
@@ -139,7 +139,8 @@ above 50K tokens could not be sent on that path, so the crossover hypotheses (H1
   on this ladder, so that is an upper bound for it. Its date headers are not shown to help.
 - **LLM-write systems at 50K.** Mem0 (0.985), Mastra OM (0.987) and the memory tool (0.96) are not better than MinMem
   (1.00) or plain hybrid top-20 (0.99), and cost $0.05–$5 a store to write. H12 is unresolved as registered: GraphRAG
-  did not finish indexing a 50K store within its adapter's one-hour limit, and Graphiti has two seeds of three.
+  did not finish indexing a 50K store within its adapter's one-hour limit. Graphiti scores 0.825 at 50K, 17 points
+  below both, at about $5 a store.
 - **LongMemEval-S, held out, 120 questions, Sonnet, registered macro (item mean).** MinMem without headers 0.84 (0.83),
   full context with date headers 0.83 (0.81), MinMem 0.81 (0.81), hybrid top-20 0.79 (0.78), plain full context 0.79
   (0.78). MinMem is not worse than plain hybrid retrieval (H15 holds, at the correction threshold: Holm p = 0.049) and
@@ -188,7 +189,7 @@ to four probes per case (direct, paraphrase, reverse lookup, event, role), compa
    reading per-item evidence. One of them, a gold-label error (updates dated before what they supersede), had inflated a
    round-2 headline; an A4 scoring rule may have produced another. A calibrated judge was necessary, and it was not
    sufficient.
-4. **Beyond a context window (round 4, interim), what a retriever needs is every note about the entity asked about.**
+4. **Beyond a context window (round 4, two Claude readers only), what a retriever needs is every note about the entity asked about.**
    Plain top-20 retrieval holds to 200K tokens and then loses updates; entity expansion held to 3.2M on the synthetic
    ladder it was built on, and on LongMemEval it was level with plain hybrid retrieval. No LLM-write system measured at 50K
    beat a retriever that writes nothing. Where full context stops being enough for a strong reader was not measured; at
@@ -241,8 +242,8 @@ with a *calibrated* judge and ships the per-question evidence instead of a leade
 
 ## Status and limits
 
-Rounds 1, 2 (S1) and 3 (the A2/A3 closing round) are complete. Round 5 Part A is complete. Round 4 is interim and limited
-to what the subscription path can run: no full context above 50K, no Gemini or GPT readers, no GPT re-judge. Those, and
+Rounds 1, 2 (S1) and 3 (the A2/A3 closing round) are complete. Round 5 Part A is complete. Round 4 is complete for
+what the subscription path can run, which leaves out a good deal: no full context above 50K, no Gemini or GPT readers, no GPT re-judge. Those, and
 round 5 Parts B and C, wait for provider credit. The full S2/S3 matrix is deliberately not run: round 3
 showed that the recall axis is settled at these scales, and the remaining open questions are scale beyond a context window and
 real human labels. Known limits, stated up front: the judge's human-proxy calibration uses two

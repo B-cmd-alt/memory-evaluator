@@ -1,7 +1,7 @@
 # SixAxis round 4 — the scale ladder and a reference design (subscription path)
 
-**Status (2026-12-05): interim.** Every cell that can run on the subscription path has run, except Graphiti at 50K,
-where two of three seeds are in and the third is still ingesting. H10 and H11 were not run. This file has had one independent
+**Status (2026-12-05): final for the subscription path.** Every cell that can run on this path has run. H10 and H11
+were not run, and GraphRAG has no 50K cell. This file has had one independent
 review; the corrections it led to are listed at the end.
 
 Pre-registration: [`experiments/prereg_round4.md`](../experiments/prereg_round4.md), with seven amendments. Records:
@@ -98,7 +98,7 @@ its slot with p = 1.
 |---|---|---|---|---|
 | H10 | at 800K, Sonnet: MinMem beats full context with headers | — | — | **not run** |
 | H11 | at 200K the gap is larger for Haiku than for Sonnet | — | — | **not run** |
-| H12 | at 50K, Sonnet: MinMem is within 0.05 of every LLM-write system | see below | | **unresolved as registered** (GraphRAG has no 50K cell; Graphiti has two seeds of three) |
+| H12 | at 50K, Sonnet: MinMem is within 0.05 of every LLM-write system | see below | | **unresolved as registered** (GraphRAG has no 50K cell); the five parts that ran all hold |
 | H13 | vector top-5 loses FAMA from 10K to 3.2M | 0.90 → 0.20; drop 0.699 [0.578, 0.823], p < 0.0001 | 3 of 3 | **holds** |
 | H14 | at 3.2M, MinMem without headers beats hybrid top-20 | +0.091 [0.047, 0.137], p < 0.0001 | 3 of 3 | **holds**, on two readers pooled where four were registered |
 | H15 | LongMemEval-S, Sonnet: MinMem is within 0.03 of hybrid top-20 | +0.027 [−0.023, 0.081], p = 0.012, Holm 0.049 | one sample | **holds, at the threshold** |
@@ -123,19 +123,21 @@ bound above −0.05. Accuracy is macro (item mean).
 | Mastra OM | 0.987 (0.993) | +0.013 [0.000, 0.034] holds | 0.000, 0.000, +0.040 | +0.006 [−0.016, 0.030] | −0.013 [−0.046, 0.018] |
 | memory tool (registered adapter) | 0.959 (0.939) | +0.041 [0.017, 0.069] holds | +0.012, +0.076, +0.033 | +0.033 [0.004, 0.065] | +0.100 [0.048, 0.153] |
 | Generative Agents | 0.225 (0.096) | +0.775 [0.755, 0.791] holds | +0.781, +0.764, +0.782 | +0.768 [0.743, 0.787] | +0.548 [0.486, 0.608] |
-| Zep / Graphiti | 0.81 (0.66), seeds 42 and 7 | +0.186 [0.129, 0.247] on two seeds; **one seed pending** | +0.180, +0.192, pending | +0.174 [0.112, 0.239] | +0.127 [0.075, 0.180] |
+| Zep / Graphiti | 0.825 (0.659) | +0.175 [0.129, 0.222] holds | +0.180, +0.192, +0.153 | +0.167 [0.119, 0.216] | +0.127 [0.075, 0.180] |
 | GraphRAG | **no 50K cell** | not run | | not run | +0.023 [−0.007, 0.054] |
 
-- **For the four systems with complete 50K cells, MinMem is not inferior, and neither is plain hybrid top-20.** Mem0 and
-  Mastra OM are within two points of both; nothing here separates them from a retriever that writes nothing.
+- **For the five systems with 50K cells, MinMem is not inferior, and neither is plain hybrid top-20.** Mem0 and
+  Mastra OM are within two points of both; nothing here separates them from a retriever that writes nothing. Graphiti
+  is 17 points below both and Generative Agents far below.
 - **GraphRAG did not finish indexing a 50K store** within the adapter's own one-hour limit (`index_timeout = 3600`), on
   any of the three seeds. Its 10K indexes took 26 to 32 minutes, so a store five times larger was out of reach of that
   limit whatever else the machine was doing. Because the conjunction needs every system, H12 cannot come out as
-  "holds" on this path; the remaining Graphiti seed can only add to the list of finished parts.
-- **Graphiti** scored 0.84 (item mean 0.69) at 10K with FAMA 0.56, and 0.81 (0.66) at 50K on the two seeds finished. Its
-  weak task is updates: it gets 59% of them right at 10K. It refuses 19% of answerable questions. The judge-free signal
-  (the reference string appears in the answer) is 0.81 for Graphiti at 10K against 0.65 judged correct, the largest such
-  gap in the round, and no second judge ran here; some of its low score may be the strict judge marking hedged answers.
+  "holds" on this path.
+- **Graphiti** scored 0.845 (item mean 0.688) at 10K with FAMA 0.56, and 0.825 (0.659) at 50K with FAMA 0.50; the
+  three 50K seeds are 0.82, 0.81 and 0.85. Its weak task is updates: it gets 59% of them right at 10K and 56% at 50K.
+  It refuses a fifth of the answerable questions at both rungs. The judge-free signal (the reference string appears
+  in the answer) is 0.76 on answerable questions at 10K against a mean judged score of 0.67, and 0.74 against 0.64 at
+  50K. No second judge ran here, so some of its low score may be the strict judge marking hedged answers.
 - **Generative Agents** abstains on 72% of the answerable questions at 10K and 96% at 50K with these settings; its score
   is mostly the abstention task.
 - Mem0 lost three notes of 4,098 at 50K to extraction replies it could not parse.
@@ -250,7 +252,7 @@ this path. Ingest times are not reported because the machine was heavily shared.
 | memory tool, registered | 0.43 | $0.14 / $0.20 | $1.69 / $4.13 (by seed $2.54, $2.13, $7.72) |
 | memory tool, guarded | 0.44 | $0.15 / $0.21 | $1.54 / $4.27 (by seed $1.81, $2.40, $8.60) |
 | GraphRAG | 2.8 | $0.56 / $0.84 | did not finish |
-| Zep / Graphiti | 3.6–3.9 | $0.93 / $1.06 | $4.63 / $5.27 (two seeds) |
+| Zep / Graphiti | 3.7–3.9 | $0.93 / $1.06 | $4.62 / $5.27 |
 
 On token counts Mem0 is the second most expensive writer at 50K, because every note is sent with a long prompt; the
 CLI figure hides that behind cache discounts. The memory tool's cost grows twelve-fold for five times the notes,
@@ -282,7 +284,7 @@ only.
    replays. A run through native tool calling would be the clean measurement.
 7. **LongMemEval is one sample of 120 questions**; intervals there are about ±8 points, and the choice of average moves
    the ranking.
-8. **Every prompt carries an added sentence about the date**, and three of 37,020 ladder answers still cite the real
+8. **Every prompt carries an added sentence about the date**, and two of 37,386 ladder answers still state the real
    date; one of those is scored wrong.
 9. **Not reported:** truncated outputs (the CLI path logs no finish reason), read cost per query, and most of the
    exploratory analyses the pre-registration lists (cost–accuracy frontier, entity-collision degree).
@@ -318,3 +320,8 @@ The first version of this file (commit `f2c4b3d`) was reviewed against the recor
 - Added: item means, H13's secondary tests, seed directions for H12, false-abstention rates, the person/project split,
   the path-dependence label for the memory tool, and limits 8 and 9.
 - Nine table cells were off by 0.01 from rounding twice.
+
+After that review, the last two Graphiti cells at 50K finished (2026-12-05). The Graphiti row, its cost and the H12
+text were updated; no verdict changed. The judge-free comparison for Graphiti and the count of answers that state the
+real date were recomputed from the records at the same time (the earlier figures were 0.81 against 0.65, and three of
+37,020). This final version has not had a second review.
